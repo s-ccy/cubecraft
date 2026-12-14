@@ -1,0 +1,5 @@
+{
+  "default": "../public/android-chrome-512x512.png",
+  "bg_color": "#ffffff",
+  "android_fg_scale": 60
+}

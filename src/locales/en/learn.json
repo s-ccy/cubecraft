@@ -1,0 +1,1664 @@
+{
+  "ui": {
+    "title": "Learn",
+    "intro": "A structured course from cube basics and a beginner method to last-layer algorithms and advanced approaches such as CFOP, Roux, and ZZ. Work through the lessons in order or explore a method that interests you.",
+    "moduleLabel": "Module {{number}}",
+    "modules": {
+      "1": "Getting Started",
+      "2": "Cube Notation",
+      "3": "Basic Concepts",
+      "4": "Beginner Solving Method",
+      "5": "Last-Layer Methods: OLL and PLL",
+      "6": "Speed-Solving Techniques",
+      "7": "Alternative Solving Methods",
+      "8": "Advanced Concepts",
+      "9": "Guided Case Studies"
+    },
+    "moduleDescriptions": {
+      "5": "Learn how OLL orients the last layer and PLL moves its pieces into their final positions.",
+      "6": "Learn CFOP, F2L, cross planning, lookahead, and finger tricks in a step-by-step flow.",
+      "7": "Compare established methods that solve the cube in different ways, including Roux, ZZ, and Petrus.",
+      "8": "Understand the notation and ideas behind commutators, conjugates, move cancellations, rotations, and optimisation.",
+      "9": "Apply the earlier lessons to guided F2L, OLL, and PLL case studies."
+    },
+    "lessonCount": "Lesson {{current}} of {{total}}",
+    "progressLabel": "Lesson progress",
+    "previous": "Previous lesson",
+    "next": "Next lesson",
+    "backToLearn": "Back to Learn overview",
+    "backToDashboard": "Back to dashboard",
+    "startCourse": "Start the course",
+    "demonstration": "Demonstration",
+    "demoVisual": "Visual demo",
+    "demoText": "Text explanation",
+    "demoViewLabel": "Choose how to show this demonstration",
+    "demoIntro": "The demonstration starts from a solved cube. Play, pause, step through the moves, or rotate the view.",
+    "demoCaseIntro": "This case was made by reversing the displayed sequence. Play the moves to return the cube to solved.",
+    "demoMoves": "The moves: <notation>{{moves}}</notation>",
+    "staticDemo": "Look at the cube. Rotate the view to see every face.",
+    "steps": "Steps",
+    "noSteps": "There are no moves in this demonstration. Use the view controls to look at the cube.",
+    "highlightNote": "Highlighted stickers glow so you can follow those pieces.",
+    "describe": {
+      "clockwise": "Turn the {{face}} face clockwise.",
+      "counterClockwise": "Turn the {{face}} face counter-clockwise.",
+      "half": "Turn the {{face}} face half a turn."
+    },
+    "faceNames": {
+      "U": "Up",
+      "D": "Down",
+      "L": "Left",
+      "R": "Right",
+      "F": "Front",
+      "B": "Back"
+    },
+    "notFound": "That lesson does not exist. Choose one from the Learn overview."
+  },
+  "lessons": {
+    "introduction": {
+      "title": "Introduction to the Rubik's Cube",
+      "summary": "What the puzzle is, and what the standard 3×3×3 cube looks like.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "The Rubik's Cube is a puzzle made of smaller cubes that turn around a central core. Each face is a 3 by 3 grid of coloured stickers. A scrambled cube has its colours mixed up, and the goal is to return every face to one colour."
+          ]
+        },
+        {
+          "heading": "The standard 3×3×3 cube",
+          "paragraphs": [
+            "The standard cube has 26 visible pieces plus a hidden core. The 26 visible pieces are 6 centres, 12 edges and 8 corners. The core holds the centres together, so the centres never move relative to each other."
+          ]
+        },
+        {
+          "heading": "Try it",
+          "paragraphs": [
+            "The cube below is solved. Rotate the view to look at all six faces, then continue to the next lesson."
+          ]
+        }
+      ]
+    },
+    "faces-colours": {
+      "title": "The six faces and their colours",
+      "summary": "Each face has a fixed colour. Knowing them is the first step to reading a cube.",
+      "sections": [
+        {
+          "heading": "Six faces",
+          "paragraphs": [
+            "The cube has six faces: Up, Down, Left, Right, Front and Back. Only the centre sticker of each face shows its colour when the cube is solved."
+          ]
+        },
+        {
+          "heading": "Standard colours in this app",
+          "paragraphs": [
+            "In this app the Up face is white, Right is red, Front is green, Down is yellow, Left is orange and Back is blue. The opposite faces are white and yellow, red and orange, green and blue."
+          ],
+          "items": [
+            "White opposite yellow",
+            "Red opposite orange",
+            "Green opposite blue"
+          ]
+        },
+        {
+          "heading": "Look at the white face",
+          "paragraphs": [
+            "The demonstration below highlights the white stickers. Notice that they form the Up face and the edges and corners around it."
+          ]
+        }
+      ]
+    },
+    "pieces": {
+      "title": "Centres, edges and corners",
+      "summary": "The cube has three kinds of visible pieces, and each kind moves in a different way.",
+      "sections": [
+        {
+          "heading": "Centres",
+          "paragraphs": [
+            "Each face has one centre piece with a single colour. Centres are fixed to the core, so they stay in the same place relative to each other. Their colour names the face."
+          ]
+        },
+        {
+          "heading": "Edges",
+          "paragraphs": [
+            "An edge piece has two coloured stickers and sits between two centres. There are 12 edge pieces."
+          ]
+        },
+        {
+          "heading": "Corners",
+          "paragraphs": [
+            "A corner piece has three coloured stickers and sits at a corner of the cube. There are 8 corner pieces. The highlighted stickers below are the white ones, which belong to the white face's edges and corners as well as its centre."
+          ]
+        }
+      ]
+    },
+    "piece-movement": {
+      "title": "How cube pieces move",
+      "summary": "A turn moves a whole layer. Watch how the pieces travel around the cube.",
+      "sections": [
+        {
+          "heading": "A turn moves a layer",
+          "paragraphs": [
+            "When you turn a face, the four pieces in that layer move together around the face. The rest of the cube stays still. The centre of the turned face stays in place."
+          ]
+        },
+        {
+          "heading": "Watch a turn",
+          "paragraphs": [
+            "The first demonstration turns the Up face once. The second turns the Right face once. Notice which pieces leave the face and which arrive."
+          ]
+        }
+      ]
+    },
+    "orientation": {
+      "title": "Understanding cube orientation",
+      "summary": "Orientation describes which way a piece is facing, and how the cube is held when you read it.",
+      "sections": [
+        {
+          "heading": "Holding the cube",
+          "paragraphs": [
+            "Orientation has two meanings. The first is how you hold the cube. Hold it so that the face you are working on is at the top or in front. Keep that choice the same for an entire method, so that the instructions stay correct."
+          ]
+        },
+        {
+          "heading": "Facing of pieces",
+          "paragraphs": [
+            "The second meaning is which way each piece faces. A corner can sit in the right place but twisted. Solving requires every piece to be in the right place and facing the right way."
+          ]
+        },
+        {
+          "heading": "Turn the front face",
+          "paragraphs": [
+            "The demonstration below turns the Front face. Watch how the pieces around it change position as the face turns."
+          ]
+        }
+      ]
+    },
+    "handling": {
+      "title": "Basic handling and turning techniques",
+      "summary": "Good grip and smooth turns make learning faster and reduce mistakes.",
+      "sections": [
+        {
+          "heading": "Grip",
+          "paragraphs": [
+            "Hold the cube with your fingertips on the outer pieces so the core is free to turn. Avoid pressing hard on the centres, which can pop out of a cheap cube."
+          ]
+        },
+        {
+          "heading": "Turning",
+          "paragraphs": [
+            "Turn with a smooth, short movement of your thumb or index finger. Keep turns steady rather than fast. Speed comes with practice."
+          ]
+        },
+        {
+          "heading": "Reading a sequence",
+          "paragraphs": [
+            "The demonstration below plays a short sequence. Pause it after each move and check where the pieces went. This is the habit that makes the method stick."
+          ]
+        }
+      ]
+    },
+    "notation-letters": {
+      "title": "Singmaster notation: U, D, L, R, F, B",
+      "summary": "Standard letters name each face, so a whole algorithm can be written down.",
+      "sections": [
+        {
+          "heading": "The six letters",
+          "paragraphs": [
+            "U means Up, D means Down, L means Left, R means Right, F means Front and B means Back. A letter on its own means turn that face one quarter turn clockwise, as seen from the face."
+          ],
+          "items": [
+            "U: Up face",
+            "D: Down face",
+            "L: Left face",
+            "R: Right face",
+            "F: Front face",
+            "B: Back face"
+          ]
+        },
+        {
+          "heading": "See each letter",
+          "paragraphs": [
+            "Each demonstration below turns one face. Step through them and check that each letter moves the face you expect."
+          ]
+        }
+      ]
+    },
+    "notation-modifiers": {
+      "title": "Prime moves and double turns",
+      "summary": "A small mark after a letter changes the direction or the amount of the turn.",
+      "sections": [
+        {
+          "heading": "Prime",
+          "paragraphs": [
+            "A prime mark, such as R', means a counter-clockwise quarter turn. It is the reverse of the plain letter, so R followed by R' returns the face to where it started."
+          ]
+        },
+        {
+          "heading": "Double",
+          "paragraphs": [
+            "A 2 after a letter, such as R2, means a half turn. The direction does not matter for a half turn, because turning twice in either direction gives the same result."
+          ]
+        },
+        {
+          "heading": "Compare them",
+          "paragraphs": [
+            "Play R' and then R2 below. Compare how each one looks with the plain R from the previous lesson."
+          ]
+        }
+      ]
+    },
+    "notation-sequences": {
+      "title": "Move sequences and algorithms",
+      "summary": "Algorithms are short, memorised sequences that move a few pieces and leave the rest alone.",
+      "sections": [
+        {
+          "heading": "Sequences",
+          "paragraphs": [
+            "Moves are written left to right and performed in that order. Spaces separate the moves. A sequence written in brackets or with a repeat count is a shorthand for several moves."
+          ]
+        },
+        {
+          "heading": "Reading an algorithm",
+          "paragraphs": [
+            "Read one move at a time. Perform the move, check the cube, then perform the next. Algorithms are only useful when you know the reason for each move, so do not memorise letters without watching the effect."
+          ]
+        },
+        {
+          "heading": "Inverse of an algorithm",
+          "paragraphs": [
+            "The inverse of a sequence undoes it. Reverse the order of the moves and invert each one. For example, the inverse of R U is U' R'."
+          ]
+        },
+        {
+          "heading": "Demonstrations",
+          "paragraphs": [
+            "The first demonstration plays a sequence that is often called the sexy move. The second is a common first-layer corner insertion used later in the course."
+          ]
+        }
+      ]
+    },
+    "turn-types": {
+      "title": "Face turns, layer turns and whole-cube rotations",
+      "summary": "Different kinds of turn change different amounts of the cube.",
+      "sections": [
+        {
+          "heading": "Face turns",
+          "paragraphs": [
+            "A face turn moves the outer layer on one side of the cube. Every notation in this course is a face turn, which is what this app's engine can play. Face turns are the basic building blocks of all the sequences and algorithms you will learn."
+          ]
+        },
+        {
+          "heading": "Layer turns",
+          "paragraphs": [
+            "A layer turn moves two layers at once, such as the outer layer plus the middle one. Some books write these with lowercase letters or with the letters M, E and S. Layer turns are not animated in this app, so read them as a description of a bigger move."
+          ]
+        },
+        {
+          "heading": "Whole-cube rotations",
+          "paragraphs": [
+            "A whole-cube rotation turns the entire cube and keeps the pieces in the same relative positions. It is written as x, y or z. Use the view controls to see the cube from a different angle instead of rotating it in the demonstration."
+          ]
+        },
+        {
+          "heading": "Try the turns",
+          "paragraphs": [
+            "The first demonstration plays a quarter turn of the Right face. The second plays a half turn of the Up face. The third demonstrates a quarter turn of the Front face and the fourth a half turn of the Back face."
+          ]
+        }
+      ]
+    },
+    "orientation-permutation": {
+      "title": "Edge orientation, corner orientation and permutation",
+      "summary": "Each piece has a place and a direction. Solving means fixing both.",
+      "sections": [
+        {
+          "heading": "Permutation",
+          "paragraphs": [
+            "Permutation is which piece is in which place. Moving two corners around is a permutation of corners."
+          ]
+        },
+        {
+          "heading": "Orientation",
+          "paragraphs": [
+            "Orientation is which way a piece faces in its place. An edge can be in the right place but flipped, and a corner can be in the right place but twisted. Each sequence of turns can change orientation in a specific way."
+          ]
+        },
+        {
+          "heading": "Watch the cycle",
+          "paragraphs": [
+            "The demonstration below plays a sequence that moves several pieces. Pause it and find one piece that moved, then find where it went."
+          ]
+        }
+      ]
+    },
+    "centres-and-states": {
+      "title": "Matching centre colours and recognising cube states",
+      "summary": "Centres tell you which colour belongs on each face, and states describe how far the cube is from solved.",
+      "sections": [
+        {
+          "heading": "Matching centres",
+          "paragraphs": [
+            "Because the centres never move relative to each other, the centre colour of each face names that face. A solved cube has each centre matching its own face. Use the centres as reference points when you read a scrambled cube."
+          ]
+        },
+        {
+          "heading": "Recognising a state",
+          "paragraphs": [
+            "A state is the full arrangement of the cube. Many states look different but have the same structure. For example, a cube with only one corner twisted cannot be made with one turn."
+          ]
+        },
+        {
+          "heading": "Look at the centres",
+          "paragraphs": [
+            "The demonstration below highlights the green Front centre. Use it to check that the centre matches the face it names."
+          ]
+        }
+      ]
+    },
+    "layer-concept": {
+      "title": "The layer concept",
+      "summary": "The beginner method solves the cube one layer at a time, starting from the white face.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Learn to think of the cube as three layers: the first layer, the middle layer and the last layer. Solve one layer completely before moving to the next."
+          ]
+        },
+        {
+          "heading": "Why layers",
+          "paragraphs": [
+            "A layer is a group of nine stickers on one side of the cube plus the pieces that touch it. Once a layer is solved, the following steps can use algorithms that keep it solved."
+          ]
+        },
+        {
+          "heading": "Working plan",
+          "paragraphs": [
+            "This course solves the white face first, then the middle layer, then the yellow face. The highlighted white stickers below show the first layer."
+          ]
+        }
+      ]
+    },
+    "white-cross": {
+      "title": "Make the white cross",
+      "summary": "Place the four white edges around the white centre so they match the side colours.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Make a white plus sign on the white face. Each white edge must sit next to the centre that matches its other colour."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look for white edge pieces. Each has a white sticker and a second sticker in a side colour. The second colour must match the centre of that side."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "A white edge in the bottom layer is correct when its white sticker faces down and its side sticker matches the centre below it. An edge in the wrong place is one you must move."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Only the white edges move in this step. Take each edge from wherever it is and bring it to the white face next to its matching centre. Use simple turns, not algorithms, and do not disturb a white edge you have already placed."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "This step uses no fixed algorithm. Turn the faces and the top layer to bring each edge into place."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The cross is the base of the whole method. Every later step depends on the white edges being in the right place, so building it first avoids repeated fixes."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Placing a white edge with its white sticker on the side. This looks finished but the cross is wrong. Another mistake is moving a finished edge while bringing in the next one."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "The white face shows a plus sign, and each white edge matches the centre next to it. The highlighted stickers below show the completed cross."
+          ]
+        }
+      ]
+    },
+    "first-layer-corners": {
+      "title": "Complete the first-layer corners",
+      "summary": "Insert each white corner into the first layer using one repeated algorithm.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Finish the white face by placing the four white corners next to their matching centres, so the first layer is complete."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look for white corners in the bottom layer. Each has a white sticker and two side stickers that must match two centres."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "A corner is in the right place when its colours match the centres around it. A corner that is in the bottom layer but not in the right position needs to be moved with the algorithm below."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Hold the cube so the target corner is in the bottom layer at the back-right position, with its white sticker facing right. Then apply the algorithm. It moves that corner into the top layer."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "Apply R' U' R U. Repeat it, turning only the top layer between repetitions, until each corner is in place."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The algorithm moves one corner out of the bottom layer and into the top layer, while the cross on the top face stays in place. Repeating it with the top layer turned between repetitions fills each slot in turn."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Forgetting that the white corner has to face right before the algorithm starts. Another mistake is turning the top layer by a larger amount than the algorithm expects, which breaks the cross."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "The white face is solid white, and each side's bottom two stickers match the centre of that side. The highlighted stickers below show the finished first layer."
+          ]
+        }
+      ]
+    },
+    "middle-layer-edges": {
+      "title": "Solve the middle-layer edges",
+      "summary": "Place the four edges that belong in the middle layer, using one algorithm for each direction.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Complete the middle layer by placing the four edges that have no yellow sticker. Each must sit between the two centres it matches."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look for edges in the bottom layer that have no yellow sticker. These are middle-layer edges that are not yet placed."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "A middle-layer edge is in the right slot when its two colours match the centres on both sides of it. The yellow face sits on the bottom, so middle-layer edges must not have yellow on them."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Move the edge into the bottom layer at the back position, with its colour facing the side it belongs to. Then apply the algorithm for that side. The demonstration shows the right-side version."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "For an edge that belongs on the right side, apply D R D' R' D' B' D B. For the left side, use the mirror image of this algorithm with L in place of R and the left side in place of the right."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The algorithm lifts the edge into the middle layer while keeping the first layer and the rest of the middle layer in place. It works because the moves on the bottom layer are undone by the matching moves that come after them."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Using the right-side algorithm for a left-side edge, which puts the edge in the wrong slot. Another mistake is starting with an edge that has yellow on it, which the algorithm cannot place."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "The middle layer is complete when every middle edge matches the centres on both sides, and the yellow face has no middle-layer edges left in the bottom layer. The highlighted stickers below show the edge that the demonstration places."
+          ]
+        }
+      ]
+    },
+    "yellow-cross": {
+      "title": "Make the yellow cross",
+      "summary": "Create a yellow plus sign on the last layer, which sets up the last-layer steps.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Make a yellow plus sign on the yellow face. The edges do not need to match their side centres yet. This is only the orientation of the edges."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look at the yellow stickers on the yellow face. The shape they make tells you which algorithm to use. There are three shapes: a dot, an L shape and a line."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "A dot has no yellow edges on the face. An L shape has two yellow edges next to each other. A line has two yellow edges opposite each other."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Only the yellow edges move. Hold the cube so the shape you see matches the one the algorithm needs. For a dot, apply the algorithm once. For an L shape, turn the face until the L is in the back-left, then apply it. For a line, turn the face until the line runs left to right."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "Apply B R D R' D' B'. Repeat it until the yellow face shows a plus sign."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The algorithm flips the edges on the yellow face in a fixed way and leaves the first two layers alone. Each repetition changes only the yellow stickers, so the first two layers stay solved."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Turning the bottom layer by the wrong amount before the algorithm, which moves the first layer. Another mistake is looking at the wrong face, since the yellow face is the one on the bottom."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "The yellow face shows a plus sign. The highlighted stickers below show the completed yellow cross."
+          ]
+        }
+      ]
+    },
+    "last-layer-corner-orientation": {
+      "title": "Orient the last-layer corners",
+      "summary": "Twist the yellow corners so their yellow stickers face up.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Make all four yellow corners have yellow facing down, so the yellow face is solid yellow. The corners do not need to be in the correct place yet."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look at the four corners on the yellow face. Some will show yellow on the face, and some will show yellow on a side."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "A corner is correctly oriented when its yellow sticker faces down. A corner is wrong when its yellow sticker is on a side."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Only the four yellow corners change. Hold the cube with a corner that is already oriented at the front-right on the yellow face, if one exists, or with any corner in the front-right position, and then apply the algorithm."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "Apply R D R' D R D2 R'. Repeat it with the yellow face turned between repetitions until every corner is oriented."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The algorithm twists the front-right corner on the yellow face and leaves the edges and the other corners alone. Turning the yellow face moves the next corner into the front-right position."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Applying the algorithm to a cube where no yellow corner is correct, which can make the orientation worse. Another mistake is turning the top layer by mistake, which undoes the first layer."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "The yellow face is solid yellow on every sticker. The corners may still be in the wrong places, which is the next step."
+          ]
+        }
+      ]
+    },
+    "last-layer-corner-positions": {
+      "title": "Position the last-layer corners",
+      "summary": "Move the yellow corners to their correct places without changing their orientation.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Put every yellow corner in the right place. Each corner's colours must match the two centres next to it."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look at the corners on the yellow face. Find one that is already correct, or look for corners that are swapped with each other."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "A corner is correct when its colours match the centres next to it. Some cubes have one correct corner, and some have none, in which case the algorithm is applied once to create one."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Hold the cube with a correct corner at the back-left of the yellow face. This corner is the one that stays in place. Apply the algorithm to move the other three corners."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "Apply R' B R' F2 R B' R' F2 R2. If the corners are still wrong, turn the yellow face and apply the algorithm again."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The algorithm swaps three corners on the yellow face in a cycle, and it does not change any edge or the orientation of the corners. The corner at the back-left stays in place, so you can use it as the reference."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Holding the cube with the wrong corner at the back-left, so the algorithm moves a correct corner. Another mistake is skipping the orientation step, which means the cycle cannot finish."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "Every corner matches the centres next to it, and the whole cube is solved except for the last-layer edges that may still need placing."
+          ]
+        }
+      ]
+    },
+    "last-layer-edge-positions": {
+      "title": "Position the last-layer edges",
+      "summary": "Finish the cube by moving the last four edges into their correct places.",
+      "sections": [
+        {
+          "heading": "Objective",
+          "paragraphs": [
+            "Put the four yellow-face edges in the right places, which solves the cube."
+          ]
+        },
+        {
+          "heading": "What to look for",
+          "paragraphs": [
+            "Look at the edges on the yellow face. Some may be correct, and some may be swapped with each other."
+          ]
+        },
+        {
+          "heading": "How to recognise it",
+          "paragraphs": [
+            "An edge is correct when its colours match the centre next to it. If none are correct, apply the algorithm once to create a correct one."
+          ]
+        },
+        {
+          "heading": "Pieces to move",
+          "paragraphs": [
+            "Hold the cube with a correct edge at the front of the yellow face. This edge stays in place. Apply the algorithm to cycle the other three edges."
+          ]
+        },
+        {
+          "heading": "Algorithm",
+          "paragraphs": [
+            "Apply R D' R D R D R D' R' D' R2. Repeat it, turning the yellow face between repetitions, until the cube is solved."
+          ]
+        },
+        {
+          "heading": "Why it works",
+          "paragraphs": [
+            "The algorithm cycles three edges on the yellow face and leaves the top layer and the middle edges alone. The front edge stays in place, so it works as the reference."
+          ]
+        },
+        {
+          "heading": "Common mistakes",
+          "paragraphs": [
+            "Holding the cube with the wrong edge at the front, which makes the algorithm move a correct edge. Another mistake is forgetting that the cube may need the algorithm more than once."
+          ]
+        },
+        {
+          "heading": "How to know it is complete",
+          "paragraphs": [
+            "Every face is a single colour, and every edge and corner matches the centres around it. You have solved the cube."
+          ]
+        }
+      ]
+    },
+    "oll-overview": {
+      "title": "OLL: Orient the Last Layer",
+      "summary": "Make the top face one colour before moving its pieces into their final positions.",
+      "sections": [
+        {
+          "heading": "What OLL does",
+          "paragraphs": [
+            "OLL means Orientation of the Last Layer. Its goal is to turn every last-layer sticker to face upward, making the top face one colour. The pieces may still be in the wrong locations, so the side colours do not have to match their centres yet.",
+            "Orientation describes how a piece is twisted or flipped; it is different from permutation, which describes where that piece is."
+          ]
+        },
+        {
+          "heading": "Where it fits",
+          "paragraphs": [
+            "In CFOP, OLL comes after the cross and F2L have solved the first two layers. PLL follows OLL to put the last-layer pieces in their correct positions. Beginner methods often reach the same goal in smaller steps."
+          ]
+        },
+        {
+          "heading": "Ways to learn OLL",
+          "paragraphs": [
+            "Full OLL has 57 cases. A practical starting point is 2-look OLL: orient the last-layer edges first, then orient the corners. Sune and Antisune are familiar corner-orientation examples in this library."
+          ],
+          "items": [
+            "Recognize the sticker pattern before choosing an algorithm.",
+            "Keep the same face on top while learning a case, and check that all top stickers face upward afterward.",
+            "Learn a small set accurately before adding more cases."
+          ]
+        },
+        {
+          "heading": "Watch out",
+          "paragraphs": [
+            "A single-colour top does not mean the cube is solved: the side colours may still be out of place. Also, a similar-looking pattern can need a different algorithm or cube orientation."
+          ]
+        }
+      ]
+    },
+    "pll-overview": {
+      "title": "PLL: Permute the Last Layer",
+      "summary": "After OLL, move the oriented last-layer pieces into their matching positions.",
+      "sections": [
+        {
+          "heading": "What PLL does",
+          "paragraphs": [
+            "PLL means Permutation of the Last Layer. It rearranges the last-layer corners and edges while keeping their orientation unchanged. When the pieces match the centres around them, the cube is solved."
+          ]
+        }
+      ]
+    },
+    "oll-two-look": {
+      "title": "Two-Look OLL: Orient in Two Steps",
+      "summary": "Break last-layer orientation into an edge step followed by a corner step.",
+      "sections": [
+        {
+          "heading": "Why use two looks?",
+          "paragraphs": [
+            "Full OLL asks you to recognize and learn 57 patterns. Two-look OLL reaches the same goal in two manageable stages, so you can learn the idea before memorizing a large set of algorithms."
+          ]
+        },
+        {
+          "heading": "Look one: orient the edges",
+          "paragraphs": [
+            "Ignore whether the corners are facing up for now. Look only at the four top-layer edge stickers and use a suitable edge-orientation sequence to make them all face the top. The visible pattern is often described as a dot, an L, a line, or a cross."
+          ],
+          "items": [
+            "Hold the cube so the dot, L, or line matches the setup shown for the chosen algorithm.",
+            "After the sequence, check all four edge stickers rather than assuming the pattern was held correctly."
+          ]
+        },
+        {
+          "heading": "Look two: orient the corners",
+          "paragraphs": [
+            "With the edges facing up, inspect the top stickers on the four corners. Choose a corner-orientation algorithm for that pattern. Sune and Antisune are two common examples; the correct one depends on how the corner stickers are arranged."
+          ]
+        },
+        {
+          "heading": "Check your result",
+          "paragraphs": [
+            "When OLL is complete, the entire top face is one colour. The side colours may still be mixed because OLL changes orientation, not final positions. That is expected; PLL handles those positions next."
+          ]
+        }
+      ]
+    },
+    "pll-two-look": {
+      "title": "Two-Look PLL: Place Corners, Then Edges",
+      "summary": "Solve last-layer positions in two stages after the top face is oriented.",
+      "sections": [
+        {
+          "heading": "Start with a completed OLL",
+          "paragraphs": [
+            "Before PLL, every sticker on the top face should already show the top colour. If not, finish OLL first. During PLL, the goal is to move pieces around without twisting or flipping them."
+          ]
+        },
+        {
+          "heading": "Look one: place the corners",
+          "paragraphs": [
+            "Compare the side colours on each corner with the two centres beside its target position. Use a corner-permutation sequence to place the corners, even if they need to cycle around the top."
+          ],
+          "items": [
+            "A corner is in the right place only when both of its side colours match the adjacent centres.",
+            "Turn U to line up the case as needed, but keep the top face oriented."
+          ]
+        },
+        {
+          "heading": "Look two: place the edges",
+          "paragraphs": [
+            "After the corners are positioned, inspect the four last-layer edges and choose a cycle or swap that matches them. Examples in this course include Ua-perm and T-perm."
+          ]
+        },
+        {
+          "heading": "Know when to stop",
+          "paragraphs": [
+            "Check every side against its centre. A final U turn may be needed to align the solved layer; if a side is still mismatched, compare the case again instead of repeating an algorithm at random."
+          ]
+        }
+      ]
+    },
+    "last-layer-recognition": {
+      "title": "Recognize and Align Last-Layer Cases",
+      "summary": "Use the top stickers and side colours to tell whether you need OLL, PLL, or a simple alignment turn.",
+      "sections": [
+        {
+          "heading": "First ask: orientation or position?",
+          "paragraphs": [
+            "Look at the top face. If its stickers are not all the same colour, the last layer is not oriented yet: use OLL. If the top is one colour but the side colours do not match their centres, orientation is finished and the pieces need PLL."
+          ]
+        },
+        {
+          "heading": "Use more than one view",
+          "paragraphs": [
+            "Turn the whole cube in your hands to inspect the side stickers around the top layer. Centres never move relative to one another, so they are reliable reference points. Check corners as well as edges; matching only one side can hide a different case."
+          ]
+        },
+        {
+          "heading": "Align before and after",
+          "paragraphs": [
+            "A U, U', or U2 turn can rotate the last-layer pattern into the orientation required by an algorithm. The same kind of turn after the algorithm may line the pieces up with the centres. These adjustments are often called AUF."
+          ],
+          "items": [
+            "Do not count a U turn as part of the algorithm unless the notation includes it.",
+            "After the sequence, check the top colour first, then compare all four sides with their centres.",
+            "If the result looks wrong, stop and re-identify the case before trying another sequence."
+          ]
+        }
+      ]
+    },
+    "cfop-method": {
+      "title": "CFOP: Cross, F2L, OLL, PLL",
+      "summary": "A widely used speedsolving method that builds the first two layers, then solves the last layer.",
+      "sections": [
+        {
+          "heading": "The four stages",
+          "paragraphs": [
+            "CFOP is named for its stages: Cross, First Two Layers (F2L), Orientation of the Last Layer (OLL), and Permutation of the Last Layer (PLL). It extends the layer-by-layer ideas in the beginner course."
+          ],
+          "items": [
+            "Cross: solve four edges around one centre.",
+            "F2L: pair each first-layer corner with its matching middle-layer edge, then insert the pair into a slot.",
+            "OLL: orient all last-layer pieces.",
+            "PLL: move those oriented pieces into their solved positions."
+          ]
+        },
+        {
+          "heading": "In plain language",
+          "paragraphs": [
+            "Think of CFOP as four checkpoints: make a plus sign, fill in the first two layers, turn the top stickers the right way, then move the top pieces into place. You can learn and practice one checkpoint at a time."
+          ]
+        },
+        {
+          "heading": "How to approach it",
+          "paragraphs": [
+            "Begin with a cross on the bottom, then solve corner-edge pairs rather than completing the first layer and middle layer separately. Once F2L is consistent, learn 2-look OLL and 2-look PLL before deciding whether to learn full sets."
+          ]
+        },
+        {
+          "heading": "Practice tip",
+          "paragraphs": [
+            "Plan the cross before turning and look for the next pair while inserting the current one. Accurate, low-pause solutions are a better foundation than turning as fast as possible."
+          ]
+        }
+      ],
+      "demos": {
+        "f2lPair": "This short R/U sequence is an isolated example of the small turn patterns used while working with an F2L corner-edge pair. It is not a complete F2L case: a real solve also requires finding and lining up the correct pieces.",
+        "sune": "Sune is an OLL algorithm. This playback starts from a setup that matches the sequence and returns to solved, illustrating how OLL handles the top colour before PLL places the pieces."
+      }
+    },
+    "roux-method": {
+      "title": "Roux: Build Blocks and Solve the Last Six Edges",
+      "summary": "A method based on two side blocks, corner solving, and efficient middle-slice work.",
+      "sections": [
+        {
+          "heading": "The main stages",
+          "paragraphs": [
+            "Roux begins by building a 1×2×3 block on one side and a matching block on the opposite side. The open middle and last-layer pieces are then solved in stages."
+          ],
+          "items": [
+            "Build the first 1×2×3 block, then the second block opposite it.",
+            "Solve the last-layer corners with CMLL (Corners of the Last Layer).",
+            "Finish the last six edges with LSE (Last Six Edges), using U and middle-slice turns."
+          ]
+        },
+        {
+          "heading": "What makes Roux different",
+          "paragraphs": [
+            "Roux emphasizes block building and can reduce full-cube rotations. Its later stages make deliberate use of the M slice, so learning comfortable slice turns and tracking the remaining edges are useful skills."
+          ]
+        },
+        {
+          "heading": "In plain language",
+          "paragraphs": [
+            "Imagine making two small 2×3 walls on opposite sides of the cube, then solving the pieces in the gap between them. The walls are blocks that you build from individual pieces; they are not complete layers."
+          ]
+        },
+        {
+          "heading": "Practice tip",
+          "paragraphs": [
+            "Learn to build blocks by pairing and joining pieces, not by memorizing a single fixed sequence. At first, prioritize keeping solved blocks intact while you work on the next stage."
+          ]
+        }
+      ],
+      "demos": {
+        "blockBuilding": "This short sequence lets you watch a small group of turns play out. It is not a complete Roux block setup; in a real solve, you choose turns that join specific corner and edge pieces while preserving the block already built."
+      }
+    },
+    "zz-method": {
+      "title": "ZZ: Edge Orientation and the EOLine",
+      "summary": "Orient edges early, form a line, and continue with block building and last-layer steps.",
+      "sections": [
+        {
+          "heading": "The EOLine start",
+          "paragraphs": [
+            "ZZ starts with EOline: orient all twelve edges and solve the two opposite cross edges to form a line. Edge orientation means each edge can be turned into its correct orientation without needing to flip it later."
+          ]
+        },
+        {
+          "heading": "Continue the solve",
+          "paragraphs": [
+            "After EOline, build the remaining first-two-layer blocks, then solve the last layer. Because the edges were oriented at the start, many solutions can avoid later edge flips and use a restricted set of turns during block building."
+          ]
+        },
+        {
+          "heading": "In plain language",
+          "paragraphs": [
+            "ZZ checks which way the edge pieces are facing near the beginning, instead of fixing their direction later. After making a line, you fill in the rest of the first two layers and finish the top."
+          ]
+        },
+        {
+          "heading": "Trade-offs",
+          "paragraphs": [
+            "ZZ can offer efficient turning once the EOline is complete, but planning edge orientation takes practice. It is a different route, not a shortcut that is automatically faster for everyone."
+          ]
+        }
+      ],
+      "demos": {
+        "edgeOrientation": "Watch how a short sequence changes the top-layer pattern and then restores the cube. This illustrates edge-orientation moves, not a complete EOline solution; EOline also solves two opposite cross edges."
+      }
+    },
+    "advanced-practice": {
+      "title": "Practice Techniques: Lookahead and Turning",
+      "summary": "Improve solve flow by combining case recognition, planning, and controlled finger tricks.",
+      "sections": [
+        {
+          "heading": "Lookahead",
+          "paragraphs": [
+            "Lookahead means searching for the next useful pieces while finishing the current step. Begin slowly: track one next pair or target rather than trying to inspect the whole cube at once."
+          ]
+        },
+        {
+          "heading": "Efficient turning",
+          "paragraphs": [
+            "Finger tricks use fingers and small wrist movements to execute turns without repeatedly regripping. Smooth, accurate turns help preserve your view of the pieces and make it easier to plan ahead."
+          ],
+          "items": [
+            "Learn comfortable finger tricks for common U, R, and F turns.",
+            "Reduce unnecessary cube rotations and pauses.",
+            "Choose an algorithm that is easy to recognize and execute reliably, not only one with fewer moves."
+          ]
+        },
+        {
+          "heading": "In plain language",
+          "paragraphs": [
+            "Lookahead is like checking what you will need next while you finish the current task. Finger tricks are comfortable ways to turn with your fingers instead of stopping to regrip the whole cube. The goal is smooth control first; speed can come later."
+          ]
+        },
+        {
+          "heading": "Build a practice routine",
+          "paragraphs": [
+            "Practice one skill at a time: cross planning, F2L pairing, last-layer recognition, or a specific algorithm. Review slow solves to find pauses, then increase speed only while keeping turns controlled."
+          ]
+        }
+      ],
+      "demos": {
+        "sexyMove": "Use the established Sexy Move, R U R' U', as a finger-trick practice sequence. Focus on smooth turns and a relaxed grip; this is a turning drill, not a complete solve."
+      }
+    },
+    "case-study-sledgehammer": {
+      "title": "Case Study: Sledgehammer for an F2L Pair",
+      "summary": "Study the R' F R F' trigger and why its effect depends on the pair and slot you set up.",
+      "sections": [
+        {
+          "heading": "Recognize the job",
+          "paragraphs": [
+            "Sledgehammer is a short sequence, R' F R F'. In F2L, a trigger like this can help insert or adjust a corner-edge pair, but it does not identify the pair for you. First find the corner and edge that belong together and the slot where they belong."
+          ]
+        },
+        {
+          "heading": "Set up and execute",
+          "items": [
+            "Keep the cross and any completed F2L slots intact.",
+            "Bring the target pair above its slot in the orientation that matches the trigger.",
+            "Perform R' F R F' with controlled front turns, then inspect the pair and slot."
+          ]
+        },
+        {
+          "heading": "Learn from the result",
+          "paragraphs": [
+            "The demo shows the move sequence solving a generated setup; it is not a universal F2L recipe. If the pair is not inserted as expected, check the cube orientation and the pair setup rather than repeating the trigger blindly."
+          ]
+        }
+      ],
+      "demos": {
+        "sledgehammer": "This playback reverses the Sledgehammer sequence to make a small practice case, then plays R' F R F' back to solved. Use it to follow the turns; a real F2L insertion also depends on which pair and slot you prepare."
+      }
+    },
+    "case-study-sune": {
+      "title": "Case Study: Sune (OLL 27)",
+      "summary": "Recognize and orient the corner pattern for Sune after the last-layer edges are oriented.",
+      "sections": [
+        {
+          "heading": "Recognize the case",
+          "paragraphs": [
+            "Sune is the OLL 27 corner-orientation case. It applies when the last-layer edge stickers are already facing up and the corner stickers show the matching Sune pattern. Compare all four corners and hold the cube in the orientation you learned for the case."
+          ]
+        },
+        {
+          "heading": "Tackle it",
+          "items": [
+            "Confirm that the top-layer edges are oriented; otherwise solve the edge-orientation step first.",
+            "Align the Sune pattern with the algorithm's required front and side.",
+            "Apply R U R' U R U2 R' without changing the cube's orientation."
+          ]
+        },
+        {
+          "heading": "Check the result",
+          "paragraphs": [
+            "All four top corners should now show the top colour, so the whole top face is one colour. Their side colours may still be in the wrong places; that is a PLL task, not a reason to repeat Sune."
+          ]
+        }
+      ],
+      "demos": {
+        "sune": "The setup is generated by reversing the displayed Sune algorithm. Play R U R' U R U2 R' and watch the corner stickers turn to the top colour; the demo is a controlled case example, not a substitute for recognizing the pattern on a mixed cube."
+      }
+    },
+    "case-study-antisune": {
+      "title": "Case Study: Antisune (OLL 26)",
+      "summary": "Use the opposite-direction corner-orientation case when its sticker pattern matches.",
+      "sections": [
+        {
+          "heading": "Recognize the case",
+          "paragraphs": [
+            "Antisune is OLL 26 and is commonly taught as Sune's opposite-direction counterpart. Check the complete corner-sticker pattern, not just one visible sticker, and make sure the last-layer edges are already oriented."
+          ]
+        },
+        {
+          "heading": "Tackle it",
+          "items": [
+            "Keep the last layer on top and rotate the cube to the case's required viewing orientation.",
+            "Use the Antisune sequence R U2 R' U' R U' R'.",
+            "Check the top face after the sequence before moving on."
+          ]
+        },
+        {
+          "heading": "Avoid a false mirror",
+          "paragraphs": [
+            "Antisune is related to Sune, but do not choose it only because the pattern looks reversed from one side. If the result does not orient all corners, re-check the entire pattern and your holding angle."
+          ]
+        }
+      ],
+      "demos": {
+        "antisune": "This generated case is solved by R U2 R' U' R U' R'. Follow how the corner stickers move; in a real solve, first confirm the Antisune pattern and its orientation."
+      }
+    },
+    "case-study-oll33": {
+      "title": "Case Study: T-Shaped OLL (OLL 33)",
+      "summary": "Use the six-turn F R U R' U' F' sequence for its matching T-shaped last-layer pattern.",
+      "sections": [
+        {
+          "heading": "Read the pattern",
+          "paragraphs": [
+            "OLL 33 is often called the T-shaped case because of the arrangement of top-colour stickers. Make sure the top-layer pattern matches and use the side faces to orient it correctly before starting."
+          ]
+        },
+        {
+          "heading": "Apply the sequence",
+          "items": [
+            "Keep the target face on top and check which side of the T pattern faces front.",
+            "Perform F R U R' U' F' in order.",
+            "Recheck the top stickers; all should face up when this OLL case is solved."
+          ]
+        },
+        {
+          "heading": "Why setup matters",
+          "paragraphs": [
+            "The same six turns can have a different result on another pattern. If the top is not fully oriented afterward, do not repeat it automatically: verify the case and the front-face alignment first."
+          ]
+        }
+      ],
+      "demos": {
+        "oll33": "The playback starts from the inverse-generated OLL 33 setup and applies F R U R' U' F'. Follow the top-colour stickers as the matching pattern is oriented."
+      }
+    },
+    "case-study-tperm": {
+      "title": "Case Study: T-Perm (PLL)",
+      "summary": "Resolve a PLL pattern with an adjacent corner swap and a matching edge swap.",
+      "sections": [
+        {
+          "heading": "Check the precondition",
+          "paragraphs": [
+            "T-perm is a PLL algorithm, so the entire last-layer face must already be oriented. It swaps a pair of adjacent corners and a pair of edges. Compare the side colours with their centres to confirm that these are the pieces that need to move."
+          ]
+        },
+        {
+          "heading": "Hold and execute",
+          "items": [
+            "Keep the top colour facing up and turn U to align the T-perm pattern if needed.",
+            "Use the displayed T-perm sequence without rotating the cube halfway through.",
+            "After the sequence, use a final U adjustment if the solved layer needs alignment."
+          ]
+        },
+        {
+          "heading": "Verify",
+          "paragraphs": [
+            "The top should remain one colour, and the side stickers should now match their centres after any final adjustment. If corners and edges do not match the T-perm pattern, select a different PLL case."
+          ]
+        }
+      ],
+      "demos": {
+        "tperm": "This demo reverses the displayed T-perm to create a matching permutation, then solves it with the T-perm sequence. Notice that the top face stays oriented while pieces change positions."
+      }
+    },
+    "case-study-yperm": {
+      "title": "Case Study: Y-Perm (PLL)",
+      "summary": "Solve a PLL case with diagonal corner swaps and a corresponding edge cycle.",
+      "sections": [
+        {
+          "heading": "Recognize the case",
+          "paragraphs": [
+            "Y-perm is used when the oriented last layer has diagonal corner pieces to exchange and the edge pattern also matches this permutation. Inspect all four sides: a single view can make the corners or edges look deceptively similar to another PLL case."
+          ]
+        },
+        {
+          "heading": "Tackle it",
+          "items": [
+            "Confirm the top face is already oriented.",
+            "Identify the diagonal corner swap and check the edge positions against the Y-perm pattern.",
+            "Hold the case in the correct orientation and perform the displayed Y-perm sequence."
+          ]
+        },
+        {
+          "heading": "Check the result",
+          "paragraphs": [
+            "The top colour should remain unchanged while the corners and edges move into place. Use a U turn to align the solved faces, then verify every side against its centre."
+          ]
+        }
+      ],
+      "demos": {
+        "yperm": "The inverse of the displayed Y-perm creates the case shown here. Play the sequence and watch the diagonal corner exchange and edge movement resolve together."
+      }
+    },
+    "case-study-uaperm": {
+      "title": "Case Study: Ua-Perm (PLL)",
+      "summary": "Cycle three last-layer edges in one direction while keeping the corners in place.",
+      "sections": [
+        {
+          "heading": "Recognize the edge cycle",
+          "paragraphs": [
+            "Ua-perm is appropriate when the corners are already in their correct positions and the remaining mismatch is a three-edge cycle in the Ua direction. Compare each edge with the two centres it should join; do not rely on the top sticker alone."
+          ]
+        },
+        {
+          "heading": "Set up the direction",
+          "items": [
+            "Keep the top face oriented and identify the direction in which the three edges need to cycle.",
+            "Use U to position the case for the displayed Ua algorithm.",
+            "Perform the sequence and check that the corners stayed solved."
+          ]
+        },
+        {
+          "heading": "Ua or the opposite cycle?",
+          "paragraphs": [
+            "Ua and its opposite-direction counterpart cycle the same kind of three edges in different directions. If the edges move away from their targets, stop, undo or reset the demo, and identify the cycle direction before choosing again."
+          ]
+        }
+      ],
+      "demos": {
+        "uaperm": "This generated PLL case has the edge cycle solved by the displayed Ua sequence. Watch the corners remain in place while the three edges cycle."
+      }
+    },
+    "case-study-jbperm": {
+      "title": "Case Study: Jb-Perm (PLL)",
+      "summary": "Match an adjacent corner swap and a three-edge cycle before applying Jb-perm.",
+      "sections": [
+        {
+          "heading": "Recognize the full pattern",
+          "paragraphs": [
+            "Jb-perm swaps two adjacent corners and cycles three edges. First verify that OLL is complete, then inspect all sides to distinguish this pattern from other J-perm and PLL cases."
+          ]
+        },
+        {
+          "heading": "Tackle it",
+          "items": [
+            "Find the adjacent corner pair that is exchanged.",
+            "Trace the three-edge cycle and align the case with U turns if needed.",
+            "Apply the displayed Jb-perm sequence, keeping the cube orientation fixed."
+          ]
+        },
+        {
+          "heading": "Verify the permutation",
+          "paragraphs": [
+            "The top face should stay oriented as the corner swap and edge cycle resolve. Finish with any needed U adjustment and check that every side is a single colour."
+          ]
+        }
+      ],
+      "demos": {
+        "jbperm": "The case is generated by reversing the displayed Jb-perm. Play the algorithm to see the adjacent corner swap and three-edge cycle return to solved."
+      }
+    },
+    "f2l-overview": {
+      "title": "F2L: Solve the First Two Layers Together",
+      "summary": "Pair a corner and its matching edge, then place them into the same slot.",
+      "sections": [
+        {
+          "heading": "What F2L means",
+          "paragraphs": [
+            "F2L stands for First Two Layers. Instead of finishing all first-layer corners and then inserting middle-layer edges, you solve one corner and its matching edge as a pair. The pair goes into the space, or slot, between the first and second layers."
+          ]
+        },
+        {
+          "heading": "A simple workflow",
+          "items": [
+            "Solve the cross and keep it on the bottom.",
+            "Find a first-layer corner and the edge with the same two side colours.",
+            "Bring the two pieces together, orient the pair for its slot, and insert it.",
+            "Repeat for the remaining three slots while protecting pairs already solved."
+          ]
+        },
+        {
+          "heading": "Why it helps",
+          "paragraphs": [
+            "Pairing pieces combines two beginner steps into one continuous stage. Early on, solve pairs slowly and intuitively; speed comes from recognizing where the pieces are and how they can meet."
+          ]
+        },
+        {
+          "heading": "Common trap",
+          "paragraphs": [
+            "A corner and edge can look paired but still belong to different slots. Match both side colours to the centres before inserting, and check that the insertion does not break the cross."
+          ]
+        }
+      ]
+    },
+    "advanced-f2l-cases": {
+      "title": "Advanced F2L: Different Pair Setups",
+      "summary": "Adapt the pairing plan when pieces are split, already paired, or blocked by a solved slot.",
+      "sections": [
+        {
+          "heading": "Read the pieces before turning",
+          "paragraphs": [
+            "F2L pairs do not always start in the same place. The corner may be in the top layer or a lower slot; its edge may be beside it, in the middle layer, or already paired. Identify both pieces and their target slot before choosing moves."
+          ]
+        },
+        {
+          "heading": "Useful case families",
+          "items": [
+            "Separated pieces: bring the corner and edge into the same working area, then pair them.",
+            "Already paired pieces: orient the pair and insert it directly when the slot is open.",
+            "A piece in the wrong slot: remove or reposition it carefully before inserting the target pair.",
+            "Back-slot cases: consider solving into a back slot to keep the front view open for the next pair."
+          ]
+        },
+        {
+          "heading": "Choose a safe solution",
+          "paragraphs": [
+            "Many F2L cases have more than one valid solution. Prefer a sequence that preserves the cross and solved slots, avoids unnecessary cube rotations, and leaves the next pair easy to see. Do not memorize a move sequence without also learning the setup it expects."
+          ]
+        },
+        {
+          "heading": "Practice progression",
+          "paragraphs": [
+            "First solve the pair without a timer. Then look for fewer pauses and easier turning. If an insertion breaks a solved pair, rewind and inspect which pieces the moves affected."
+          ]
+        }
+      ]
+    },
+    "efficient-cross": {
+      "title": "Efficient Cross Construction",
+      "summary": "Plan a connected cross using edge colours, centres, and the target face before you start turning.",
+      "sections": [
+        {
+          "heading": "Know what the cross is",
+          "paragraphs": [
+            "A cross is four edge pieces joined correctly around one centre. Each edge must match both the cross-face centre and the centre on its side. A cross that only looks like a plus from above may still have the side colours misaligned."
+          ]
+        },
+        {
+          "heading": "Plan before the first turn",
+          "items": [
+            "Choose the cross colour and locate all four matching edge pieces.",
+            "Inspect where each edge is and which way it is oriented.",
+            "Look for a move order that joins edges without undoing ones already placed.",
+            "Try to solve the cross on the bottom so the top stays visible for F2L."
+          ]
+        },
+        {
+          "heading": "Make the plan efficient",
+          "paragraphs": [
+            "During inspection, trace how one edge moves and how it affects the others. Combine compatible moves and avoid turning the whole cube when a face turn will do. There is not one fixed cross sequence: the correct plan changes with the scramble."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "After the cross, check the side colour of every cross edge against its centre. If a white sticker (or your chosen cross colour) is facing up but its side colour is wrong, that edge is not solved yet."
+          ]
+        }
+      ]
+    },
+    "lookahead-technique": {
+      "title": "Lookahead: Find the Next Pair Early",
+      "summary": "Use the time spent finishing one F2L pair to locate a useful next pair.",
+      "sections": [
+        {
+          "heading": "What lookahead means",
+          "paragraphs": [
+            "Lookahead is noticing what you will solve next while your hands finish the current step. It does not mean staring at every sticker or turning faster. The aim is to reduce the pause between one pair and the next."
+          ]
+        },
+        {
+          "heading": "A beginner-friendly exercise",
+          "items": [
+            "Turn slowly enough to keep the pieces clear in your view.",
+            "While inserting one F2L pair, track one edge or corner for the next pair.",
+            "Finish the current insertion, then use what you noticed to begin the next one.",
+            "If you lose track, pause and re-identify the pair instead of guessing."
+          ]
+        },
+        {
+          "heading": "Build the habit gradually",
+          "paragraphs": [
+            "Start by tracking only one target. With practice, notice where its partner is likely to appear after the current moves. Smooth, controlled turning gives your eyes time to do this."
+          ]
+        }
+      ]
+    },
+    "finger-tricks": {
+      "title": "Finger Tricks and Comfortable Turning",
+      "summary": "Use small, repeatable finger movements to turn faces without repeatedly changing your grip.",
+      "sections": [
+        {
+          "heading": "What finger tricks are",
+          "paragraphs": [
+            "Finger tricks are ways to turn a face using a finger push or pull instead of moving your whole hand around the cube. For example, many cubers use an index-finger flick for a U turn. The exact technique depends on the move, grip, and the solver's hands."
+          ]
+        },
+        {
+          "heading": "Practice safely and accurately",
+          "items": [
+            "Begin with familiar moves such as U, R, and F, and keep the cube relaxed in your hands.",
+            "Use a motion that feels controlled and does not strain your fingers or wrist.",
+            "Practise a known sequence, such as the Sexy Move, slowly before trying it faster.",
+            "Reset your grip when needed; avoiding every regrip is not worth losing control."
+          ]
+        },
+        {
+          "heading": "Speed comes after control",
+          "paragraphs": [
+            "A fast turn that misses a layer or causes a pause is not efficient. Aim for accurate, smooth movements first, then increase speed while keeping the same control."
+          ]
+        }
+      ]
+    },
+    "petrus-method": {
+      "title": "Petrus: Build a Block, Then Orient Edges",
+      "summary": "An established approach that grows a small block and handles edge orientation before finishing the solve.",
+      "sections": [
+        {
+          "heading": "The main idea",
+          "paragraphs": [
+            "Petrus is a block-building method. A common outline begins with a 2×2×2 block, expands it to a 2×2×3 block, orients the remaining edges, finishes the first two layers, and then solves the last layer."
+          ]
+        },
+        {
+          "heading": "How the stages connect",
+          "items": [
+            "Build the initial 2×2×2 block intuitively.",
+            "Add pieces to expand the block to 2×2×3.",
+            "Orient the remaining edges before completing the rest of F2L.",
+            "Finish the last layer using a suitable last-layer approach."
+          ]
+        },
+        {
+          "heading": "What to focus on",
+          "paragraphs": [
+            "The block stages reward planning and preserving solved pieces. Edge orientation is a separate property from edge position: an edge can be in the right place but flipped. Petrus is a different solving framework, not one fixed algorithm."
+          ]
+        }
+      ]
+    },
+    "other-solving-methods": {
+      "title": "Other Established Solving Approaches",
+      "summary": "Compare layer-by-layer and corners-first approaches with CFOP, Roux, ZZ, and Petrus.",
+      "sections": [
+        {
+          "heading": "Layer-by-layer",
+          "paragraphs": [
+            "The beginner course uses a layer-by-layer approach: finish one layer, then the middle layer, then the last layer. It is an accessible way to learn piece movement and notation, even though speedsolving methods often combine work across layers."
+          ]
+        },
+        {
+          "heading": "Corners-first (CFCE)",
+          "paragraphs": [
+            "Corners-first methods solve the corners before completing the edges. CFCE is a family of corners-first approaches; the details vary, but the broad idea is to solve the corner pieces as a group and then finish the edges."
+          ]
+        },
+        {
+          "heading": "Choose a method that fits",
+          "paragraphs": [
+            "CFOP, Roux, ZZ, Petrus, layer-by-layer, and corners-first methods organize the same cube pieces in different ways. Try the planning style and piece groups that make sense to you. You can learn from more than one method without mixing their stages accidentally."
+          ],
+          "items": [
+            "Layer-by-layer emphasizes clear, sequential goals.",
+            "CFOP pairs pieces and uses dedicated last-layer stages.",
+            "Roux and Petrus emphasize block building in different ways.",
+            "ZZ handles edge orientation early; corners-first methods prioritize corners."
+          ]
+        }
+      ]
+    },
+    "commutators-conjugates": {
+      "title": "Commutators and Conjugates",
+      "summary": "Understand two useful ways to structure move sequences and reason about their effects.",
+      "sections": [
+        {
+          "heading": "Commutators",
+          "paragraphs": [
+            "A commutator is written [A, B] = A B A' B'. A and B stand for move sequences, and a prime means to perform that sequence in reverse order with every turn inverted. The sequence performs A, then B, then undoes A and B."
+          ],
+          "items": [
+            "A familiar example is [R, U] = R U R' U', also known as the Sexy Move.",
+            "Commutators are useful for understanding how move sequences interact and for constructing controlled piece cycles.",
+            "A commutator does not automatically solve a particular case; its effect depends on A, B, and the cube state."
+          ]
+        },
+        {
+          "heading": "Conjugates",
+          "paragraphs": [
+            "A conjugate has the form A B A'. Think of A as a setup that brings a target into position, B as the move or sequence you want to apply there, and A' as the undo of the setup. The overall effect is B in a changed location."
+          ]
+        },
+        {
+          "heading": "How to reason about them",
+          "paragraphs": [
+            "Track which pieces A moves, what B does in the setup position, and how A' brings the rest back. Test the complete sequence on a known state; do not assume that a familiar-looking pattern has a desired effect."
+          ]
+        }
+      ],
+      "demos": {
+        "commutator": "R U R' U' is the commutator [R, U]: do R, do U, undo R, then undo U. This playback illustrates the structure; it is not being presented as a solution for every case.",
+        "conjugate": "R U R' is the conjugate R U R': turn R to set up, do U, then undo R. Follow the setup and undo in the playback; the example explains the structure rather than prescribing a solve."
+      }
+    },
+    "move-cancellation": {
+      "title": "Move Cancellation",
+      "summary": "Simplify a sequence by combining adjacent turns of the same face and removing inverse pairs.",
+      "sections": [
+        {
+          "heading": "The basic rules",
+          "paragraphs": [
+            "A turn followed immediately by its inverse cancels: R R' leaves the cube as it was. Two quarter turns in the same direction combine into a half turn, so R R becomes R2. The same rules apply to every face."
+          ]
+        },
+        {
+          "heading": "Read the sequence in order",
+          "paragraphs": [
+            "For example, R U U' R' simplifies because U U' cancels, leaving R R', which also cancels. The displayed sequence is deliberately redundant to show cancellation; it is an identity, not a solving algorithm."
+          ]
+        },
+        {
+          "heading": "Use cancellation carefully",
+          "paragraphs": [
+            "Only adjacent turns can be combined directly. Moves on different faces generally cannot be swapped freely because changing their order may change the result. After simplifying a longer sequence, verify that it has the same effect as the original."
+          ]
+        }
+      ],
+      "demos": {
+        "cancellation": "This intentionally redundant sequence starts and ends solved: U and U' cancel, then R and R' cancel. Step through it to see intermediate turns; it is a notation example, not a solving algorithm."
+      }
+    },
+    "cube-rotations": {
+      "title": "Cube Rotations and Keeping Your Orientation",
+      "summary": "Distinguish rotating the whole cube from turning one face, and track how rotations change the reference frame.",
+      "sections": [
+        {
+          "heading": "A rotation moves the whole puzzle",
+          "paragraphs": [
+            "A face turn moves one layer. A cube rotation turns the entire cube in your hands, so all six faces change their positions in your view. In standard notation, x rotates like an R turn, y like a U turn, and z like an F turn; these letters describe whole-cube rotations, not layer turns."
+          ]
+        },
+        {
+          "heading": "Why orientation matters",
+          "paragraphs": [
+            "After rotating the cube, the stickers and pieces have not changed relative to each other, but the face names you see from the front have changed. An algorithm written for one orientation may therefore need its face turns reinterpreted."
+          ]
+        },
+        {
+          "heading": "Use rotations deliberately",
+          "items": [
+            "During case recognition, choose a comfortable view before starting an algorithm.",
+            "Avoid rotating in the middle of an algorithm unless you know how to translate the remaining moves.",
+            "When comparing solutions, distinguish a whole-cube rotation from a turn that changes the puzzle state."
+          ]
+        }
+      ]
+    },
+    "move-efficiency": {
+      "title": "Move Efficiency and Move Counts",
+      "summary": "Understand common move-counting rules and why fewer moves do not always mean a faster solve.",
+      "sections": [
+        {
+          "heading": "Two common counting systems",
+          "paragraphs": [
+            "In the half-turn metric (HTM), a face turn such as R, R', or R2 counts as one move. In the quarter-turn metric (QTM), a half turn such as R2 counts as two quarter turns. A reported move count is meaningful only when its metric is clear."
+          ]
+        },
+        {
+          "heading": "Efficiency is more than the count",
+          "paragraphs": [
+            "A shorter sequence can be awkward to execute, require extra cube rotations, or hide the next case. A slightly longer sequence may flow better for a particular solver. Efficient solving balances move count, recognition, turning comfort, and fewer pauses."
+          ]
+        },
+        {
+          "heading": "Compare fairly",
+          "items": [
+            "Use the same move metric when comparing algorithms.",
+            "Count any setup turns consistently.",
+            "Practise both sequences at a controlled speed before judging which is faster."
+          ]
+        }
+      ]
+    },
+    "algorithm-optimization": {
+      "title": "Algorithm Optimisation",
+      "summary": "Improve an algorithm only while preserving its exact effect on the intended case.",
+      "sections": [
+        {
+          "heading": "What optimisation means",
+          "paragraphs": [
+            "Optimising an algorithm means finding a version that is easier or more efficient for its intended case. Possible improvements include cancelling adjacent moves, reducing unnecessary regrips, or choosing a sequence that flows better for your hands."
+          ]
+        },
+        {
+          "heading": "A safe process",
+          "items": [
+            "Record the original algorithm and the case it solves.",
+            "Make one change at a time, using valid cancellations or a verified equivalent sequence.",
+            "Apply both versions to the same setup and check that they reach the same result.",
+            "Practise the candidate slowly, then compare execution and recognition."
+          ]
+        },
+        {
+          "heading": "Do not optimise by guesswork",
+          "paragraphs": [
+            "Reordering turns can change the cube state. A shorter-looking sequence is not equivalent unless its effect has been proved or tested. Keep a reliable original until the replacement has been verified."
+          ]
+        }
+      ]
+    },
+    "recognition-techniques": {
+      "title": "Recognising Cases Reliably",
+      "summary": "Use stable visual cues and the cube centres to identify a case before reaching for an algorithm.",
+      "sections": [
+        {
+          "heading": "Build a repeatable scan",
+          "paragraphs": [
+            "Start by deciding whether the last layer is oriented. Then scan the side stickers around the top layer and compare them with the fixed centres. Check both corners and edges, not just the top face or one side."
+          ]
+        },
+        {
+          "heading": "Use useful cues",
+          "items": [
+            "For OLL, focus on the arrangement of top-colour stickers.",
+            "For PLL, focus on which corners and edges are in the wrong positions.",
+            "Use a distinctive side pattern as a quick cue, then confirm the rest of the case.",
+            "Use U turns to align a known case, and account for any final AUF."
+          ]
+        },
+        {
+          "heading": "Avoid false matches",
+          "paragraphs": [
+            "Two cases can look alike from one angle. Rotate the view or cube and confirm the remaining sides before starting. If the result is unexpected, pause and re-identify the case rather than repeating algorithms at random."
+          ]
+        }
+      ]
+    }
+  }
+}

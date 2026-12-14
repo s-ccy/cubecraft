@@ -1,0 +1,572 @@
+{
+  "ui": {
+    "title": "Lernen",
+    "intro": "Ein strukturierter Kurs von den Würfelgrundlagen und einer Anfängermethode bis zu Algorithmen für die letzte Ebene und fortgeschrittenen Ansätzen wie CFOP, Roux und ZZ. Arbeite die Lektionen der Reihe nach durch oder entdecke eine Methode, die dich interessiert.",
+    "moduleLabel": "Modul {{number}}",
+    "modules": {
+      "1": "Erste Schritte",
+      "2": "Würfelnotation",
+      "3": "Grundlegende Konzepte",
+      "4": "Anfängermethode",
+      "5": "Methoden für die letzte Ebene: OLL und PLL",
+      "6": "Speedcubing-Techniken",
+      "7": "Alternative Lösungsmethoden",
+      "8": "Fortgeschrittene Konzepte",
+      "9": "Geführte Fallstudien"
+    },
+    "moduleDescriptions": {
+      "5": "Lerne, wie OLL die letzte Ebene orientiert und PLL ihre Teile an die endgültigen Positionen bringt.",
+      "6": "Lerne CFOP, F2L, Kreuzplanung, Vorausschau und Fingertricks Schritt für Schritt.",
+      "7": "Vergleiche etablierte Methoden, die den Würfel auf verschiedene Weise lösen, darunter Roux, ZZ und Petrus.",
+      "8": "Verstehe die Notation und Ideen hinter Kommutatoren, Konjugaten, Zugvereinfachungen, Rotationen und Optimierung.",
+      "9": "Wende frühere Lektionen in geführten Fallstudien zu F2L, OLL und PLL an."
+    },
+    "lessonCount": "Lektion {{current}} von {{total}}",
+    "progressLabel": "Lektionsfortschritt",
+    "previous": "Vorherige Lektion",
+    "next": "Nächste Lektion",
+    "backToLearn": "Zurück zur Lernübersicht",
+    "backToDashboard": "Zurück zur Übersicht",
+    "startCourse": "Kurs starten",
+    "demonstration": "Demonstration",
+    "demoVisual": "Visuelle Demonstration",
+    "demoText": "Texterklärung",
+    "demoViewLabel": "Darstellung dieser Demonstration auswählen",
+    "demoIntro": "Die Demonstration beginnt mit einem gelösten Würfel. Spiele sie ab, halte sie an, gehe Zug für Zug vor oder drehe die Ansicht.",
+    "demoCaseIntro": "Dieser Fall wurde durch Umkehren der angezeigten Zugfolge erstellt. Spiele die Züge ab, um den Würfel zu lösen.",
+    "demoMoves": "Die Züge: <notation>{{moves}}</notation>",
+    "staticDemo": "Sieh dir den Würfel an. Drehe die Ansicht, um alle Seiten zu sehen.",
+    "steps": "Schritte",
+    "noSteps": "Diese Demonstration enthält keine Züge. Verwende die Ansichtssteuerung, um den Würfel anzusehen.",
+    "highlightNote": "Hervorgehobene Aufkleber leuchten, damit du diese Teile verfolgen kannst.",
+    "describe": {
+      "clockwise": "Drehe die Seite {{face}} im Uhrzeigersinn.",
+      "counterClockwise": "Drehe die Seite {{face}} gegen den Uhrzeigersinn.",
+      "half": "Drehe die Seite {{face}} um eine halbe Umdrehung."
+    },
+    "faceNames": {
+      "U": "Oben",
+      "D": "Unten",
+      "L": "Links",
+      "R": "Rechts",
+      "F": "Vorne",
+      "B": "Hinten"
+    },
+    "notFound": "Diese Lektion gibt es nicht. Wähle eine aus der Lernübersicht."
+  },
+  "lessons": {
+    "introduction": {
+      "title": "Einführung in den Rubik-Würfel",
+      "summary": "Was das Puzzle ist und wie der standardmäßige 3×3×3-Würfel aussieht.",
+      "sections": [
+        {"heading": "Was ist der Würfel?", "paragraphs": ["Der Rubik-Würfel ist ein Puzzle aus kleineren Würfeln, die sich um einen zentralen Kern drehen. Jede Seite ist ein 3-mal-3-Raster aus farbigen Aufklebern. Bei einem gemischten Würfel sind die Farben durcheinander; das Ziel ist, jede Seite wieder einfarbig zu machen."]},
+        {"heading": "Der standardmäßige 3×3×3-Würfel", "paragraphs": ["Der Standardwürfel hat 26 sichtbare Teile und einen verborgenen Kern. Die sichtbaren Teile sind 6 Mittelsteine, 12 Kantensteine und 8 Ecksteine. Der Kern hält die Mittelsteine zusammen, sodass sie sich nie relativ zueinander bewegen."]},
+        {"heading": "Probiere es aus", "paragraphs": ["Der Würfel unten ist gelöst. Drehe die Ansicht, um alle sechs Seiten zu betrachten, und fahre dann mit der nächsten Lektion fort."]}
+      ]
+    },
+    "faces-colours": {
+      "title": "Die sechs Seiten und ihre Farben",
+      "summary": "Jede Seite hat eine feste Farbe. Sie zu kennen ist der erste Schritt, um einen Würfel zu lesen.",
+      "sections": [
+        {"heading": "Sechs Seiten", "paragraphs": ["Der Würfel hat sechs Seiten: Oben, Unten, Links, Rechts, Vorne und Hinten. Im gelösten Zustand zeigt nur der mittlere Aufkleber jeder Seite ihre Farbe."]},
+        {"heading": "Standardfarben in dieser App", "paragraphs": ["In dieser App ist Oben weiß, Rechts rot, Vorne grün, Unten gelb, Links orange und Hinten blau. Gegenüber liegen Weiß und Gelb, Rot und Orange sowie Grün und Blau."], "items": ["Weiß liegt gegenüber von Gelb", "Rot liegt gegenüber von Orange", "Grün liegt gegenüber von Blau"]},
+        {"heading": "Sieh dir die weiße Seite an", "paragraphs": ["Die Demonstration unten hebt die weißen Aufkleber hervor. Sie bilden die obere Seite sowie die Kanten und Ecken darum herum."]}
+      ]
+    },
+    "pieces": {
+      "title": "Mittelsteine, Kanten und Ecken",
+      "summary": "Der Würfel hat drei Arten sichtbarer Teile, die sich jeweils anders bewegen.",
+      "sections": [
+        {"heading": "Mittelsteine", "paragraphs": ["Jede Seite hat einen Mittelstein mit einer Farbe. Die Mittelsteine sind am Kern befestigt und bleiben relativ zueinander an derselben Stelle. Ihre Farbe benennt die Seite."]},
+        {"heading": "Kanten", "paragraphs": ["Ein Kantenstein hat zwei farbige Aufkleber und liegt zwischen zwei Mittelsteinen. Es gibt 12 Kantensteine."]},
+        {"heading": "Ecken", "paragraphs": ["Ein Eckstein hat drei farbige Aufkleber und sitzt an einer Würfelecke. Es gibt 8 Ecksteine. Die unten hervorgehobenen Aufkleber sind weiß und gehören neben dem Mittelstein auch zu den Kanten und Ecken der weißen Seite."]}
+      ]
+    },
+    "piece-movement": {
+      "title": "So bewegen sich Würfelteile",
+      "summary": "Eine Drehung bewegt eine ganze Ebene. Beobachte, wie die Teile um den Würfel wandern.",
+      "sections": [
+        {"heading": "Eine Drehung bewegt eine Ebene", "paragraphs": ["Wenn du eine Seite drehst, bewegen sich die vier Teile dieser Ebene gemeinsam um die Seite. Der übrige Würfel bleibt still. Der Mittelstein der gedrehten Seite bleibt an seinem Platz."]},
+        {"heading": "Beobachte eine Drehung", "paragraphs": ["Die erste Demonstration dreht die obere Seite einmal. Die zweite dreht die rechte Seite einmal. Achte darauf, welche Teile die Seite verlassen und welche hinzukommen."]}
+      ]
+    },
+    "orientation": {
+      "title": "Die Würfelorientierung verstehen",
+      "summary": "Die Orientierung beschreibt, in welche Richtung ein Teil zeigt und wie du den Würfel beim Lesen hältst.",
+      "sections": [
+        {"heading": "Den Würfel halten", "paragraphs": ["Orientierung hat zwei Bedeutungen. Die erste beschreibt, wie du den Würfel hältst. Halte die Seite, an der du arbeitest, oben oder vorne. Behalte diese Haltung während einer ganzen Methode bei, damit die Anweisungen stimmen."]},
+        {"heading": "Ausrichtung der Teile", "paragraphs": ["Die zweite Bedeutung ist die Ausrichtung der einzelnen Teile. Eine Ecke kann am richtigen Platz sitzen und trotzdem verdreht sein. Zum Lösen muss jedes Teil an der richtigen Stelle sein und in die richtige Richtung zeigen."]},
+        {"heading": "Drehe die Vorderseite", "paragraphs": ["Die Demonstration unten dreht die Vorderseite. Beobachte, wie sich die Teile darum beim Drehen verschieben."]}
+      ]
+    },
+    "handling": {
+      "title": "Grundlegendes Halten und Drehen",
+      "summary": "Ein guter Griff und flüssige Drehungen erleichtern das Lernen und vermeiden Fehler.",
+      "sections": [
+        {"heading": "Griff", "paragraphs": ["Halte den Würfel mit den Fingerspitzen an den äußeren Teilen, damit sich der Kern frei drehen kann. Drücke nicht fest auf die Mittelsteine; bei einem billigen Würfel können sie herausspringen."]},
+        {"heading": "Drehen", "paragraphs": ["Drehe mit einer kurzen, flüssigen Bewegung des Daumens oder Zeigefingers. Achte auf gleichmäßige statt schnelle Drehungen. Mit Übung kommt das Tempo."]},
+        {"heading": "Eine Zugfolge lesen", "paragraphs": ["Die Demonstration spielt unten eine kurze Zugfolge ab. Halte sie nach jedem Zug an und prüfe, wohin sich die Teile bewegt haben. So prägt sich die Methode ein."]}
+      ]
+    },
+    "notation-letters": {
+      "title": "Singmaster-Notation: U, D, L, R, F, B",
+      "summary": "Standardbuchstaben benennen jede Seite und ermöglichen es, einen ganzen Algorithmus aufzuschreiben.",
+      "sections": [
+        {"heading": "Die sechs Buchstaben", "paragraphs": ["U steht für Up (Oben), D für Down (Unten), L für Left (Links), R für Right (Rechts), F für Front (Vorne) und B für Back (Hinten). Ein einzelner Buchstabe bedeutet, die Seite von dieser Seite aus gesehen eine Vierteldrehung im Uhrzeigersinn zu drehen."], "items": ["U: obere Seite", "D: untere Seite", "L: linke Seite", "R: rechte Seite", "F: Vorderseite", "B: Rückseite"]},
+        {"heading": "Jeden Buchstaben sehen", "paragraphs": ["Jede Demonstration unten dreht eine Seite. Gehe die Züge Schritt für Schritt durch und prüfe, ob jeder Buchstabe die erwartete Seite bewegt."]}
+      ]
+    },
+    "notation-modifiers": {
+      "title": "Prime-Züge und Doppeldrehungen",
+      "summary": "Ein kleines Zeichen hinter einem Buchstaben ändert die Richtung oder den Umfang der Drehung.",
+      "sections": [
+        {"heading": "Prime", "paragraphs": ["Ein Apostroph, etwa bei R', bedeutet eine Vierteldrehung gegen den Uhrzeigersinn. Es ist die Umkehrung des einfachen Buchstabens: R gefolgt von R' bringt die Seite in ihre Ausgangslage zurück."]},
+        {"heading": "Doppeldrehung", "paragraphs": ["Eine 2 hinter einem Buchstaben, etwa R2, bedeutet eine halbe Drehung. Die Richtung spielt dabei keine Rolle, denn zwei Drehungen in beliebiger Richtung ergeben dasselbe."]},
+        {"heading": "Vergleiche sie", "paragraphs": ["Spiele unten R' und danach R2 ab. Vergleiche beide mit dem einfachen R aus der vorherigen Lektion."]}
+      ]
+    },
+    "notation-sequences": {
+      "title": "Zugfolgen und Algorithmen",
+      "summary": "Algorithmen sind kurze, auswendig gelernte Zugfolgen, die einige Teile bewegen und den Rest unangetastet lassen.",
+      "sections": [
+        {"heading": "Zugfolgen", "paragraphs": ["Züge werden von links nach rechts notiert und in dieser Reihenfolge ausgeführt. Leerzeichen trennen die Züge. Eine Folge in Klammern oder mit Wiederholungszahl ist eine Kurzschreibweise für mehrere Züge."]},
+        {"heading": "Einen Algorithmus lesen", "paragraphs": ["Lies immer einen Zug nach dem anderen. Führe ihn aus, prüfe den Würfel und mache dann weiter. Algorithmen sind nur nützlich, wenn du den Zweck der Züge kennst. Lerne die Buchstaben daher nicht auswendig, ohne ihre Wirkung zu beobachten."]},
+        {"heading": "Inverse eines Algorithmus", "paragraphs": ["Die inverse Zugfolge macht eine Sequenz rückgängig. Kehre die Zugreihenfolge um und invertiere jeden Zug. Zum Beispiel ist die Inverse von R U gleich U' R'."]},
+        {"heading": "Demonstrationen", "paragraphs": ["Die erste Demonstration spielt eine Zugfolge ab, die oft Sexy Move genannt wird. Die zweite zeigt ein übliches Einsetzen eines Ecks in die erste Ebene, das später im Kurs verwendet wird."]}
+        ]
+      },
+      "turn-types": {
+        "title": "Seiten-, Ebenen- und Würfelrotationen",
+        "summary": "Verschiedene Drehungsarten bewegen unterschiedliche Teile des Würfels.",
+        "sections": [
+          {"heading": "Seitendrehungen", "paragraphs": ["Eine Seitendrehung bewegt die äußere Ebene einer Würfelseite. Alle Notationen in diesem Kurs bezeichnen Seitendrehungen, die von der App-Engine abgespielt werden können. Sie sind die Bausteine aller Zugfolgen und Algorithmen, die du lernst."]},
+          {"heading": "Ebenendrehungen", "paragraphs": ["Bei einer Ebenendrehung bewegen sich zwei Ebenen gleichzeitig, etwa die äußere und die mittlere. Manche Bücher schreiben sie mit Kleinbuchstaben oder mit M, E und S. Die App animiert keine Ebenendrehungen; verstehe sie daher als Beschreibung einer größeren Bewegung."]},
+          {"heading": "Rotationen des ganzen Würfels", "paragraphs": ["Eine Würfelrotation dreht den gesamten Würfel, ohne die relative Lage der Teile zu verändern. Sie wird mit x, y oder z notiert. Verwende die Ansichtssteuerung, um den Würfel aus einem anderen Winkel zu betrachten, statt ihn in der Demonstration zu drehen."]},
+          {"heading": "Probiere die Drehungen aus", "paragraphs": ["Die erste Demonstration zeigt eine Vierteldrehung der rechten Seite. Die zweite dreht die obere Seite halb. Die dritte zeigt eine Vierteldrehung vorne und die vierte eine halbe Drehung hinten."]}
+        ]
+      },
+      "orientation-permutation": {
+        "title": "Kanten- und Eckenorientierung sowie Permutation",
+        "summary": "Jedes Teil hat einen Platz und eine Ausrichtung. Zum Lösen muss beides stimmen.",
+        "sections": [
+          {"heading": "Permutation", "paragraphs": ["Die Permutation beschreibt, welches Teil sich an welchem Platz befindet. Zwei Ecken miteinander zu vertauschen ist eine Eckenpermutation."]},
+          {"heading": "Orientierung", "paragraphs": ["Die Orientierung beschreibt, in welche Richtung ein Teil an seinem Platz zeigt. Eine Kante kann am richtigen Platz liegen und dennoch umgedreht sein; eine Ecke kann richtig liegen und dennoch verdreht sein. Jede Zugfolge kann die Orientierung auf bestimmte Weise verändern."]},
+          {"heading": "Beobachte den Zyklus", "paragraphs": ["Die Demonstration spielt unten eine Zugfolge ab, die mehrere Teile bewegt. Halte sie an, verfolge ein bewegtes Teil und finde heraus, wohin es gelangt ist."]}
+        ]
+      },
+      "centres-and-states": {
+        "title": "Mittelfarben abgleichen und Würfelzustände erkennen",
+        "summary": "Die Mittelsteine zeigen, welche Farbe zu jeder Seite gehört; der Zustand beschreibt, wie weit der Würfel vom gelösten Zustand entfernt ist.",
+        "sections": [
+          {"heading": "Mittelsteine abgleichen", "paragraphs": ["Da sich die Mittelsteine relativ zueinander nicht bewegen, benennt die Farbe jedes Mittelsteins seine Seite. Bei einem gelösten Würfel passt jeder Mittelstein zu seiner Seite. Nutze sie als Bezugspunkte, wenn du einen gemischten Würfel untersuchst."]},
+          {"heading": "Einen Zustand erkennen", "paragraphs": ["Ein Zustand ist die vollständige Anordnung des Würfels. Viele Zustände sehen unterschiedlich aus, haben aber dieselbe Struktur. Ein Würfel mit nur einer verdrehten Ecke kann beispielsweise nicht durch einen einzelnen Zug entstehen."]},
+          {"heading": "Sieh dir die Mittelsteine an", "paragraphs": ["Die Demonstration hebt den grünen Mittelstein vorne hervor. Prüfe damit, ob der Mittelstein zu der Seite passt, die er benennt."]}
+        ]
+      },
+      "layer-concept": {
+        "title": "Das Ebenenprinzip",
+        "summary": "Die Anfängermethode löst den Würfel Ebene für Ebene und beginnt mit der weißen Seite.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Lerne, den Würfel als drei Ebenen zu betrachten: die erste, die mittlere und die letzte Ebene. Löse jede Ebene vollständig, bevor du mit der nächsten beginnst."]},
+          {"heading": "Warum Ebenen?", "paragraphs": ["Eine Ebene besteht aus neun Aufklebern auf einer Würfelseite und den angrenzenden Teilen. Wenn eine Ebene gelöst ist, können die folgenden Schritte Algorithmen verwenden, die sie gelöst lassen."]},
+          {"heading": "Vorgehensplan", "paragraphs": ["Dieser Kurs löst zuerst die weiße Seite, dann die mittlere Ebene und zuletzt die gelbe Seite. Die hervorgehobenen weißen Aufkleber unten zeigen die erste Ebene."]}
+        ]
+      },
+      "white-cross": {
+        "title": "Das weiße Kreuz bilden",
+        "summary": "Ordne die vier weißen Kanten um den weißen Mittelstein an und gleiche ihre Seitenfarben ab.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Bilde ein weißes Plus auf der weißen Seite. Jede weiße Kante muss neben dem Mittelstein liegen, der ihrer anderen Farbe entspricht."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Suche nach weißen Kantensteinen. Jeder hat einen weißen Aufkleber und einen zweiten Aufkleber in einer Seitenfarbe. Diese zweite Farbe muss zum Mittelstein der betreffenden Seite passen."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Eine weiße Kante in der unteren Ebene liegt richtig, wenn ihr weißer Aufkleber nach unten zeigt und der Seitenaufkleber zum darunterliegenden Mittelstein passt. Eine falsch liegende Kante muss bewegt werden."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["In diesem Schritt werden nur die weißen Kanten bewegt. Nimm jede Kante von ihrem Platz und bringe sie neben den passenden Mittelstein auf die weiße Seite. Verwende einfache Drehungen statt Algorithmen und störe keine bereits eingesetzte weiße Kante."]},
+          {"heading": "Algorithmus", "paragraphs": ["Für diesen Schritt gibt es keinen festen Algorithmus. Drehe Seiten und obere Ebene, um jede Kante an ihren Platz zu bringen."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Das Kreuz ist die Grundlage der gesamten Methode. Alle späteren Schritte setzen korrekt platzierte weiße Kanten voraus; wenn du das Kreuz zuerst bildest, musst du sie später nicht wiederholt korrigieren."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Eine weiße Kante so einsetzen, dass ihr weißer Aufkleber zur Seite zeigt. Das sieht fertig aus, ist aber ein falsches Kreuz. Außerdem kann beim Einsetzen der nächsten Kante eine bereits fertige verschoben werden."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Die weiße Seite zeigt ein Plus, und jede weiße Kante passt zum benachbarten Mittelstein. Die hervorgehobenen Aufkleber unten zeigen das fertige Kreuz."]}
+        ]
+      },
+      "first-layer-corners": {
+        "title": "Die Ecken der ersten Ebene vervollständigen",
+        "summary": "Setze jede weiße Ecke mit einem wiederholten Algorithmus in die erste Ebene ein.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Vervollständige die weiße Seite, indem du die vier weißen Ecken neben ihre passenden Mittelsteine setzt. Damit ist die erste Ebene gelöst."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Suche nach weißen Ecken in der unteren Ebene. Jede hat einen weißen Aufkleber und zwei Seitenaufkleber, die zu zwei Mittelsteinen passen müssen."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Eine Ecke sitzt richtig, wenn ihre Farben zu den angrenzenden Mittelsteinen passen. Eine Ecke, die unten liegt, aber falsch positioniert ist, muss mit dem folgenden Algorithmus bewegt werden."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["Halte den Würfel so, dass sich die Zielecke unten hinten rechts befindet und ihr weißer Aufkleber nach rechts zeigt. Führe dann den Algorithmus aus. Er bewegt diese Ecke in die obere Ebene."]},
+          {"heading": "Algorithmus", "paragraphs": ["Führe R' U' R U aus. Drehe zwischen den Wiederholungen nur die obere Ebene. Wiederhole die Sequenz, bis jede Ecke sitzt."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Der Algorithmus bewegt eine Ecke aus der unteren in die obere Ebene, während das Kreuz oben erhalten bleibt. Wenn du die obere Ebene zwischen den Wiederholungen drehst, kannst du nacheinander jede Position füllen."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Vergessen, dass der weiße Aufkleber der Ecke vor dem Algorithmus nach rechts zeigen muss. Ein weiterer Fehler ist, die obere Ebene stärker als vorgesehen zu drehen und dadurch das Kreuz zu zerstören."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Die weiße Seite ist vollständig weiß und die beiden unteren Aufkleber jeder Seite passen zu deren Mittelstein. Die hervorgehobenen Aufkleber unten zeigen die fertige erste Ebene."]}
+        ]
+      },
+      "middle-layer-edges": {
+        "title": "Die Kanten der mittleren Ebene lösen",
+        "summary": "Setze die vier Kanten der mittleren Ebene ein; für jede Richtung gibt es einen Algorithmus.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Vervollständige die mittlere Ebene, indem du die vier Kanten ohne gelben Aufkleber einsetzt. Jede muss zwischen den beiden Mittelsteinen liegen, zu denen sie passt."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Suche in der unteren Ebene nach Kanten ohne gelben Aufkleber. Diese Kanten gehören in die mittlere Ebene und sind noch nicht eingesetzt."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Eine Kante sitzt im richtigen Platz, wenn ihre beiden Farben zu den Mittelsteinen auf beiden Seiten passen. Die gelbe Seite liegt unten; Kanten der mittleren Ebene dürfen daher kein Gelb zeigen."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["Bringe die Kante nach unten an die hintere Position, wobei ihre Farbe zur passenden Seite zeigt. Führe dann den Algorithmus für diese Seite aus. Die Demonstration zeigt die Variante für rechts."]},
+          {"heading": "Algorithmus", "paragraphs": ["Für eine Kante, die nach rechts gehört, führe D R D' R' D' B' D B aus. Für links verwende das Spiegelbild dieses Algorithmus: Ersetze R durch L und rechts durch links."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Der Algorithmus hebt die Kante in die mittlere Ebene, während die erste Ebene und der übrige Teil der mittleren Ebene erhalten bleiben. Die Züge der unteren Ebene werden durch die passenden späteren Züge rückgängig gemacht."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Den Algorithmus für rechts bei einer Kante für links verwenden, wodurch sie im falschen Platz landet. Auch eine Kante mit gelbem Aufkleber ist ungeeignet, da der Algorithmus sie nicht einsetzen kann."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Die mittlere Ebene ist fertig, wenn jede ihrer Kanten zu den Mittelsteinen auf beiden Seiten passt und keine Kante dieser Ebene mehr unten liegt. Die hervorgehobenen Aufkleber unten zeigen die Kante, die die Demonstration einsetzt."]}
+        ]
+      },
+      "yellow-cross": {
+        "title": "Das gelbe Kreuz bilden",
+        "summary": "Bilde ein gelbes Plus auf der letzten Ebene, um die letzten Lösungsschritte vorzubereiten.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Bilde ein gelbes Plus auf der gelben Seite. Die Kanten müssen noch nicht zu den seitlichen Mittelsteinen passen; hier geht es nur um ihre Orientierung."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Sieh dir die gelben Aufkleber auf der gelben Seite an. Ihre Form zeigt, welcher Algorithmus passt. Es gibt drei Formen: Punkt, L und Linie."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Bei einem Punkt gibt es keine gelben Kantenaufkleber auf der Seite. Ein L besteht aus zwei benachbarten gelben Kanten, eine Linie aus zwei gegenüberliegenden."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["Nur die gelben Kanten werden bewegt. Halte den Würfel so, dass das Muster zur nötigen Ausgangslage des Algorithmus passt. Beim Punkt führst du ihn einmal aus. Beim L drehst du die Seite, bis das L hinten links liegt. Bei einer Linie richtest du sie von links nach rechts aus."]},
+          {"heading": "Algorithmus", "paragraphs": ["Führe B R D R' D' B' aus. Wiederhole ihn, bis auf der gelben Seite ein Plus erscheint."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Der Algorithmus dreht die Kanten der gelben Seite auf feste Weise und lässt die ersten beiden Ebenen unangetastet. Jede Wiederholung verändert nur die gelben Aufkleber."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Die untere Ebene vor dem Algorithmus zu weit oder zu wenig drehen und dadurch die erste Ebene bewegen. Ein weiterer Fehler ist, die falsche Seite anzusehen: Die gelbe Seite befindet sich unten."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Auf der gelben Seite ist ein Plus zu sehen. Die hervorgehobenen Aufkleber unten zeigen das fertige gelbe Kreuz."]}
+        ]
+      },
+      "last-layer-corner-orientation": {
+        "title": "Die Ecken der letzten Ebene orientieren",
+        "summary": "Drehe die gelben Ecken so, dass ihre gelben Aufkleber nach unten zeigen.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Sorge dafür, dass bei allen vier gelben Ecken Gelb nach unten zeigt, sodass die gelbe Seite vollständig gelb ist. Die Ecken müssen noch nicht am richtigen Platz liegen."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Betrachte die vier Ecken der gelben Seite. Bei einigen zeigt Gelb nach oben, bei anderen auf eine Seite."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Eine Ecke ist richtig orientiert, wenn ihr gelber Aufkleber nach unten zeigt. Zeigt er auf eine Seite, ist sie falsch orientiert."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["Verändert werden nur die vier gelben Ecken. Falls bereits eine Ecke orientiert ist, halte sie vorne rechts auf der gelben Seite; andernfalls nimm eine beliebige Ecke an dieser Position und führe den Algorithmus aus."]},
+          {"heading": "Algorithmus", "paragraphs": ["Führe R D R' D R D2 R' aus. Drehe zwischen den Wiederholungen die gelbe Seite und wiederhole den Algorithmus, bis alle Ecken orientiert sind."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Der Algorithmus verdreht die vordere rechte Ecke der gelben Seite und lässt Kanten und übrige Ecken unangetastet. Durch Drehen der gelben Seite gelangt die nächste Ecke nach vorne rechts."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Den Algorithmus ausführen, obwohl keine gelbe Ecke korrekt ist, kann die Orientierung verschlechtern. Ein weiterer Fehler ist, versehentlich die obere Ebene zu drehen und dadurch die erste Ebene rückgängig zu machen."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Alle Aufkleber der gelben Seite sind gelb. Die Ecken können noch falsch stehen; das wird im nächsten Schritt korrigiert."]}
+        ]
+      },
+      "last-layer-corner-positions": {
+        "title": "Die Ecken der letzten Ebene positionieren",
+        "summary": "Bringe die gelben Ecken an ihre Plätze, ohne ihre Orientierung zu verändern.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Setze jede gelbe Ecke an die richtige Stelle. Ihre Farben müssen zu den beiden benachbarten Mittelsteinen passen."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Sieh dir die Ecken auf der gelben Seite an. Suche eine Ecke, die bereits richtig steht, oder achte auf vertauschte Ecken."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Eine Ecke ist korrekt, wenn ihre Farben zu den angrenzenden Mittelsteinen passen. Manche Würfel haben eine richtige Ecke, andere keine. In diesem Fall führst du den Algorithmus einmal aus, um eine zu erzeugen."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["Halte den Würfel so, dass eine richtige Ecke hinten links auf der gelben Seite liegt. Diese Ecke bleibt an ihrem Platz. Mit dem Algorithmus bewegst du die anderen drei."]},
+          {"heading": "Algorithmus", "paragraphs": ["Führe R' B R' F2 R B' R' F2 R2 aus. Sind die Ecken noch falsch, drehe die gelbe Seite und wiederhole den Algorithmus."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Der Algorithmus lässt drei Ecken der gelben Seite zyklisch wandern und verändert weder Kanten noch die Eckenorientierung. Die Ecke hinten links bleibt stehen und dient als Bezugspunkt."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Den Würfel mit der falschen Ecke hinten links halten und dadurch eine richtige Ecke bewegen. Ein weiterer Fehler ist, die Orientierung auszulassen; dann kann der Zyklus nicht abgeschlossen werden."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Jede Ecke passt zu den angrenzenden Mittelsteinen. Der Würfel ist bis auf die Kanten der letzten Ebene gelöst, die noch eingesetzt werden müssen."]}
+        ]
+      },
+      "last-layer-edge-positions": {
+        "title": "Die Kanten der letzten Ebene positionieren",
+        "summary": "Vervollständige den Würfel, indem du die letzten vier Kanten an ihre Plätze bringst.",
+        "sections": [
+          {"heading": "Ziel", "paragraphs": ["Bringe die vier Kanten der gelben Seite an die richtigen Stellen, um den Würfel zu lösen."]},
+          {"heading": "Worauf achten?", "paragraphs": ["Betrachte die Kanten auf der gelben Seite. Einige können bereits richtig liegen, andere sind möglicherweise vertauscht."]},
+          {"heading": "So erkennst du es", "paragraphs": ["Eine Kante sitzt richtig, wenn ihre Farben zum benachbarten Mittelstein passen. Ist keine korrekt, führe den Algorithmus einmal aus, um eine richtig zu platzieren."]},
+          {"heading": "Zu bewegende Teile", "paragraphs": ["Halte den Würfel mit einer richtigen Kante vorne an der gelben Seite. Sie bleibt stehen. Mit dem Algorithmus lässt du die übrigen drei Kanten zyklisch wandern."]},
+          {"heading": "Algorithmus", "paragraphs": ["Führe R D' R D R D R D' R' D' R2 aus. Drehe zwischen den Wiederholungen die gelbe Seite und wiederhole die Sequenz, bis der Würfel gelöst ist."]},
+          {"heading": "Warum es funktioniert", "paragraphs": ["Der Algorithmus lässt drei Kanten der gelben Seite zyklisch wandern und lässt die obere Ebene sowie die mittleren Kanten unverändert. Die vordere Kante bleibt als Bezugspunkt stehen."]},
+          {"heading": "Häufige Fehler", "paragraphs": ["Den Würfel mit der falschen Kante vorne halten und dadurch eine richtige Kante bewegen. Außerdem kann es nötig sein, den Algorithmus mehrmals auszuführen."]},
+          {"heading": "Woran erkennst du, dass es fertig ist?", "paragraphs": ["Jede Seite ist einfarbig und alle Kanten und Ecken passen zu den angrenzenden Mittelsteinen. Der Würfel ist gelöst."]}
+        ]
+      },
+      "oll-overview": {
+        "title": "OLL: Die letzte Ebene orientieren",
+        "summary": "Mache die obere Seite einfarbig, bevor du ihre Teile an die endgültigen Positionen bewegst.",
+        "sections": [
+          {"heading": "Was OLL bewirkt", "paragraphs": ["OLL steht für Orientation of the Last Layer (Orientierung der letzten Ebene). Ziel ist, alle Aufkleber der letzten Ebene nach oben zu drehen und so die obere Seite einfarbig zu machen. Die Teile können noch falsch positioniert sein; ihre Seitenfarben müssen daher noch nicht zu den Mittelsteinen passen.", "Orientierung beschreibt, wie ein Teil verdreht oder gewendet ist. Sie unterscheidet sich von der Permutation, die angibt, wo sich das Teil befindet."]},
+          {"heading": "Einordnung in die Methode", "paragraphs": ["Bei CFOP folgt OLL auf Kreuz und F2L, die die ersten beiden Ebenen lösen. Danach bringt PLL die Teile der letzten Ebene an ihre richtigen Plätze. Anfängermethoden erreichen dasselbe Ziel oft in kleineren Schritten."]},
+          {"heading": "OLL lernen", "paragraphs": ["Das vollständige OLL umfasst 57 Fälle. Ein sinnvoller Einstieg ist 2-Look-OLL: Zuerst werden die Kanten der letzten Ebene orientiert, dann die Ecken. Sune und Antisune sind bekannte Beispiele für die Eckenorientierung in dieser Bibliothek."], "items": ["Erkenne das Aufklebermuster, bevor du einen Algorithmus auswählst.", "Lass beim Lernen eines Falls dieselbe Seite oben und prüfe anschließend, ob alle oberen Aufkleber nach oben zeigen.", "Lerne zuerst eine kleine Auswahl sicher, bevor du weitere Fälle hinzunimmst."]},
+          {"heading": "Achtung", "paragraphs": ["Eine einfarbige Oberseite bedeutet nicht, dass der Würfel gelöst ist: Die Seitenfarben können noch falsch stehen. Ähnlich aussehende Muster können außerdem einen anderen Algorithmus oder eine andere Würfelorientierung erfordern."]}
+        ]
+      },
+      "pll-overview": {
+        "title": "PLL: Die letzte Ebene permutieren",
+        "summary": "Bringe nach OLL die orientierten Teile der letzten Ebene an ihre passenden Positionen.",
+        "sections": [
+          {"heading": "Was PLL bewirkt", "paragraphs": ["PLL steht für Permutation of the Last Layer (Permutation der letzten Ebene). Sie ordnet die Ecken und Kanten der letzten Ebene neu, ohne ihre Orientierung zu ändern. Passen die Teile zu den angrenzenden Mittelsteinen, ist der Würfel gelöst."]}
+        ]
+      },
+      "oll-two-look": {
+        "title": "2-Look-OLL: In zwei Schritten orientieren",
+        "summary": "Teile die Orientierung der letzten Ebene in einen Kantenschritt und einen anschließenden Eckenschritt.",
+        "sections": [
+          {"heading": "Warum zwei Schritte?", "paragraphs": ["Für das vollständige OLL musst du 57 Muster erkennen und lernen. 2-Look-OLL erreicht dasselbe Ziel in zwei überschaubaren Phasen. So kannst du das Prinzip verstehen, bevor du viele Algorithmen auswendig lernst."]},
+          {"heading": "Erster Schritt: Kanten orientieren", "paragraphs": ["Achte zunächst nicht darauf, ob die Ecken nach oben zeigen. Betrachte nur die vier Kantenaufkleber der oberen Ebene und verwende eine passende Zugfolge, um sie alle nach oben zu drehen. Das sichtbare Muster wird oft als Punkt, L, Linie oder Kreuz beschrieben."], "items": ["Halte den Würfel so, dass Punkt, L oder Linie zur Ausgangslage des gewählten Algorithmus passt.", "Prüfe nach der Zugfolge alle vier Kantenaufkleber, statt vorauszusetzen, dass das Muster richtig gehalten wurde."]},
+          {"heading": "Zweiter Schritt: Ecken orientieren", "paragraphs": ["Wenn die Kanten nach oben zeigen, prüfe die oberen Aufkleber der vier Ecken. Wähle einen passenden Algorithmus zur Eckenorientierung. Sune und Antisune sind zwei gängige Beispiele; welcher passt, hängt von der Anordnung der Eckaufkleber ab."]},
+          {"heading": "Ergebnis prüfen", "paragraphs": ["Wenn OLL abgeschlossen ist, hat die gesamte Oberseite eine Farbe. Die Seitenfarben können noch durcheinander sein, denn OLL ändert die Orientierung, nicht die endgültigen Positionen. Das ist normal; darum kümmert sich anschließend PLL."]}
+        ]
+      },
+      "pll-two-look": {
+        "title": "2-Look-PLL: Erst Ecken, dann Kanten einsetzen",
+        "summary": "Löse die Positionen der letzten Ebene in zwei Phasen, nachdem die Oberseite orientiert wurde.",
+        "sections": [
+          {"heading": "Mit abgeschlossenem OLL beginnen", "paragraphs": ["Vor PLL sollten bereits alle Aufkleber der Oberseite ihre Farbe zeigen. Falls nicht, schließe zuerst OLL ab. Während PLL werden Teile verschoben, ohne sie zu verdrehen oder umzudrehen."]},
+          {"heading": "Erster Schritt: Ecken positionieren", "paragraphs": ["Vergleiche die Seitenfarben jeder Ecke mit den beiden Mittelsteinen neben ihrem Zielplatz. Verwende eine Zugfolge zur Eckenpermutation, auch wenn die Ecken auf der oberen Ebene zyklisch verschoben werden müssen."], "items": ["Eine Ecke sitzt nur dann richtig, wenn beide Seitenfarben zu den angrenzenden Mittelsteinen passen.", "Drehe U zum Ausrichten des Falls, falls nötig, aber behalte die Orientierung der Oberseite bei."]},
+          {"heading": "Zweiter Schritt: Kanten positionieren", "paragraphs": ["Wenn die Ecken an ihren Plätzen sind, prüfe die vier Kanten der letzten Ebene und wähle den passenden Zyklus oder Tausch. In diesem Kurs werden etwa Ua-perm und T-perm gezeigt."]},
+          {"heading": "Wissen, wann du fertig bist", "paragraphs": ["Prüfe jede Seite anhand ihres Mittelsteins. Ein abschließender U-Zug kann nötig sein, um die gelöste Ebene auszurichten. Stimmt eine Seite noch nicht, prüfe den Fall erneut, statt den Algorithmus beliebig zu wiederholen."]}
+        ]
+      },
+      "last-layer-recognition": {
+        "title": "Fälle der letzten Ebene erkennen und ausrichten",
+        "summary": "Nutze die oberen Aufkleber und Seitenfarben, um zwischen OLL, PLL und einer einfachen Ausrichtungsdrehung zu unterscheiden.",
+        "sections": [
+          {"heading": "Zuerst fragen: Orientierung oder Position?", "paragraphs": ["Sieh dir die obere Seite an. Haben ihre Aufkleber nicht alle dieselbe Farbe, ist die letzte Ebene noch nicht orientiert: Verwende OLL. Ist die Oberseite einfarbig, aber die Seitenfarben passen nicht zu den Mittelsteinen, ist die Orientierung fertig und die Teile müssen mit PLL positioniert werden."]},
+          {"heading": "Mehr als eine Ansicht verwenden", "paragraphs": ["Drehe den ganzen Würfel in den Händen, um die Seitenaufkleber rund um die obere Ebene zu prüfen. Mittelsteine bewegen sich relativ zueinander nie und sind daher zuverlässige Bezugspunkte. Prüfe sowohl Ecken als auch Kanten; nur eine Seite zu betrachten kann einen anderen Fall verbergen."]},
+          {"heading": "Vorher und nachher ausrichten", "paragraphs": ["Ein U-, U'- oder U2-Zug kann das Muster der letzten Ebene in die vom Algorithmus benötigte Ausrichtung bringen. Derselbe Zug danach kann die Teile an den Mittelsteinen ausrichten. Solche Anpassungen heißen oft AUF."], "items": ["Zähle einen U-Zug nur dann zum Algorithmus, wenn er in der Notation enthalten ist.", "Prüfe nach der Sequenz zuerst die obere Farbe und vergleiche dann alle vier Seiten mit ihren Mittelsteinen.", "Wenn das Ergebnis falsch aussieht, halte an und bestimme den Fall erneut, bevor du eine andere Sequenz ausprobierst."]}
+        ]
+      },
+      "cfop-method": {
+        "title": "CFOP: Kreuz, F2L, OLL, PLL",
+        "summary": "Eine weit verbreitete Speedsolving-Methode: Sie baut die ersten beiden Ebenen auf und löst anschließend die letzte.",
+        "sections": [
+          {"heading": "Die vier Phasen", "paragraphs": ["CFOP ist nach seinen Phasen benannt: Cross (Kreuz), First Two Layers (erste zwei Ebenen, F2L), Orientation of the Last Layer (Orientierung der letzten Ebene, OLL) und Permutation of the Last Layer (Permutation der letzten Ebene, PLL). Die Methode baut auf dem Ebenenprinzip des Anfängerkurses auf."], "items": ["Kreuz: vier Kanten um einen Mittelstein lösen.", "F2L: jede Ecke der ersten Ebene mit der passenden Kante der mittleren Ebene paaren und gemeinsam in einen Platz einsetzen.", "OLL: alle Teile der letzten Ebene orientieren.", "PLL: die orientierten Teile an ihre gelösten Positionen bewegen."]},
+          {"heading": "Einfach erklärt", "paragraphs": ["Denk an CFOP als vier Zwischenziele: ein Plus bilden, die ersten beiden Ebenen füllen, die oberen Aufkleber richtig ausrichten und die oberen Teile an ihren Platz bewegen. Du kannst jedes Ziel einzeln lernen und üben."]},
+          {"heading": "So gehst du vor", "paragraphs": ["Beginne mit einem Kreuz unten und löse dann Ecke-Kante-Paare, statt erste und mittlere Ebene getrennt fertigzustellen. Wenn F2L sicher klappt, lerne 2-Look-OLL und 2-Look-PLL, bevor du dich für vollständige Algorithmen-Sätze entscheidest."]},
+          {"heading": "Übungstipp", "paragraphs": ["Plane das Kreuz, bevor du drehst, und suche nach dem nächsten Paar, während du das aktuelle einsetzt. Präzise Lösungen mit wenigen Pausen sind eine bessere Grundlage, als möglichst schnell zu drehen."]}
+        ],
+        "demos": {
+          "f2lPair": "Diese kurze R/U-Zugfolge zeigt isoliert kleine Drehmuster, die bei einem F2L-Ecke-Kante-Paar verwendet werden. Sie ist kein vollständiger F2L-Fall: Bei einer echten Lösung musst du auch die richtigen Teile finden und ausrichten.",
+          "sune": "Sune ist ein OLL-Algorithmus. Die Wiedergabe beginnt mit einer passenden Ausgangslage und löst den Würfel. Sie zeigt, wie OLL die obere Farbe behandelt, bevor PLL die Teile positioniert."
+        }
+      },
+      "roux-method": {
+        "title": "Roux: Blöcke bauen und die letzten sechs Kanten lösen",
+        "summary": "Eine Methode mit zwei seitlichen Blöcken, dem Lösen der Ecken und effizienter Arbeit mit der mittleren Scheibe.",
+        "sections": [
+          {"heading": "Die Hauptphasen", "paragraphs": ["Roux beginnt mit einem 1×2×3-Block auf einer Seite und einem passenden Block auf der gegenüberliegenden Seite. Die offenen Teile der Mitte und der letzten Ebene werden anschließend schrittweise gelöst."], "items": ["Baue den ersten 1×2×3-Block und dann den gegenüberliegenden zweiten Block.", "Löse die Ecken der letzten Ebene mit CMLL (Corners of the Last Layer).", "Löse die letzten sechs Kanten mit LSE (Last Six Edges) und U- sowie mittleren Scheibendrehungen."]},
+          {"heading": "Was Roux besonders macht", "paragraphs": ["Roux legt Wert auf Blockbau und kann Rotationen des ganzen Würfels reduzieren. In späteren Phasen wird die M-Scheibe gezielt eingesetzt. Daher sind bequeme Scheibendrehungen und das Verfolgen der übrigen Kanten nützlich."]},
+          {"heading": "Einfach erklärt", "paragraphs": ["Stell dir zwei kleine 2×3-Wände auf gegenüberliegenden Würfelseiten vor. Danach löst du die Teile in der Lücke dazwischen. Die Wände sind Blöcke aus einzelnen Teilen, keine vollständigen Ebenen."]},
+          {"heading": "Übungstipp", "paragraphs": ["Lerne, Blöcke durch Paaren und Verbinden von Teilen zu bauen, statt eine feste Zugfolge auswendig zu lernen. Achte zunächst darauf, fertige Blöcke beim Arbeiten am nächsten Schritt zu erhalten."]}
+        ],
+        "demos": {"blockBuilding": "Mit dieser kurzen Zugfolge kannst du eine kleine Gruppe von Drehungen beobachten. Sie zeigt keine vollständige Roux-Blockvorbereitung: Bei einer echten Lösung wählst du Züge, die bestimmte Ecken und Kanten verbinden und den bereits gebauten Block erhalten."}
+      },
+      "zz-method": {
+        "title": "ZZ: Kantenorientierung und EOline",
+        "summary": "Orientiere Kanten früh, bilde eine Linie und fahre mit Blockbau und den Schritten der letzten Ebene fort.",
+        "sections": [
+          {"heading": "Der Einstieg mit EOline", "paragraphs": ["ZZ beginnt mit EOline: Orientiere alle zwölf Kanten und löse die beiden gegenüberliegenden Kreuzkanten, sodass eine Linie entsteht. Kantenorientierung bedeutet, dass jede Kante richtig herum liegt und später nicht mehr umgedreht werden muss."]},
+          {"heading": "Die Lösung fortsetzen", "paragraphs": ["Nach EOline baust du die übrigen Blöcke der ersten beiden Ebenen und löst dann die letzte Ebene. Da die Kanten bereits am Anfang orientiert wurden, können viele Lösungen spätere Kantenumkehrungen vermeiden und beim Blockbau eine eingeschränkte Zugauswahl nutzen."]},
+          {"heading": "Einfach erklärt", "paragraphs": ["ZZ prüft früh, in welche Richtung die Kanten zeigen, statt ihre Ausrichtung erst später zu korrigieren. Nach dem Bilden einer Linie vervollständigst du die ersten beiden Ebenen und löst anschließend die Oberseite."]},
+          {"heading": "Abwägungen", "paragraphs": ["Nach der EOline kann ZZ effiziente Drehungen ermöglichen, doch die Planung der Kantenorientierung erfordert Übung. Es ist ein anderer Lösungsweg, aber nicht automatisch für alle eine schnellere Abkürzung."]}
+        ],
+        "demos": {"edgeOrientation": "Beobachte, wie eine kurze Zugfolge das Muster der oberen Ebene verändert und den Würfel anschließend wiederherstellt. Sie veranschaulicht Kantenorientierungszüge, keine vollständige EOline-Lösung; EOline löst zusätzlich zwei gegenüberliegende Kreuzkanten."}
+      },
+      "advanced-practice": {
+        "title": "Übungstechniken: Vorausschau und Drehen",
+        "summary": "Verbessere den Lösungsfluss durch das Zusammenspiel von Fall-Erkennung, Planung und kontrollierten Fingertricks.",
+        "sections": [
+          {"heading": "Vorausschau", "paragraphs": ["Vorausschau bedeutet, während des aktuellen Schritts schon nach den nächsten hilfreichen Teilen zu suchen. Beginne langsam: Verfolge ein nächstes Paar oder Ziel, statt den ganzen Würfel gleichzeitig zu untersuchen."]},
+          {"heading": "Effizient drehen", "paragraphs": ["Fingertricks nutzen Finger und kleine Handgelenkbewegungen, um Züge auszuführen, ohne ständig neu zu greifen. Flüssige, präzise Züge helfen dir, die Teile im Blick zu behalten und vorauszuplanen."], "items": ["Übe bequeme Fingertricks für häufige U-, R- und F-Züge.", "Vermeide unnötige Würfelrotationen und Pausen.", "Wähle einen Algorithmus, den du gut erkennst und zuverlässig ausführst, nicht nur einen mit weniger Zügen."]},
+          {"heading": "Einfach erklärt", "paragraphs": ["Vorausschau ist, als würdest du schon überlegen, was als Nächstes gebraucht wird, während du die aktuelle Aufgabe beendest. Fingertricks sind bequeme Drehungen mit den Fingern, ohne den ganzen Würfel neu zu greifen. Erst zählt flüssige Kontrolle; Geschwindigkeit kommt später."]},
+          {"heading": "Eine Übungsroutine entwickeln", "paragraphs": ["Übe jeweils eine Fähigkeit: Kreuzplanung, F2L-Paarbildung, Erkennen der letzten Ebene oder einen bestimmten Algorithmus. Sieh dir langsame Lösungen an, um Pausen zu finden, und erhöhe das Tempo nur, wenn die Züge kontrolliert bleiben."]}
+        ],
+        "demos": {"sexyMove": "Nutze den etablierten Sexy Move R U R' U' als Fingertrick-Übung. Konzentriere dich auf flüssige Züge und einen lockeren Griff. Dies ist eine Drehübung, keine vollständige Lösung."}
+      },
+      "case-study-sledgehammer": {
+        "title": "Fallstudie: Sledgehammer für ein F2L-Paar",
+        "summary": "Untersuche den Trigger R' F R F' und warum seine Wirkung vom vorbereiteten Paar und Platz abhängt.",
+        "sections": [
+          {"heading": "Die Aufgabe erkennen", "paragraphs": ["Sledgehammer ist eine kurze Zugfolge: R' F R F'. Bei F2L kann ein solcher Trigger helfen, ein Ecke-Kante-Paar einzusetzen oder anzupassen. Er findet das Paar jedoch nicht für dich. Suche zuerst die zusammengehörige Ecke und Kante sowie ihren Platz."]},
+          {"heading": "Vorbereiten und ausführen", "items": ["Lass das Kreuz und bereits gelöste F2L-Plätze intakt.", "Bringe das Zielpaar passend zum Trigger über seinen Platz.", "Führe R' F R F' mit kontrollierten Vorderseiten-Drehungen aus und prüfe dann Paar und Platz."]},
+          {"heading": "Aus dem Ergebnis lernen", "paragraphs": ["Die Demonstration zeigt, wie die Zugfolge eine erzeugte Ausgangslage löst; sie ist keine allgemeingültige F2L-Anleitung. Wird das Paar nicht wie erwartet eingesetzt, prüfe die Würfelorientierung und die Ausgangslage, statt den Trigger blind zu wiederholen."]}
+        ],
+        "demos": {"sledgehammer": "Diese Wiedergabe kehrt Sledgehammer um, um einen kleinen Übungsfall zu erzeugen, und spielt dann R' F R F' bis zum gelösten Zustand ab. Verfolge die Züge; bei einer echten F2L-Einsetzung spielen auch das vorbereitete Paar und sein Platz eine Rolle."}
+      },
+      "case-study-sune": {
+        "title": "Fallstudie: Sune (OLL 27)",
+        "summary": "Erkenne und orientiere das Eckmuster Sune, nachdem die Kanten der letzten Ebene orientiert wurden.",
+        "sections": [
+          {"heading": "Den Fall erkennen", "paragraphs": ["Sune ist der Eckorientierungsfall OLL 27. Er passt, wenn die Kantenaufkleber der letzten Ebene bereits nach oben zeigen und die Eckaufkleber das passende Sune-Muster bilden. Vergleiche alle vier Ecken und halte den Würfel in der für diesen Fall gelernten Ausrichtung."]},
+          {"heading": "So gehst du vor", "items": ["Prüfe, ob die Kanten der oberen Ebene orientiert sind; andernfalls löse zuerst diesen Schritt.", "Richte das Sune-Muster an der vom Algorithmus verlangten Vorder- und Seitenfläche aus.", "Führe R U R' U R U2 R' aus, ohne den Würfel neu auszurichten."]},
+          {"heading": "Ergebnis prüfen", "paragraphs": ["Alle vier oberen Ecken sollten nun die obere Farbe zeigen, sodass die Oberseite einfarbig ist. Ihre Seitenfarben können noch falsch stehen; dafür ist PLL zuständig, nicht eine Wiederholung von Sune."]}
+        ],
+        "demos": {"sune": "Die Ausgangslage wird durch Umkehren des angezeigten Sune-Algorithmus erzeugt. Spiele R U R' U R U2 R' ab und beobachte, wie die Eckaufkleber nach oben drehen. Das ist ein kontrolliertes Fallbeispiel, kein Ersatz für das Erkennen des Musters auf einem gemischten Würfel."}
+      },
+      "case-study-antisune": {
+        "title": "Fallstudie: Antisune (OLL 26)",
+        "summary": "Verwende den Eckorientierungsfall in Gegenrichtung, wenn sein Aufklebermuster passt.",
+        "sections": [
+          {"heading": "Den Fall erkennen", "paragraphs": ["Antisune ist OLL 26 und wird häufig als Gegenstück zu Sune in umgekehrter Richtung gelehrt. Prüfe das vollständige Eckaufklebermuster, nicht nur einen sichtbaren Aufkleber, und stelle sicher, dass die Kanten der letzten Ebene bereits orientiert sind."]},
+          {"heading": "So gehst du vor", "items": ["Lass die letzte Ebene oben und drehe den Würfel in die für den Fall erforderliche Ansicht.", "Verwende die Antisune-Folge R U2 R' U' R U' R'.", "Prüfe nach der Zugfolge die obere Seite, bevor du fortfährst."]},
+          {"heading": "Ein falsches Spiegelbild vermeiden", "paragraphs": ["Antisune hängt mit Sune zusammen, aber wähle es nicht nur, weil das Muster von einer Seite umgekehrt aussieht. Sind danach nicht alle Ecken orientiert, prüfe das vollständige Muster und den Haltewinkel erneut."]}
+        ],
+        "demos": {"antisune": "Dieser erzeugte Fall wird mit R U2 R' U' R U' R' gelöst. Verfolge die Eckaufkleber; bei einer echten Lösung bestätige zuerst das Antisune-Muster und seine Ausrichtung."}
+      },
+      "case-study-oll33": {
+        "title": "Fallstudie: T-förmiges OLL (OLL 33)",
+        "summary": "Nutze die sechszügige Folge F R U R' U' F' für das passende T-förmige Muster der letzten Ebene.",
+        "sections": [
+          {"heading": "Das Muster lesen", "paragraphs": ["OLL 33 wird wegen der Anordnung der Aufkleber in der oberen Farbe oft T-Fall genannt. Prüfe, ob das Muster der oberen Ebene passt, und richte es vor dem Start mithilfe der Seiten korrekt aus."]},
+          {"heading": "Die Zugfolge ausführen", "items": ["Lass die Zielfläche oben und prüfe, welche Seite des T-Musters nach vorne zeigt.", "Führe F R U R' U' F' der Reihe nach aus.", "Prüfe die oberen Aufkleber erneut; nach dem Lösen dieses OLL-Falls sollten alle nach oben zeigen."]},
+          {"heading": "Warum die Ausgangslage zählt", "paragraphs": ["Dieselben sechs Züge können bei einem anderen Muster ein anderes Ergebnis haben. Ist die Oberseite danach nicht vollständig orientiert, wiederhole den Algorithmus nicht automatisch, sondern prüfe zuerst Fall und Ausrichtung der Vorderseite."]}
+        ],
+        "demos": {"oll33": "Die Wiedergabe beginnt mit dem durch die Inverse erzeugten OLL-33-Fall und führt F R U R' U' F' aus. Beobachte, wie die Aufkleber der oberen Farbe im passenden Muster orientiert werden."}
+      },
+      "case-study-tperm": {
+        "title": "Fallstudie: T-Perm (PLL)",
+        "summary": "Löse ein PLL-Muster mit benachbartem Eckentausch und passendem Kantentausch.",
+        "sections": [
+          {"heading": "Voraussetzung prüfen", "paragraphs": ["T-perm ist ein PLL-Algorithmus; die gesamte letzte Ebene muss also bereits orientiert sein. Er vertauscht ein Paar benachbarter Ecken und ein Paar Kanten. Vergleiche die Seitenfarben mit den Mittelsteinen, um zu bestätigen, dass genau diese Teile bewegt werden müssen."]},
+          {"heading": "Halten und ausführen", "items": ["Lass die obere Farbe nach oben zeigen und richte das T-perm-Muster bei Bedarf mit U aus.", "Führe die angezeigte T-perm-Folge aus, ohne den Würfel mittendrin zu drehen.", "Richte die gelöste Ebene danach bei Bedarf mit einem letzten U-Zug aus."]},
+          {"heading": "Überprüfen", "paragraphs": ["Die Oberseite sollte einfarbig bleiben und die Seitenaufkleber sollten nach dem Ausrichten zu ihren Mittelsteinen passen. Entsprechen Ecken und Kanten nicht dem T-perm-Muster, wähle einen anderen PLL-Fall."]}
+        ],
+        "demos": {"tperm": "Diese Demonstration kehrt die angezeigte T-perm-Folge um, um eine passende Permutation zu erzeugen, und löst sie dann mit T-perm. Achte darauf, dass die Oberseite orientiert bleibt, während sich die Teile bewegen."}
+      },
+      "case-study-yperm": {
+        "title": "Fallstudie: Y-Perm (PLL)",
+        "summary": "Löse einen PLL-Fall mit diagonalem Eckentausch und zugehörigem Kantenzyklus.",
+        "sections": [
+          {"heading": "Den Fall erkennen", "paragraphs": ["Y-perm passt, wenn in der orientierten letzten Ebene diagonal liegende Ecken getauscht werden müssen und auch das Kantenmuster zu dieser Permutation passt. Prüfe alle vier Seiten: Eine einzelne Ansicht kann Ecken oder Kanten wie einen anderen PLL-Fall aussehen lassen."]},
+          {"heading": "So gehst du vor", "items": ["Bestätige, dass die Oberseite bereits orientiert ist.", "Erkenne den diagonalen Eckentausch und prüfe die Kantenpositionen anhand des Y-perm-Musters.", "Halte den Fall in der richtigen Ausrichtung und führe die angezeigte Y-perm-Folge aus."]},
+          {"heading": "Ergebnis prüfen", "paragraphs": ["Die obere Farbe sollte gleich bleiben, während Ecken und Kanten an ihre Plätze wandern. Richte die gelösten Seiten mit U aus und prüfe dann jede Seite anhand ihres Mittelsteins."]}
+        ],
+        "demos": {"yperm": "Die inverse angezeigte Y-perm-Folge erzeugt den hier gezeigten Fall. Spiele die Sequenz ab und beobachte, wie der diagonale Eckentausch und die Kantenbewegung gemeinsam gelöst werden."}
+      },
+      "case-study-uaperm": {
+        "title": "Fallstudie: Ua-Perm (PLL)",
+        "summary": "Lasse drei Kanten der letzten Ebene in eine Richtung zyklisch wandern, während die Ecken an ihrem Platz bleiben.",
+        "sections": [
+          {"heading": "Den Kantenzyklus erkennen", "paragraphs": ["Ua-perm eignet sich, wenn die Ecken bereits richtig stehen und nur noch ein Dreierzyklus der Kanten in Ua-Richtung übrig ist. Vergleiche jede Kante mit den beiden Mittelsteinen, die sie verbinden soll; verlasse dich nicht nur auf den oberen Aufkleber."]},
+          {"heading": "Die Richtung einstellen", "items": ["Lass die obere Ebene orientiert und bestimme, in welche Richtung die drei Kanten wandern müssen.", "Richte den Fall mit U für den angezeigten Ua-Algorithmus aus.", "Führe die Sequenz aus und prüfe, ob die Ecken gelöst blieben."]},
+          {"heading": "Ua oder der Gegenzyklus?", "paragraphs": ["Ua und das Gegenstück mit umgekehrter Richtung verschieben dieselben drei Kanten in entgegengesetzte Richtungen. Wandern die Kanten von ihren Zielen weg, halte an, mache die Demonstration rückgängig oder setze sie zurück und bestimme die Zyklusrichtung neu."]}
+        ],
+        "demos": {"uaperm": "In diesem erzeugten PLL-Fall löst die angezeigte Ua-Folge den Kantenzyklus. Beobachte, wie die Ecken an ihrem Platz bleiben, während die drei Kanten wandern."}
+      },
+      "case-study-jbperm": {
+        "title": "Fallstudie: Jb-Perm (PLL)",
+        "summary": "Prüfe benachbarten Eckentausch und Dreier-Kantenzyklus, bevor du Jb-perm ausführst.",
+        "sections": [
+          {"heading": "Das vollständige Muster erkennen", "paragraphs": ["Jb-perm vertauscht zwei benachbarte Ecken und lässt drei Kanten zyklisch wandern. Prüfe zuerst, ob OLL abgeschlossen ist, und untersuche dann alle Seiten, um diesen Fall von anderen J-perm- und PLL-Fällen zu unterscheiden."]},
+          {"heading": "So gehst du vor", "items": ["Finde das vertauschte Paar benachbarter Ecken.", "Verfolge den Zyklus der drei Kanten und richte den Fall bei Bedarf mit U-Zügen aus.", "Führe die angezeigte Jb-perm-Folge aus und behalte die Würfelorientierung bei."]},
+          {"heading": "Permutation prüfen", "paragraphs": ["Die Oberseite sollte orientiert bleiben, während Eckentausch und Kantenzyklus gelöst werden. Gleiche mit einem nötigen U-Zug aus und prüfe, ob jede Seite einfarbig ist."]}
+        ],
+        "demos": {"jbperm": "Der Fall entsteht durch Umkehren der angezeigten Jb-perm-Folge. Spiele den Algorithmus ab, um den benachbarten Eckentausch und den Dreier-Kantenzyklus zum gelösten Zustand zurückzuführen."}
+      },
+      "f2l-overview": {
+        "title": "F2L: Die ersten beiden Ebenen gemeinsam lösen",
+        "summary": "Paare eine Ecke mit ihrer passenden Kante und setze beide zusammen in denselben Platz ein.",
+        "sections": [
+          {"heading": "Was F2L bedeutet", "paragraphs": ["F2L steht für First Two Layers (erste zwei Ebenen). Statt alle Ecken der ersten Ebene und danach die Kanten der mittleren Ebene einzusetzen, löst du eine Ecke zusammen mit ihrer passenden Kante als Paar. Dieses Paar wird in den Platz zwischen erster und zweiter Ebene eingesetzt."]},
+          {"heading": "Ein einfacher Ablauf", "items": ["Löse das Kreuz und lass es unten.", "Finde eine Ecke der ersten Ebene und die Kante mit denselben beiden Seitenfarben.", "Bringe beide Teile zusammen, richte das Paar für seinen Platz aus und setze es ein.", "Wiederhole dies für die übrigen drei Plätze und schütze bereits gelöste Paare."]},
+          {"heading": "Warum es hilft", "paragraphs": ["Durch das Paaren werden zwei Anfängerschritte zu einer durchgehenden Phase. Löse die Paare anfangs langsam und intuitiv; schneller wirst du, indem du erkennst, wo die Teile liegen und wie sie zusammenfinden."]},
+          {"heading": "Häufige Falle", "paragraphs": ["Eine Ecke und Kante können zusammengehörig aussehen und trotzdem in verschiedene Plätze gehören. Gleiche beide Seitenfarben vor dem Einsetzen mit den Mittelsteinen ab und prüfe, ob das Kreuz dabei erhalten bleibt."]}
+        ]
+      },
+      "advanced-f2l-cases": {
+        "title": "Fortgeschrittenes F2L: verschiedene Paar-Ausgangslagen",
+        "summary": "Passe deinen Plan an, wenn Teile getrennt, schon gepaart oder durch einen gelösten Platz blockiert sind.",
+        "sections": [
+          {"heading": "Teile vor dem Drehen untersuchen", "paragraphs": ["F2L-Paare beginnen nicht immer an derselben Stelle. Die Ecke kann in der oberen Ebene oder einem unteren Platz liegen; ihre Kante kann daneben, in der mittleren Ebene oder bereits gepaart sein. Finde beide Teile und ihren Zielplatz, bevor du Züge auswählst."]},
+          {"heading": "Nützliche Fallgruppen", "items": ["Getrennte Teile: Bringe Ecke und Kante in denselben Arbeitsbereich und paare sie.", "Bereits gepaarte Teile: Richte das Paar aus und setze es direkt ein, wenn der Platz frei ist.", "Ein Teil im falschen Platz: Entferne oder versetze es vorsichtig, bevor du das Zielpaar einsetzt.", "Fälle für hintere Plätze: Erwäge, hinten einzusetzen, damit die Vorderansicht für das nächste Paar frei bleibt."]},
+          {"heading": "Eine sichere Lösung auswählen", "paragraphs": ["Viele F2L-Fälle haben mehrere gültige Lösungen. Bevorzuge eine Zugfolge, die das Kreuz und gelöste Plätze erhält, unnötige Würfelrotationen vermeidet und das nächste Paar gut sichtbar lässt. Lerne nicht nur die Zugfolge, sondern auch die dafür nötige Ausgangslage."]},
+          {"heading": "Schrittweise üben", "paragraphs": ["Löse das Paar zuerst ohne Zeitdruck. Achte danach auf weniger Pausen und bequemere Drehungen. Wenn beim Einsetzen ein gelöstes Paar zerstört wird, gehe zurück und prüfe, welche Teile die Züge bewegt haben."]}
+        ]
+      },
+      "efficient-cross": {
+        "title": "Das Kreuz effizient bilden",
+        "summary": "Plane vor dem Drehen ein zusammenhängendes Kreuz anhand von Kantenfarben, Mittelsteinen und Zielfläche.",
+        "sections": [
+          {"heading": "Wissen, was das Kreuz ist", "paragraphs": ["Ein Kreuz besteht aus vier korrekt angeordneten Kanten um einen Mittelstein. Jede Kante muss sowohl zum Mittelstein der Kreuzseite als auch zum Mittelstein ihrer Seite passen. Ein von oben sichtbares Plus kann falsch sein, wenn die Seitenfarben nicht stimmen."]},
+          {"heading": "Vor dem ersten Zug planen", "items": ["Wähle die Kreuzfarbe und finde die vier passenden Kanten.", "Prüfe Position und Orientierung jeder Kante.", "Suche eine Zugreihenfolge, die Kanten verbindet, ohne bereits eingesetzte wieder zu lösen.", "Versuche, das Kreuz unten zu bilden, damit die Oberseite für F2L sichtbar bleibt."]},
+          {"heading": "Den Plan effizient gestalten", "paragraphs": ["Verfolge während der Inspektion, wie sich eine Kante bewegt und die anderen beeinflusst. Kombiniere passende Züge und drehe nicht den ganzen Würfel, wenn eine Seitendrehung genügt. Es gibt keine feste Kreuzfolge: Der richtige Plan hängt vom Scramble ab."]},
+          {"heading": "Deine Arbeit prüfen", "paragraphs": ["Prüfe nach dem Kreuz die Seitenfarbe jeder Kreuzkante anhand ihres Mittelsteins. Zeigt ein weißer Aufkleber (oder deine gewählte Kreuzfarbe) nach oben, aber die Seitenfarbe stimmt nicht, ist die Kante noch nicht gelöst."]}
+        ]
+      },
+      "lookahead-technique": {
+        "title": "Vorausschau: Das nächste Paar früh finden",
+        "summary": "Nutze die Zeit beim Einsetzen eines F2L-Paars, um ein nützliches nächstes Paar zu finden.",
+        "sections": [
+          {"heading": "Was Vorausschau bedeutet", "paragraphs": ["Vorausschau heißt, während deine Hände den aktuellen Schritt abschließen, bereits zu bemerken, was du als Nächstes löst. Es bedeutet nicht, jeden Aufkleber anzustarren oder schneller zu drehen. Ziel ist eine kürzere Pause zwischen den Paaren."]},
+          {"heading": "Eine anfängerfreundliche Übung", "items": ["Drehe langsam genug, um die Teile klar im Blick zu behalten.", "Verfolge beim Einsetzen eines F2L-Paars eine Kante oder Ecke für das nächste Paar.", "Beende das aktuelle Einsetzen und nutze deine Beobachtung für den nächsten Schritt.", "Wenn du den Überblick verlierst, halte an und bestimme das Paar erneut, statt zu raten."]},
+          {"heading": "Die Gewohnheit langsam aufbauen", "paragraphs": ["Beginne damit, nur ein Zielteil zu verfolgen. Mit Übung bemerkst du, wo sein Partner nach den aktuellen Zügen auftauchen könnte. Flüssige, kontrollierte Drehungen geben deinen Augen dafür Zeit."]}
+        ]
+      },
+      "finger-tricks": {
+        "title": "Fingertricks und angenehmes Drehen",
+        "summary": "Nutze kleine, wiederholbare Fingerbewegungen, um Seiten zu drehen, ohne ständig den Griff zu wechseln.",
+        "sections": [
+          {"heading": "Was Fingertricks sind", "paragraphs": ["Fingertricks sind Drehungen mit einem Fingerstoß oder -zug, statt die ganze Hand um den Würfel zu bewegen. Viele Cubing-Fans schnippen U zum Beispiel mit dem Zeigefinger. Die genaue Technik hängt vom Zug, Griff und den Händen ab."]},
+          {"heading": "Sicher und präzise üben", "items": ["Beginne mit bekannten Zügen wie U, R und F und halte den Würfel locker.", "Verwende eine kontrollierte Bewegung, die Finger und Handgelenk nicht belastet.", "Übe eine bekannte Folge wie den Sexy Move langsam, bevor du schneller wirst.", "Passe deinen Griff bei Bedarf an; jeden Griffwechsel zu vermeiden ist den Kontrollverlust nicht wert."]},
+          {"heading": "Tempo kommt nach Kontrolle", "paragraphs": ["Ein schneller Zug, der eine Ebene verfehlt oder eine Pause verursacht, ist nicht effizient. Strebe zuerst präzise, flüssige Bewegungen an und erhöhe dann das Tempo, ohne die Kontrolle zu verlieren."]}
+        ]
+      },
+      "petrus-method": {
+        "title": "Petrus: Einen Block bauen und dann Kanten orientieren",
+        "summary": "Ein etablierter Ansatz, der einen kleinen Block erweitert und Kanten orientiert, bevor die Lösung abgeschlossen wird.",
+        "sections": [
+          {"heading": "Die Grundidee", "paragraphs": ["Petrus ist eine Blockbaumethode. Ein typischer Ablauf beginnt mit einem 2×2×2-Block, erweitert ihn zu einem 2×2×3-Block, orientiert die übrigen Kanten, vervollständigt die ersten beiden Ebenen und löst anschließend die letzte Ebene."]},
+          {"heading": "Wie die Schritte zusammenhängen", "items": ["Baue intuitiv den anfänglichen 2×2×2-Block.", "Ergänze Teile, bis daraus ein 2×2×3-Block wird.", "Orientiere die übrigen Kanten, bevor du das restliche F2L vervollständigst.", "Löse die letzte Ebene mit einem passenden Ansatz."]},
+          {"heading": "Worauf du achten solltest", "paragraphs": ["Beim Blockbau sind Planung und das Bewahren gelöster Teile wichtig. Kantenorientierung ist eine andere Eigenschaft als die Kantenposition: Eine Kante kann am richtigen Platz liegen und doch umgedreht sein. Petrus ist ein eigenes Lösungsgerüst, kein einzelner Algorithmus."]}
+        ]
+      },
+      "other-solving-methods": {
+        "title": "Weitere etablierte Lösungsmethoden",
+        "summary": "Vergleiche Ebenen- und Eckenmethoden mit CFOP, Roux, ZZ und Petrus.",
+        "sections": [
+          {"heading": "Ebene für Ebene", "paragraphs": ["Der Anfängerkurs verwendet eine Methode Ebene für Ebene: erst eine Ebene, dann die mittlere und zuletzt die letzte. So lassen sich Teilebewegungen und Notation gut lernen, auch wenn Speedsolving-Methoden oft Ebenen übergreifend arbeiten."]},
+          {"heading": "Zuerst die Ecken (CFCE)", "paragraphs": ["Bei Eckenmethoden werden die Ecken gelöst, bevor die Kanten vervollständigt werden. CFCE umfasst mehrere solche Ansätze; Einzelheiten variieren, aber grundsätzlich werden zunächst die Eckteile als Gruppe und danach die Kanten gelöst."]},
+          {"heading": "Eine passende Methode wählen", "paragraphs": ["CFOP, Roux, ZZ, Petrus, Ebenenmethoden und Eckenmethoden ordnen dieselben Würfelteile auf unterschiedliche Weise. Probiere den Planungsstil und die Teilgruppen aus, die dir liegen. Du kannst mehrere Methoden lernen, ohne ihre Schritte versehentlich zu vermischen."], "items": ["Ebene für Ebene setzt auf klare, aufeinanderfolgende Ziele.", "CFOP paart Teile und nutzt eigene Schritte für die letzte Ebene.", "Roux und Petrus setzen auf unterschiedliche Arten auf Blockbau.", "ZZ behandelt die Kantenorientierung früh; Eckenmethoden priorisieren die Ecken."]}
+        ]
+      },
+      "commutators-conjugates": {
+        "title": "Kommutatoren und Konjugate",
+        "summary": "Lerne zwei nützliche Möglichkeiten kennen, Zugfolgen zu strukturieren und ihre Wirkung zu verstehen.",
+        "sections": [
+          {"heading": "Kommutatoren", "paragraphs": ["Ein Kommutator wird als [A, B] = A B A' B' geschrieben. A und B stehen für Zugfolgen; ein Apostroph bedeutet, die Folge in umgekehrter Reihenfolge auszuführen und jeden Zug umzukehren. Die Sequenz führt erst A, dann B aus und macht anschließend A und B rückgängig."], "items": ["Ein bekanntes Beispiel ist [R, U] = R U R' U', auch Sexy Move genannt.", "Kommutatoren helfen zu verstehen, wie Zugfolgen zusammenwirken, und kontrollierte Teilzyklen zu konstruieren.", "Ein Kommutator löst nicht automatisch einen bestimmten Fall; seine Wirkung hängt von A, B und dem Würfelzustand ab."]},
+          {"heading": "Konjugate", "paragraphs": ["Ein Konjugat hat die Form A B A'. Betrachte A als Vorbereitung, die ein Zielteil an die gewünschte Stelle bringt, B als den dort auszuführenden Zug oder die Zugfolge und A' als Rücknahme der Vorbereitung. Insgesamt wirkt B dadurch an einer anderen Stelle."]},
+          {"heading": "Die Wirkung nachvollziehen", "paragraphs": ["Verfolge, welche Teile A bewegt, was B an der vorbereiteten Position bewirkt und wie A' die übrigen Teile zurückbringt. Teste die gesamte Folge an einem bekannten Zustand und nimm nicht an, ein vertraut aussehendes Muster habe automatisch die gewünschte Wirkung."]}
+        ],
+        "demos": {
+          "commutator": "R U R' U' ist der Kommutator [R, U]: erst R, dann U, dann R rückgängig machen und schließlich U. Die Wiedergabe veranschaulicht den Aufbau, nicht eine allgemeine Lösung für jeden Fall.",
+          "conjugate": "R U R' ist das Konjugat R U R': Drehe R zur Vorbereitung, führe U aus und mache R rückgängig. Verfolge Vorbereitung und Rücknahme; das Beispiel erklärt die Struktur, statt eine Lösung vorzuschreiben."
+        }
+      },
+      "move-cancellation": {
+        "title": "Züge vereinfachen",
+        "summary": "Vereinfache eine Zugfolge, indem du direkt aufeinanderfolgende Drehungen derselben Seite kombinierst und inverse Paare entfernst.",
+        "sections": [
+          {"heading": "Die Grundregeln", "paragraphs": ["Ein Zug, auf den unmittelbar sein Inverses folgt, hebt sich auf: R R' lässt den Würfel unverändert. Zwei Vierteldrehungen derselben Richtung ergeben eine halbe Drehung, also wird R R zu R2. Dieselben Regeln gelten für jede Seite."]},
+          {"heading": "Die Zugfolge der Reihe nach lesen", "paragraphs": ["Zum Beispiel vereinfacht sich R U U' R', denn U U' hebt sich auf; übrig bleibt R R', was sich ebenfalls aufhebt. Die angezeigte Zugfolge ist absichtlich überflüssig, um das Vereinfachen zu zeigen. Sie ist eine Identität, kein Lösungsalgorithmus."]},
+          {"heading": "Mit Bedacht vereinfachen", "paragraphs": ["Direkt kombinieren lassen sich nur unmittelbar benachbarte Züge. Züge verschiedener Seiten können im Allgemeinen nicht beliebig vertauscht werden, weil sich dadurch das Ergebnis ändern kann. Prüfe nach dem Vereinfachen einer längeren Folge, ob sie noch dieselbe Wirkung hat."]}
+        ],
+        "demos": {"cancellation": "Diese absichtlich überflüssige Folge beginnt und endet mit einem gelösten Würfel: U und U' heben sich auf, danach R und R'. Gehe sie Schritt für Schritt durch, um Zwischenzüge zu sehen. Sie dient der Notation, nicht als Lösungsalgorithmus."}
+      },
+      "cube-rotations": {
+        "title": "Würfelrotationen und Orientierung beibehalten",
+        "summary": "Unterscheide das Drehen des ganzen Würfels vom Drehen einer Seite und verfolge, wie sich der Bezugsrahmen ändert.",
+        "sections": [
+          {"heading": "Eine Rotation bewegt das ganze Puzzle", "paragraphs": ["Eine Seitendrehung bewegt eine Ebene. Bei einer Würfelrotation drehst du den gesamten Würfel in den Händen, sodass alle sechs Seiten ihre Position in deiner Ansicht ändern. In der Standardnotation dreht x wie R, y wie U und z wie F; diese Buchstaben bezeichnen Gesamtrotationen, keine Ebenendrehungen."]},
+          {"heading": "Warum die Ausrichtung wichtig ist", "paragraphs": ["Nach einer Würfelrotation haben sich Aufkleber und Teile relativ zueinander nicht verändert, aber die Seiten, die du von vorne siehst, haben andere Namen. Daher müssen die Drehungen eines für eine andere Ausrichtung notierten Algorithmus möglicherweise neu interpretiert werden."]},
+          {"heading": "Rotationen bewusst einsetzen", "items": ["Wähle beim Erkennen eines Falls eine angenehme Ansicht, bevor du den Algorithmus beginnst.", "Drehe den Würfel nicht mitten im Algorithmus, außer du weißt, wie die übrigen Züge zu übertragen sind.", "Unterscheide beim Vergleichen von Lösungen die Gesamtrotation von einem Zug, der den Puzzle-Zustand verändert."]}
+        ]
+      },
+      "move-efficiency": {
+        "title": "Zugeffizienz und Zuganzahl",
+        "summary": "Lerne gängige Zählweisen kennen und erfahre, warum weniger Züge nicht immer eine schnellere Lösung bedeuten.",
+        "sections": [
+          {"heading": "Zwei gängige Zählweisen", "paragraphs": ["In der Half-Turn-Metrik (HTM) zählt eine Seitendrehung wie R, R' oder R2 als ein Zug. In der Quarter-Turn-Metrik (QTM) zählt ein Halbzug wie R2 als zwei Vierteldrehungen. Eine Zuganzahl ist nur aussagekräftig, wenn die verwendete Metrik klar ist."]},
+          {"heading": "Effizienz ist mehr als die Anzahl", "paragraphs": ["Eine kürzere Zugfolge kann schwer auszuführen sein, zusätzliche Würfelrotationen erfordern oder den nächsten Fall verdecken. Eine etwas längere Folge kann sich für bestimmte Hände flüssiger anfühlen. Effizientes Lösen verbindet Zuganzahl, Erkennung, angenehmes Drehen und weniger Pausen."]},
+          {"heading": "Fair vergleichen", "items": ["Verwende beim Vergleichen von Algorithmen dieselbe Zugmetrik.", "Zähle Vorbereitungszüge einheitlich mit.", "Übe beide Folgen in kontrolliertem Tempo, bevor du beurteilst, welche schneller ist."]}
+        ]
+      },
+      "algorithm-optimization": {
+        "title": "Algorithmen optimieren",
+        "summary": "Verbessere einen Algorithmus nur dann, wenn seine genaue Wirkung auf den vorgesehenen Fall erhalten bleibt.",
+        "sections": [
+          {"heading": "Was Optimierung bedeutet", "paragraphs": ["Einen Algorithmus zu optimieren heißt, eine für den vorgesehenen Fall einfachere oder effizientere Variante zu finden. Mögliche Verbesserungen sind das Aufheben benachbarter Züge, weniger unnötige Griffwechsel oder eine Zugfolge, die sich für deine Hände flüssiger anfühlt."]},
+          {"heading": "Ein sicheres Vorgehen", "items": ["Notiere den ursprünglichen Algorithmus und den Fall, den er löst.", "Ändere jeweils nur eine Sache und nutze gültige Vereinfachungen oder eine geprüfte gleichwertige Folge.", "Wende beide Varianten auf dieselbe Ausgangslage an und prüfe, ob sie dasselbe Ergebnis liefern.", "Übe die mögliche Verbesserung langsam und vergleiche dann Ausführung und Erkennung."]},
+          {"heading": "Nicht auf Verdacht optimieren", "paragraphs": ["Eine andere Reihenfolge der Züge kann den Würfelzustand verändern. Eine kürzer wirkende Folge ist nicht gleichwertig, solange ihre Wirkung nicht bewiesen oder getestet wurde. Behalte die zuverlässige Originalversion, bis der Ersatz geprüft ist."]}
+        ]
+      },
+      "recognition-techniques": {
+        "title": "Fälle zuverlässig erkennen",
+        "summary": "Nutze stabile visuelle Merkmale und Mittelsteine, um einen Fall vor der Algorithmuswahl zu bestimmen.",
+        "sections": [
+          {"heading": "Eine wiederholbare Prüfung entwickeln", "paragraphs": ["Bestimme zuerst, ob die letzte Ebene orientiert ist. Prüfe dann die Seitenaufkleber rings um die obere Ebene anhand der festen Mittelsteine. Untersuche Ecken und Kanten, nicht nur die Oberseite oder eine einzelne Seite."]},
+          {"heading": "Nützliche Merkmale einsetzen", "items": ["Achte bei OLL auf die Anordnung der Aufkleber in der oberen Farbe.", "Achte bei PLL darauf, welche Ecken und Kanten falsch positioniert sind.", "Nutze ein markantes Seitenmuster als schnellen Hinweis und bestätige anschließend den ganzen Fall.", "Richte einen erkannten Fall mit U-Zügen aus und berücksichtige ein mögliches abschließendes AUF."]},
+          {"heading": "Falsche Zuordnungen vermeiden", "paragraphs": ["Zwei Fälle können aus einem Blickwinkel ähnlich aussehen. Drehe die Ansicht oder den Würfel und prüfe die übrigen Seiten, bevor du beginnst. Ist das Ergebnis unerwartet, halte an und bestimme den Fall neu, statt Algorithmen zufällig zu wiederholen."]}
+        ]
+      }
+  }
+}

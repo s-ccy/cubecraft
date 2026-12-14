@@ -1,0 +1,606 @@
+{
+  "nav": {
+    "dashboard": {
+      "title": "Accueil",
+      "description": "Tableau de bord principal de CubeCraft."
+    },
+    "learn": {
+      "title": "Apprendre",
+      "description": "Apprenez le Rubik's Cube étape par étape."
+    },
+    "techniques": {
+      "title": "Techniques",
+      "description": "Parcourez la bibliothèque d'algorithmes et apprenez des techniques de résolution."
+    },
+    "solver": {
+      "title": "Solveur",
+      "description": "Saisissez un état du cube et obtenez une solution à visualiser."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "description": "Choisissez un thème, une vitesse d'animation, une langue et un mode d'affichage accessible du cube."
+    },
+    "about": {
+      "title": "À propos",
+      "description": "En savoir plus sur CubeCraft et ses fonctionnalités."
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "Visitez le dépôt CubeCraft sur GitHub."
+    },
+    "main": "Principal"
+  },
+  "common": {
+    "cubeLabel": "Vue 3D du Rubik's Cube",
+    "webglUnavailable": "La vue 3D nécessite WebGL, qui n'est pas disponible dans ce navigateur.",
+    "play": "Lire",
+    "pause": "Pause",
+    "reverse": "Inverser",
+    "stepBack": "Reculer d'un coup",
+    "stepForward": "Avancer d'un coup",
+    "reset": "Réinitialiser",
+    "playbackControls": "Commandes de lecture",
+    "view": {
+      "controls": "Commandes de vue",
+      "rotateLeft": "Tourner la vue à gauche",
+      "rotateRight": "Tourner la vue à droite",
+      "rotateUp": "Tourner la vue vers le haut",
+      "rotateDown": "Tourner la vue vers le bas",
+      "zoomIn": "Agrandir",
+      "zoomOut": "Réduire",
+      "reset": "Réinitialiser la vue"
+    },
+    "notAvailable": "Pas encore disponible"
+  },
+  "dashboard": {
+    "title": "Bienvenue sur CubeCraft",
+    "intro": "Apprenez le Rubik's Cube étape par étape, consultez des algorithmes et résolvez tout état valide.",
+    "cards": {
+      "learn": "Commencez par les bases : la notation, les étapes de résolution et des démonstrations interactives.",
+      "techniques": "Parcourez la bibliothèque d'algorithmes : mouvements de base, cas OLL et PLL.",
+      "solver": "Saisissez un état du cube, vérifiez-le et obtenez une solution à visualiser.",
+      "settings": "Choisissez un thème, une vitesse d'animation, une langue et un mode d'affichage accessible du cube.",
+      "about": "En savoir plus sur CubeCraft et ses fonctionnalités."
+    }
+  },
+  "techniques": {
+    "title": "Bibliothèque de techniques",
+    "intro": "Apprendre plusieurs techniques de résolution aide à reconnaître les motifs du cube, à choisir des gestes efficaces et à tourner avec plus d'aisance. Considérez les algorithmes comme des outils : identifiez d'abord le cas, puis suivez chaque mouvement et observez son effet.",
+    "filterAll": "Tout",
+    "filterBasics": "Bases",
+    "filterOll": "OLL",
+    "filterPll": "PLL",
+    "search": "Rechercher des techniques",
+    "noResults": "Aucune technique ne correspond à votre recherche.",
+    "algorithm": "Algorithme",
+    "use": "Utilisation",
+    "tip": "Conseil",
+    "watchOut": "Attention",
+    "demoTitle": "Résoudre ce cas",
+    "demoIntro": "Chaque démonstration commence par un cas non résolu correspondant. Lancez les mouvements pour retrouver le cube résolu.",
+    "demoVariants": {
+      "standard": {
+        "name": "Technique",
+        "description": "Cette variante utilise la séquence {{name}} indiquée. Le cas de départ est obtenu en appliquant son inverse à un cube résolu ; la séquence résout donc le cas."
+      },
+      "inverse": {
+        "name": "Inverse",
+        "description": "Cette variante reprend les mouvements de {{name}} en ordre et en sens inverses. Le cas de départ est obtenu avec la séquence d'origine ; son inverse le résout."
+      },
+      "mirrored": {
+        "name": "Miroir",
+        "description": "Cette variante reflète {{name}} de gauche à droite : R et L sont échangés et le sens des rotations est inversé. Le cas de départ correspond à cette séquence réfléchie."
+      },
+      "upsideDown": {
+        "name": "À l'envers",
+        "description": "Cette variante adapte {{name}} à une prise à l'envers en échangeant U/D et R/L, sans changer le sens des rotations. Le cas de départ correspond à la séquence transformée."
+      }
+    },
+    "categories": {
+      "basics": "Bases",
+      "oll": "OLL",
+      "pll": "PLL"
+    },
+    "items": {
+      "sexy": {
+        "name": "Sexy Move",
+        "description": "Un déclencheur de quatre mouvements vers la droite et le haut : R U R' U'. Répété six fois, il ramène tout état du cube à lui-même.",
+        "use": "Une base pour insérer les coins avec la méthode débutant et pour de nombreux algorithmes plus longs. C'est aussi un bon exercice pour tourner R et U rapidement et avec contrôle.",
+        "tip": "Enchaînez les rotations des faces droite et haute sans marquer de pause.",
+        "watchOut": "Ce déclencheur seul ne résout pas un cas. Commencez avec la mise en place prévue et veillez à ne pas inverser le sens des rotations."
+      },
+      "sledgehammer": {
+        "name": "Sledgehammer",
+        "description": "Un déclencheur compact, R' F R F', qui combine des rotations à droite et à l'avant pour réorganiser un coin et les pièces voisines.",
+        "use": "Souvent utilisé pour insérer ou ajuster une paire coin-arête pendant le F2L, et comme élément de certains algorithmes de dernière couche.",
+        "tip": "Gardez une prise souple pour les rotations avant afin d'enchaîner la séquence sans faire pivoter le cube dans vos mains.",
+        "watchOut": "Son effet dépend du cas et de l'orientation du cube ; ce n'est pas une insertion universelle."
+      },
+      "sune": {
+        "name": "Sune (OLL 27)",
+        "description": "Un algorithme OLL de sept mouvements pour le cas 27. Sur le motif correspondant, il oriente les coins afin que la face du haut soit d'une seule couleur.",
+        "use": "Utilisez-le pendant l'OLL lorsque le motif de dernière couche correspond à Sune et que les arêtes sont déjà orientées.",
+        "tip": "Apprenez à reconnaître le motif des autocollants des coins, puis placez le cube dans l'orientation correspondante.",
+        "watchOut": "Cet algorithme est propre à un cas ; sur un autre motif, il peut déplacer des pièces sans orienter toute la dernière couche."
+      },
+      "antisune": {
+        "name": "Antisune (OLL 26)",
+        "description": "Un algorithme OLL de sept mouvements pour le cas 26. C'est le pendant de Sune dans le sens opposé et il oriente les coins du motif correspondant.",
+        "use": "Utilisez-le pendant l'OLL lorsque le motif correspond à Antisune et que les arêtes sont déjà orientées.",
+        "tip": "Comparez le motif des coins à celui de Sune pour déterminer le sens nécessaire.",
+        "watchOut": "Ne le choisissez pas simplement parce qu'il semble être le miroir de Sune ; vérifiez le cas entier et l'orientation du cube."
+      },
+      "oll33": {
+        "name": "Forme en T (OLL 33)",
+        "description": "Un algorithme OLL de six mouvements pour le cas 33 en forme de T, afin d'orienter la dernière couche lorsque le motif correspond.",
+        "use": "Utilisez-le pour le motif en T correspondant, avec le cube dans la bonne orientation.",
+        "tip": "Repérez le motif en T avant de commencer, puis exécutez soigneusement les mouvements F.",
+        "watchOut": "Ce n'est pas un algorithme général d'orientation des arêtes : le cas OLL exact et sa mise en place comptent."
+      },
+      "tperm": {
+        "name": "T-perm",
+        "description": "Une permutation PLL qui échange deux coins adjacents et deux arêtes de la dernière couche tout en conservant son orientation.",
+        "use": "Utilisez-la après l'OLL lorsque les pièces restantes correspondent au motif T-perm.",
+        "tip": "Repérez les échanges de coins et d'arêtes, puis faites au besoin un mouvement U pour aligner le cas.",
+        "watchOut": "La PLL suppose que la dernière couche est déjà orientée. Un autre cas de départ peut laisser le cube non résolu."
+      },
+      "yperm": {
+        "name": "Y-perm",
+        "description": "Une permutation PLL qui échange des coins diagonaux et deux arêtes tout en gardant la dernière couche orientée.",
+        "use": "Utilisez-la après l'OLL lorsque les positions des coins et des arêtes restantes correspondent au motif Y-perm.",
+        "tip": "Vérifiez que les coins échangés sont diagonaux et identifiez l'échange d'arêtes avant de choisir cet algorithme.",
+        "watchOut": "Le motif peut être difficile à lire sous un seul angle ; examinez toutes les faces et terminez d'abord l'OLL."
+      },
+      "uaperm": {
+        "name": "Ua-perm",
+        "description": "Un algorithme PLL qui fait cycler trois arêtes de dernière couche dans un sens sans déplacer les coins.",
+        "use": "Utilisez-le après l'OLL lorsque le cycle des arêtes restantes correspond au sens Ua.",
+        "tip": "Repérez le cycle des trois arêtes et alignez le motif avant de commencer.",
+        "watchOut": "Ua et Ub font cycler les arêtes en sens opposés ; le mauvais sens ne résoudra pas le cas."
+      },
+      "jbperm": {
+        "name": "Jb-perm",
+        "description": "Un algorithme PLL qui échange deux coins adjacents et fait cycler trois arêtes.",
+        "use": "Utilisez-le après l'OLL lorsque l'échange de coins et le cycle d'arêtes correspondent au motif Jb.",
+        "tip": "Vérifiez l'échange des coins adjacents ainsi que le cycle des arêtes ; examinez les côtés avant de choisir l'algorithme.",
+        "watchOut": "Les variantes de J-perm se ressemblent mais déplacent les pièces différemment. Vérifiez le motif complet et l'OLL."
+      }
+    }
+  },
+  "solver": {
+    "title": "Solveur",
+    "intro": "Choisissez une face dans la palette, puis cliquez ou faites glisser sur les autocollants pour les colorier. Les centres sont modifiables ; leurs six couleurs définissent les faces et doivent être distinctes.",
+    "endState": {
+      "startLabel": "État initial",
+      "title": "État final souhaité (facultatif)",
+      "enable": "Définir un autre état final",
+      "intro": "Sans cette option, les solutions se terminent avec une seule couleur par face.",
+      "unspecified": "Non spécifié",
+      "wildcardHelp": "Peignez avec le ? gris pour laisser une vignette non spécifiée. Elle peut finir avec n'importe quelle couleur ; les autres doivent correspondre à votre objectif.",
+      "centreHelp": "Alignez les centres spécifiés de l'objectif sur les centres initiaux. Les deux saisies décrivent le même cube dans la même orientation de référence.",
+      "reverseHelp": "Inverser échange exactement les deux saisies. Si des vignettes ? passent dans l'état initial, indiquez leurs couleurs réelles avant de résoudre.",
+      "clear": "Rétablir l'état résolu",
+      "copy": "Copier l'état initial",
+      "reverse": "Échanger début et fin",
+      "check": "Vérifier l'état final",
+      "needsStart": "Saisissez d'abord un cube initial valide avec six centres distincts.",
+      "valid": "L'état souhaité admet au moins une configuration complète physiquement possible.",
+      "invalid": "L'état final souhaité n'est pas valide :",
+      "incompleteStart": "L'état initial contient des vignettes non spécifiées. Indiquez leurs couleurs réelles avant de résoudre ou d'afficher le cube.",
+      "alreadyMatches": "L'état initial correspond déjà à l'état final souhaité.",
+      "comparisonNote": "Chaque solution est vérifiée par rapport aux vignettes finales spécifiées ; ? accepte toute couleur. La recherche optimale terminée prouve le trajet le plus court vers un état compatible.",
+      "constructedNote": "Cette méthode résout d'abord le cube, puis construit une configuration valide de votre objectif. Elle ne recherche pas directement l'état compatible le plus proche."
+    },
+    "faces": {
+      "U": "Haut",
+      "R": "Droite",
+      "F": "Avant",
+      "D": "Bas",
+      "L": "Gauche",
+      "B": "Arrière"
+    },
+    "palette": "Peindre avec",
+    "clear": "Effacer",
+    "scramble": "Mélange aléatoire",
+    "check": "Vérifier",
+    "solve": "Résoudre",
+    "solving": "Résolution…",
+    "valid": "L'état du cube est valide.",
+    "invalid": "L'état du cube est invalide :",
+    "solvedAlready": "Le cube est déjà résolu.",
+    "solutionTitle": "Solution",
+    "moveCount": "{{count}} mouvements",
+    "stepIndex": "Mouvement {{current}} sur {{total}}",
+    "note": "Toutes les solutions terminées sont vérifiées. Seule la recherche optimale terminée garantit le minimum de tours HTM ; les autres méthodes privilégient des objectifs différents.",
+    "faceLabel": "Face {{face}}",
+    "stickerLabel": "Autocollant de la face {{face}}",
+    "comparison": {
+      "title": "Comparer les méthodes",
+      "intro": "Chaque méthode résout le même état saisi, et chaque séquence est vérifiée. Sélectionnez une solution terminée pour la lire et examiner ses étapes.",
+      "metric": "Métrique des demi-tours (HTM) : un tour de face extérieure, même un demi-tour, compte pour un ; M équivaut à deux tours de face ; les rotations du cube sont gratuites. Le nombre de tours compte M pour un et exclut les rotations.",
+      "longSearch": "Les recherches optimales et par étapes peuvent durer très longtemps sur un cube mélangé. Aucune approximation n'est utilisée à cause d'une limite de temps. Vous pouvez annuler une recherche sans perdre les résultats terminés.",
+      "searching": "Préparation et recherche…",
+      "progress": "Recherche à la profondeur {{depth}} ; {{nodes}} positions explorées.",
+      "counts": "{{faceTurns}} tours HTM ; {{turns}} tours ; {{rotations}} rotations du cube.",
+      "difference": "Tours HTM supplémentaires par rapport à la solution minimale garantie : {{count}}.",
+      "elapsed": "Durée : {{seconds}} secondes.",
+      "cancel": "Annuler cette recherche",
+      "cancelAll": "Annuler les recherches restantes",
+      "cancelled": "Recherche annulée. Aucune solution ni garantie de longueur minimale n'est fournie pour cette recherche.",
+      "view": "Voir cette solution",
+      "optimalProven": "Solution la plus courte garantie en HTM : toutes les profondeurs inférieures ont été éliminées.",
+      "alreadyComplete": "Cette étape était déjà terminée ; aucun mouvement n'était nécessaire.",
+      "methods": {
+        "two-phase": { "name": "Recherche en deux phases (solveur actuel)", "description": "Le solveur cubejs atteint d'abord un ensemble restreint d'états, puis résout dans cet ensemble. Cette approche pratique est généralement rapide, mais ne garantit pas la solution la plus courte." },
+        "optimal": { "name": "Solution la plus courte garantie", "description": "Une recherche exhaustive à approfondissement itératif avec bornes inférieures admissibles prouve le nombre minimal de tours. Elle optimise la longueur, pas les finger tricks ni la reconnaissance, et peut durer extrêmement longtemps sur les états difficiles." },
+        "beginner": { "name": "Méthode couche par couche", "description": "Construisez la croix, terminez la première couche, résolvez la couche intermédiaire, puis orientez et permutez la dernière. Ces objectifs intermédiaires aident les débutants. Les mouvements sont générés par une recherche par étapes, non choisis dans une fiche fixe d'algorithmes." },
+        "cfop": { "name": "Méthode CFOP", "description": "Suivez la Croix, les Deux Premières Couches (F2L), l'Orientation de la Dernière Couche (OLL) et sa Permutation (PLL). La recherche atteint chaque objectif ; il ne s'agit pas d'un jeu d'algorithmes sélectionnés par un speedcubeur pour les finger tricks." },
+        "roux": { "name": "Méthode Roux", "description": "Construisez les blocs gauche et droit, résolvez les coins supérieurs (CMLL), puis les arêtes restantes (LSE) avec M et U. La recherche par étapes illustre la construction de blocs ; les mouvements de tranche et les rotations sont comptés séparément." }
+      },
+      "stages": { "target": "Construire l'état final souhaité", "tables": "Préparation des tables", "optimal": "Recherche optimale", "cross": "Croix", "first-layer": "Première couche", "middle-layer": "Couche intermédiaire", "last-layer-orientation": "Orientation de la dernière couche", "last-layer-permutation": "Permutation de la dernière couche", "f2l": "Deux Premières Couches (F2L)", "oll": "Orientation de la Dernière Couche (OLL)", "pll": "Permutation de la Dernière Couche (PLL)", "first-block": "Premier bloc", "second-block": "Second bloc", "cmll": "Coins de la dernière couche (CMLL)", "lse": "Six dernières arêtes (LSE)" },
+      "stageNotes": {
+        "target": "Depuis le cube résolu, ces mouvements construisent une configuration valide du motif souhaité. Les vignettes non spécifiées peuvent finir avec n'importe quelle couleur.",
+        "tables": "Les tables fournissent des bornes inférieures pour éliminer les branches inutiles.",
+        "optimal": "La recherche augmente la limite de mouvements. La première solution est minimale en HTM, mais pas forcément la plus facile à exécuter.",
+        "cross": "Placez les quatre arêtes inférieures et alignez leurs couleurs latérales sur les centres.",
+        "first-layer": "Placez et orientez les coins inférieurs pour terminer la première couche tout en gardant la croix.",
+        "middle-layer": "Placez les quatre arêtes intermédiaires en conservant la première couche.",
+        "last-layer-orientation": "Orientez les autocollants supérieurs et restaurez les couches inférieures à la fin de l'étape.",
+        "last-layer-permutation": "Amenez les pièces supérieures orientées à leurs positions finales pour terminer le cube.",
+        "f2l": "Résolvez les coins inférieurs et les arêtes intermédiaires en conservant la croix à la fin de l'étape.",
+        "oll": "Rendez toute la face supérieure unicolore tout en gardant les deux premières couches résolues en fin d'étape.",
+        "pll": "Placez les pièces supérieures correctement sans perdre leur orientation finale.",
+        "first-block": "Construisez le bloc inférieur gauche de 1×2×3 plutôt qu'une croix complète.",
+        "second-block": "Construisez le bloc droit correspondant en gardant le bloc gauche.",
+        "cmll": "Orientez et placez les coins supérieurs en préservant les deux blocs ; les arêtes restantes peuvent encore bouger.",
+        "lse": "Résolvez les six arêtes restantes avec la face supérieure et la tranche centrale, en conservant blocs et coins à la fin."
+      }
+    },
+    "camera": {
+      "open": "Scanner le cube avec la caméra",
+      "title": "Scanner le cube avec la caméra",
+      "close": "Fermer le scanner",
+      "privacy": "La vidéo de la caméra est traitée uniquement dans ce navigateur et n'est jamais téléversée.",
+      "instructions": "Capturez les six faces une par une. Maintenez chaque face à plat dans la grille, avec un éclairage uniforme, sans reflets ni ombres fortes. Gardez l'arête du haut en haut pour les faces latérales ; pour le haut, placez l'arête arrière en haut ; pour le bas, placez l'arête avant en haut. Vous pourrez corriger les résultats manuellement.",
+      "guide": {
+        "title": "Comment tenir le cube ?",
+        "reference": "Choisissez d'abord votre position de référence : une face regarde la caméra (Avant / F) et une autre se trouve au-dessus (Haut / U). Droite, Gauche, Arrière et Bas sont définies du point de vue de la caméra. Repérez les faces grâce à leurs centres : leurs noms restent fixes même lorsque vous tournez le cube. Entre les captures, tournez le cube entier, pas ses couches. Chaque instruction ci-dessous part de cette même position de référence, et non de la capture précédente.",
+        "top": "En haut",
+        "right": "À droite",
+        "bottom": "En bas",
+        "left": "À gauche",
+        "orientation": "Dirigez la face {{face}} vers la caméra. Ses voisines dans l'aperçu doivent être : {{top}} en haut, {{right}} à droite, {{bottom}} en bas et {{left}} à gauche.",
+        "rotations": {
+          "F": "Revenez à la position de référence : l'Avant face à la caméra et le Haut au-dessus. Aucune rotation n'est nécessaire.",
+          "R": "Depuis la position de référence, tournez tout le cube d'un quart de tour autour de l'axe vertical jusqu'à ce que l'ancienne face Droite regarde la caméra. Gardez l'ancienne face Haut au-dessus.",
+          "B": "Depuis la position de référence, tournez tout le cube d'un demi-tour autour de l'axe vertical jusqu'à ce que l'ancienne face Arrière regarde la caméra. Gardez l'ancienne face Haut au-dessus.",
+          "L": "Depuis la position de référence, tournez tout le cube d'un quart de tour autour de l'axe vertical jusqu'à ce que l'ancienne face Gauche regarde la caméra. Gardez l'ancienne face Haut au-dessus.",
+          "U": "Depuis la position de référence, inclinez tout le cube d'un quart de tour jusqu'à ce que l'ancienne face Haut regarde la caméra. L'ancienne face Arrière doit se trouver au-dessus de la face capturée et l'Avant en dessous.",
+          "D": "Depuis la position de référence, inclinez tout le cube d'un quart de tour dans l'autre sens jusqu'à ce que l'ancienne face Bas regarde la caméra. L'ancienne face Avant doit se trouver au-dessus de la face capturée et l'Arrière en dessous."
+        },
+        "align": "Le schéma indique les faces voisines, pas les couleurs des autocollants : une face mélangée n'est pas forcément d'une seule couleur. Seule la face sélectionnée doit remplir la grille 3×3. Gardez ses bords parallèles à la grille et ses neuf autocollants visibles. Vérifiez le bord supérieur avant la capture ; ne faites pas pivoter la face sur l'aperçu.",
+        "tipsTitle": "Avant chaque capture",
+        "tips": {
+          "light": "Assurez-vous que la pièce est assez éclairée. Une lumière douce et uniforme rend tous les autocollants visibles ; évitez les ombres fortes de vos mains ou du téléphone.",
+          "glare": "Évitez les reflets, le soleil direct et les éclats lumineux sur les autocollants. Déplacez la lumière ou changez de position, puis réalignez la face avec la grille.",
+          "flash": "Désactivez le flash ou la lampe du téléphone, surtout près du cube : ils peuvent décolorer l'image et créer des reflets. Utilisez plutôt l'éclairage de la pièce.",
+          "focus": "Si le cube est flou, éloignez-le de l'objectif et attendez la mise au point et l'exposition. Restez immobile, ne masquez pas les autocollants et placez toute la face dans le cadre.",
+          "review": "La reconnaissance peut se tromper. Vérifiez chaque autocollant, corrigez les couleurs ou refaites le scan avec un meilleur éclairage avant d'utiliser l'état."
+        }
+      },
+      "faceToScan": "Face à scanner",
+      "chooseCamera": "Caméra",
+      "cameraNumber": "Caméra {{number}}",
+      "progressLabel": "Progression du scan des faces",
+      "scanned": "capturée",
+      "notScanned": "non capturée",
+      "livePreview": "Aperçu en direct de la caméra avec grille d'alignement 3×3",
+      "previewPlaceholder": "Démarrez la caméra pour voir l'aperçu en direct.",
+      "noCamerasListed": "Aucune caméra n'est encore répertoriée. Vous pouvez tout de même essayer de la démarrer.",
+      "captureFace": "Capturer la face sélectionnée",
+      "start": "Démarrer la caméra",
+      "starting": "Démarrage de la caméra…",
+      "stop": "Arrêter la caméra",
+      "facesCaptured": "{{count}} faces capturées sur {{total}}",
+      "reviewTitle": "Vérifier les autocollants détectés",
+      "reviewInstructions": "Les six autocollants centraux calibrent les couleurs des faces. Vérifiez la grille détectée et corrigez les autocollants avec le pinceau avant d'appliquer l'état.",
+      "poorLighting": "L'éclairage est peut-être trop faible pour ces faces : {{faces}}. Améliorez la lumière, réduisez les reflets et recommencez le scan si nécessaire.",
+      "uncertainColors": "La couleur de {{count}} autocollants était difficile à distinguer. Vérifiez toute la grille et corrigez manuellement les erreurs.",
+      "rescan": "Scanner à nouveau les faces",
+      "useState": "Utiliser l'état scanné",
+      "errors": {
+        "unsupported": "Ce navigateur ne prend pas en charge l'accès à la caméra.",
+        "permission": "L'accès à la caméra a été refusé. Autorisez-le dans les paramètres du navigateur, puis réessayez.",
+        "noCamera": "Aucune caméra n'a été trouvée sur cet appareil.",
+        "inUse": "La caméra n'a pas pu démarrer. Elle est peut-être utilisée par une autre application.",
+        "cameraUnavailable": "La caméra sélectionnée est indisponible. Choisissez-en une autre et réessayez.",
+        "disconnected": "La caméra a été déconnectée. Reconnectez-la ou sélectionnez-en une autre.",
+        "enumeration": "Impossible de détecter les caméras disponibles. Fermez puis rouvrez le scanner.",
+        "playback": "L'aperçu de la caméra n'a pas pu démarrer. Redémarrez la caméra.",
+        "videoNotReady": "La vidéo de la caméra n'est pas encore prête. Attendez l'aperçu, puis recommencez la capture.",
+        "canvasUnavailable": "L'échantillonnage des couleurs n'est pas disponible dans ce navigateur.",
+        "emptyCell": "La grille n'a pas pu lire une ou plusieurs cases. Ajustez le cube et l'éclairage, puis réessayez.",
+        "unknown": "Impossible de démarrer ou de lire la caméra. Vérifiez l'appareil et réessayez."
+      }
+    },
+    "issues": {
+      "target_color_count": "{{color}} apparaît {{count}} fois dans l'objectif ; cette couleur peut apparaître au maximum neuf fois.",
+      "target_centers": "Les centres spécifiés de l'objectif doivent correspondre aux centres initiaux. Conservez la même orientation de référence ou laissez ces centres non spécifiés.",
+      "target_no_completion": "Aucun cube physiquement atteignable ne correspond à ces vignettes. Vérifiez les couleurs des pièces, leurs orientations et le nombre de chaque couleur.",
+      "wrong_length": "L'état doit contenir 54 autocollants, mais il en contient {{length}}.",
+      "invalid_character": "Seules les lettres U, R, F, D, L et B sont autorisées (caractère « {{character}} »).",
+      "color_count": "{{color}} apparaît {{count}} fois ; il doit apparaître exactement neuf fois.",
+      "centers_not_distinct": "Les six autocollants centraux doivent tous être différents.",
+      "invalid_piece": "Une pièce d'arête ou de coin n'existe pas : {{colors}}.",
+      "duplicate_piece": "Une pièce d'arête ou de coin apparaît plusieurs fois : {{colors}}.",
+      "edge_orientation": "Les orientations des arêtes ne peuvent pas être obtenues par des rotations.",
+      "corner_orientation": "Les orientations des coins ne peuvent pas être obtenues par des rotations.",
+      "permutation_parity": "Ces positions ne peuvent pas être obtenues par des rotations (parité incorrecte)."
+    },
+    "errors": {
+      "unexpected": "Le solveur a rencontré une erreur inattendue. Veuillez réessayer."
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "theme": "Thème",
+    "themes": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Selon le système"
+    },
+    "speed": "Vitesse de l'animation",
+    "speeds": {
+      "slow": "Lente",
+      "normal": "Normale",
+      "fast": "Rapide"
+    },
+    "language": "Langue",
+    "languageAuto": "Selon la langue du navigateur",
+    "cubeDisplay": {
+      "title": "Affichage du cube et accessibilité",
+      "description": "Choisissez l'apparence des autocollants dans les vues 3D. Ces paramètres sont enregistrés dans ce navigateur et appliqués dans toute l'application.",
+      "modes": {
+        "colors": "Couleurs",
+        "patterns": "Motifs",
+        "numbers": "Nombres",
+        "words": "Mots",
+        "drawings": "Dessins",
+        "images": "Images"
+      },
+      "modeDescriptions": {
+        "colors": "Utiliser une couleur distincte pour chaque face.",
+        "patterns": "Associer à chaque face un motif et un code couleur distincts.",
+        "numbers": "Marquer chaque face avec un nombre constant.",
+        "words": "Afficher un mot personnalisé sur chaque face.",
+        "drawings": "Dessiner un motif pour chaque face.",
+        "images": "Utiliser une image importée pour chaque face."
+      },
+      "editFace": "Choisir une face à personnaliser",
+      "faceColor": "Couleur de la face {{face}}",
+      "hexCode": "Code hexadécimal",
+      "pattern": "Motif de la face {{face}}",
+      "patternColor": "Couleur du motif de la face {{face}}",
+      "colorNameMode": "Nom de la couleur",
+      "autoName": "Automatique",
+      "customName": "Personnalisé",
+      "generatedName": "Nom généré : {{name}}",
+      "colorName": "Nom de la couleur",
+      "artworkName": "Nom de l’image",
+      "nameRequired": "Saisissez un nom non vide.",
+      "colorNames": { "dark": "{{color}} foncé", "medium": "{{color}} moyen", "bright": "{{color}} vif" },
+      "artworkDefaults": { "U": "Face supérieure", "R": "Face droite", "F": "Face avant", "D": "Face inférieure", "L": "Face gauche", "B": "Face arrière" },
+      "patterns": {
+        "stripes": "Rayures",
+        "dots": "Points",
+        "checkerboard": "Damier",
+        "crosshatch": "Quadrillage",
+        "hearts": "Cœurs",
+        "diamonds": "Losanges",
+        "houndstooth": "Pied-de-poule",
+        "plaid": "Tartan",
+        "paisley": "Cachemire",
+        "botanical": "Botanique",
+        "chevron": "Chevrons",
+        "damask": "Damas",
+        "greekKey": "Frise grecque"
+      },
+      "numberExplanation": "Les numéros des faces restent identiques dans toute l'application :",
+      "faceWord": "Mot affiché sur la face {{face}}",
+      "drawingCanvas": "Zone de dessin pour la face sélectionnée",
+      "drawingTools": "Outils de dessin",
+      "brush": "Pinceau",
+      "eraser": "Gomme",
+      "brushSize": "Taille du pinceau",
+      "brushColor": "Couleur du pinceau",
+      "clearCanvas": "Effacer le dessin",
+      "drawingDescription": "Dessinez sur la face {{face}} avec la souris ou le doigt ; le dessin est enregistré automatiquement.",
+      "uploadImage": "Importer une image pour la face {{face}}",
+      "imageDescription": "Formats pris en charge : BMP, GIF, PNG et JPEG. Les images sont recadrées au centre en carré ; seule la première image d'un GIF est utilisée. Taille maximale : 10 Mo.",
+      "imagePreview": "Image personnalisée de la face {{face}}",
+      "removeImage": "Supprimer l'image",
+      "reset": {
+        "title": "Réinitialiser l'affichage du cube",
+        "description": "Rétablit le mode d'affichage, les couleurs, motifs, mots, dessins et images par défaut. Les réglages d'affichage enregistrés sont supprimés de cet appareil. Le thème, la vitesse d'animation et la langue sont conservés.",
+        "button": "Réinitialiser l'affichage du cube",
+        "confirm": "Cela supprime définitivement vos couleurs, motifs, mots, dessins et images personnalisés. Continuer ?",
+        "confirmButton": "Oui, réinitialiser",
+        "cancelButton": "Annuler",
+        "done": "Affichage du cube réinitialisé. Les réglages enregistrés ont été supprimés de cet appareil."
+      },
+      "imageErrors": {
+        "type": "Choisissez une image BMP, GIF, PNG ou JPEG.",
+        "size": "Choisissez une image de moins de 10 Mo.",
+        "decode": "Impossible de lire cette image. Veuillez en choisir une autre."
+      }
+    }
+  },
+  "about": {
+    "title": "À propos de CubeCraft",
+    "intro": "CubeCraft est une application interactive pour apprendre et résoudre le Rubik's Cube. Découvrez les méthodes, entraînez-vous à reconnaître les cas et comparez des solutions vérifiées grâce à des démonstrations animées.",
+    "applicationTitle": "Informations sur l'application",
+    "name": "Nom de l'application",
+    "author": "Auteur",
+    "version": "Version de l'application",
+    "featuresTitle": "Fonctionnalités principales",
+    "features": {
+      "learn": "Leçons guidées sur les méthodes débutantes, OLL, PLL, CFOP, les méthodes alternatives et les concepts avancés.",
+      "techniques": "Bibliothèque de techniques avec explications détaillées, études de cas et démonstrations animées en 3D.",
+      "solver": "Saisie d'états validée, comparaison des solutions et états finaux facultatifs avec des autocollants non spécifiés.",
+      "camera": "Saisie par caméra avec calibration des couleurs centrales et correction manuelle lorsque la capture est prise en charge.",
+      "appearance": "Représentations accessibles avec couleurs, motifs, nombres, mots, dessins ou images.",
+      "languages": "Dix langues d'interface, dont l'arabe de droite à gauche, avec réglages du thème et des animations.",
+      "packaging": "Interface commune avec des workflows web, Tauri pour ordinateur et Capacitor pour Android ; les versions natives nécessitent encore une validation par plateforme."
+    },
+    "technologyTitle": "Crédits technologiques",
+    "technologyRoles": {
+      "interface": "Interface et navigation",
+      "cube": "Graphismes 3D et base du solveur",
+      "state": "Gestion de l'état et localisation",
+      "tooling": "Vérification des types, compilation, tests et analyse du code",
+      "native": "Empaquetage pour ordinateur et Android"
+    },
+    "acknowledgementsTitle": "Remerciements aux projets open source",
+    "acknowledgementsIntro": "CubeCraft utilise les principales bibliothèques et les outils suivants. Les liens mènent à leurs projets ; les identifiants indiquent leurs propres licences, et non une licence pour CubeCraft.",
+    "licenceTitle": "Licence du projet",
+    "licenceStatus": "Aucune licence de projet spécifiée",
+    "licenceExplanation": "Aucune licence open source n'a été choisie pour CubeCraft. Ne présumez pas avoir l'autorisation de réutiliser ou de redistribuer son code. Les composants tiers conservent leurs propres licences.",
+    "copyrightTitle": "Droits d'auteur",
+    "thirdPartyCopyright": "Les droits d'auteur des tiers appartiennent à leurs titulaires respectifs et sont conservés dans les notices ci-dessous.",
+    "sourceTitle": "Dépôt du code source",
+    "sourceStatus": "Le code source est disponible publiquement sur GitHub.",
+    "privacySummary": "CubeCraft ne collecte aucune information personnelle. Les images de la caméra sont traitées sur votre appareil et ne sont jamais enregistrées ni envoyées nulle part.",
+    "privacyLink": "Lire la politique de confidentialité",
+    "downloadsTitle": "Téléchargements et artefacts de build",
+    "downloadsIntro": "Les installateurs et paquets de l’application sont compilés automatiquement par GitHub Actions à partir de ce dépôt. Vous les trouverez à deux endroits :",
+    "downloadsActions": "Chaque exécution de workflow : ouvrez l’exécution, puis faites défiler jusqu’à la section « Artifacts ». Vous devez être connecté à GitHub pour télécharger les artefacts, qui expirent après une durée limitée.",
+    "downloadsReleases": "Versions étiquetées (par exemple v1.0.0) : les versions publiées et leurs téléchargements figurent sur la page Releases.",
+    "downloadsActionsLink": "Tous les workflows",
+    "downloadsReleasesLink": "Versions",
+    "downloadsNote": "Les téléchargements ne sont disponibles qu’une fois le workflow correspondant exécuté avec succès. Les builds non signés peuvent déclencher des avertissements de sécurité du système d’exploitation.",
+    "signingTitle": "Politique de signature de code",
+    "signingIntro": "CubeCraft prévoit d’utiliser SignPath Foundation pour signer le code de ses versions Windows. Cette mesure est prévue mais pas encore active : les builds actuels ne sont pas signés via SignPath.",
+    "signingAttribution": "Signature de code gratuite fournie par SignPath.io, certificat de SignPath Foundation.",
+    "signingRoles": "Rôles de l’équipe — contributeurs, relecteurs et approbateurs : s-ccy.",
+    "signingPrivacy": "Confidentialité : ce programme ne transmet aucune information à d’autres systèmes en réseau, sauf demande expresse de l’utilisateur ou de la personne qui l’installe ou l’exploite.",
+    "sourceLink": "Dépôt GitHub",
+    "creditsTitle": "Crédits du développeur et du projet",
+    "credits": "CubeCraft a pour auteur s-ccy. Merci aux personnes qui maintiennent et contribuent aux projets open source cités, ainsi qu'à la communauté du cube.",
+    "noticesTitle": "Notices des tiers",
+    "noticesIntro": "Développez un projet pour lire ses notices originales de licence et de droits d'auteur. Les textes juridiques sont conservés en anglais. Cette liste couvre les principales bibliothèques et les outils directs ; les composants natifs et les autres dépendances transitives ont leurs propres notices et obligations.",
+    "noticeLink": "Notice de licence et de droits d'auteur",
+    "noticeLabel": "{{library}} : notice de licence et de droits d'auteur",
+    "backDashboard": "Retour au tableau de bord principal",
+    "solverNote": "Le solveur compare deux phases, recherche optimale, couche par couche, CFOP et Roux. Les étapes humaines utilisent des mouvements générés par recherche. Seule la recherche optimale terminée garantit la solution HTM minimale ; les longues recherches peuvent être annulées."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : {{date}}",
+    "intro": "Cette politique explique quelles informations CubeCraft traite et comment. Elle s’applique à toutes les versions de l’application : le site web et les applications Windows, macOS, Linux et Android. En bref, CubeCraft ne collecte aucune information personnelle.",
+    "contents": "Sommaire",
+    "linksTitle": "Liens utiles",
+    "issuesLink": "Contacter l’auteur via GitHub Issues",
+    "githubPrivacyLink": "Déclaration générale de confidentialité de GitHub",
+    "backAbout": "Retour à À propos",
+    "sections": [
+      {
+        "id": "summary",
+        "title": "En bref",
+        "items": [
+          "CubeCraft ne collecte, ne vend et ne partage aucune information personnelle.",
+          "Il n’y a ni compte, ni connexion, ni publicité, ni mesure d’audience, ni pistage, ni cookies.",
+          "La caméra est facultative et sert uniquement à lire les couleurs de votre cube. Rien de ce qu’elle capte n’est enregistré sur le disque ni envoyé nulle part.",
+          "Vos réglages sont stockés uniquement sur votre propre appareil."
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "Informations collectées",
+        "paragraphs": [
+          "Aucune. CubeCraft n’a pas de serveur propre, et l’application n’envoie aucune information sur vous ou sur votre utilisation à l’auteur ni à qui que ce soit. Elle ne contient aucun code de mesure d’audience, de rapport de plantage, de publicité ou de pistage, et ne dépose aucun cookie.",
+          "Lorsque la langue est réglée sur automatique, l’application lit sur votre appareil la langue préférée de votre navigateur pour choisir la langue de l’interface. Cette information n’est ni enregistrée ni envoyée."
+        ]
+      },
+      {
+        "id": "camera",
+        "title": "Utilisation de la caméra",
+        "paragraphs": [
+          "La caméra n’est utilisée que par la saisie facultative par caméra du Solveur, pour lire les couleurs de votre cube physique. Aucune autre page n’utilise la caméra."
+        ],
+        "items": [
+          "La caméra ne démarre qu’après que vous avez ouvert la saisie par caméra et l’avez lancée. Votre navigateur ou système d’exploitation demande d’abord l’autorisation, que vous pouvez refuser. La saisie manuelle fonctionne toujours sans caméra.",
+          "Seule la vidéo est demandée. L’application ne demande jamais l’accès au micro ou à l’audio.",
+          "L’aperçu en direct s’affiche sur votre écran et est traité sur votre appareil. Lorsque vous capturez une face, l’application lit cette seule image une fois, ne conserve que neuf couleurs moyennes et une valeur de luminosité, puis supprime immédiatement l’image.",
+          "Aucune photo, vidéo ou image n’est enregistrée sur le disque, conservée dans le stockage du navigateur ou envoyée sur le réseau.",
+          "Les couleurs détectées sont conservées uniquement en mémoire pour que vous puissiez les vérifier et les corriger. Elles sont supprimées lorsque vous quittez ou rechargez la page.",
+          "La caméra s’éteint lorsque vous confirmez le résultat, fermez le panneau de la caméra ou quittez la page.",
+          "Pour remplir le sélecteur de caméra, l’application demande à votre appareil quelles caméras sont disponibles. Cette liste sert uniquement au sélecteur et n’est pas enregistrée.",
+          "Vous pouvez retirer l’autorisation de la caméra à tout moment dans les réglages de votre navigateur ou de votre appareil."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Informations stockées sur votre appareil",
+        "paragraphs": [
+          "CubeCraft enregistre vos préférences dans le stockage local de votre navigateur (ou le stockage équivalent de l’application de bureau ou Android) afin de les conserver à la prochaine ouverture. Ces données restent sur votre appareil et ne sont jamais transmises."
+        ],
+        "items": [
+          "Thème, vitesse d’animation et langue.",
+          "Réglages d’apparence du cube, notamment les couleurs personnalisées, motifs, mots des faces, dessins des faces et images choisies pour les faces.",
+          "Les images que vous choisissez pour les faces sont lues sur votre appareil, redimensionnées et recadrées à 256 × 256 pixels, puis enregistrées avec vos réglages. Le fichier d’origine n’est pas conservé, et le réencodage supprime les métadonnées intégrées telles que les informations de l’appareil photo ou la localisation (EXIF).",
+          "Les états du cube que vous peignez ou scannez dans le Solveur, ainsi que les solutions trouvées, ne sont pas enregistrés. Ils sont perdus lorsque vous rechargez ou fermez l’application.",
+          "Pour supprimer les données enregistrées, utilisez « Réinitialiser l'affichage du cube » dans Paramètres (cela supprime tous les réglages d'affichage enregistrés, y compris les dessins et les images), retirez des images ou dessins individuels dans Paramètres, ou effacez les données de ce site dans les paramètres de votre navigateur. Pour l'application de bureau ou Android, effacer le stockage de l'application ou la désinstaller supprime les données."
+        ]
+      },
+      {
+        "id": "network",
+        "title": "Connexions réseau",
+        "items": [
+          "L’application fonctionne entièrement sur votre appareil. Les leçons, démonstrations, le solveur et la reconnaissance par caméra fonctionnent sans envoyer de données.",
+          "La version web est hébergée sur GitHub Pages. Comme pour tout site web, GitHub reçoit des informations techniques standard, comme votre adresse IP, lorsque votre navigateur télécharge l’application. Cela relève de la déclaration de confidentialité de GitHub, et non de CubeCraft.",
+          "Le téléchargement des installateurs ou paquets depuis GitHub Releases ou GitHub Actions est également géré par GitHub.",
+          "L’installateur Windows peut télécharger le runtime WebView2 de Microsoft si votre ordinateur ne l’a pas déjà.",
+          "L’application Android déclare l’autorisation Internet standard incluse par son framework (Capacitor), mais CubeCraft ne l’utilise pas pour envoyer vos informations.",
+          "Les liens vers des sites externes, comme GitHub, SignPath ou des projets open source, ouvrent ces sites, qui ont leurs propres politiques de confidentialité."
+        ]
+      },
+      {
+        "id": "permissions",
+        "title": "Autorisations de l’appareil",
+        "items": [
+          "Caméra : facultative, utilisée uniquement pour la saisie par caméra du Solveur.",
+          "Fichiers : lorsque vous choisissez une image dans les Réglages, l’application ne peut lire que le fichier sélectionné. Elle ne peut pas parcourir vos fichiers.",
+          "L’application ne demande ni la localisation, ni les contacts, ni le micro, ni les notifications, ni aucune autre autorisation."
+        ]
+      },
+      {
+        "id": "children",
+        "title": "Confidentialité des enfants",
+        "paragraphs": [
+          "CubeCraft ne collecte aucune information personnelle auprès de quiconque, y compris les enfants. Les plus jeunes devraient demander à un parent ou tuteur avant d’autoriser l’accès à la caméra."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Sécurité",
+        "paragraphs": [
+          "Comme vos informations ne quittent jamais votre appareil, leur sécurité dépend de votre appareil et de votre navigateur. Toute personne ayant accès à votre appareil ou à votre profil de navigateur peut voir vos réglages et images enregistrés. Le code source est public : chacun peut vérifier comment l’application traite les données."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Modifications de cette politique",
+        "paragraphs": [
+          "Si la manière dont CubeCraft traite les informations change, cette page sera mise à jour en même temps que l’application et la date en haut changera. L’historique complet des modifications est public dans le dépôt du code source."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "paragraphs": [
+          "Pour toute question sur cette politique, ouvrez un ticket dans le dépôt GitHub via le lien ci-dessous. N’incluez aucune information personnelle dans les tickets publics."
+        ]
+      }
+    ]
+  }
+}

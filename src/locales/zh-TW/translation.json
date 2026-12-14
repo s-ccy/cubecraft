@@ -1,0 +1,606 @@
+{
+  "nav": {
+    "dashboard":  {
+      "title": "總覽",
+      "description": "CubeCraft 的總覽頁面"
+    },
+    "learn": {
+      "title": "學習",
+      "description": "學習魔術方塊的基礎知識與解法"
+    },
+    "techniques": {
+      "title": "技巧庫",
+      "description": "瀏覽各種解法技巧與公式"
+    },
+    "solver": {
+      "title": "解題器",
+      "description": "輸入魔術方塊狀態並取得解法"
+    },
+    "settings": {
+      "title": "設定",
+      "description": "調整主題、動畫速度、語言與無障礙選項"
+    },
+    "about": {
+      "title": "關於",
+      "description": "了解 CubeCraft 的相關資訊"
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "前往 CubeCraft 的 GitHub 頁面"
+    },
+    "main": "主選單"
+  },
+  "common": {
+    "cubeLabel": "魔術方塊 3D 檢視",
+    "webglUnavailable": "3D 檢視需要 WebGL，但此瀏覽器不支援。",
+    "play": "播放",
+    "pause": "暫停",
+    "reverse": "倒放",
+    "stepBack": "上一步",
+    "stepForward": "下一步",
+    "reset": "重設",
+    "playbackControls": "播放控制",
+    "view": {
+      "controls": "檢視控制",
+      "rotateLeft": "向左旋轉視角",
+      "rotateRight": "向右旋轉視角",
+      "rotateUp": "向上旋轉視角",
+      "rotateDown": "向下旋轉視角",
+      "zoomIn": "放大",
+      "zoomOut": "縮小",
+      "reset": "重設視角"
+    },
+    "notAvailable": "尚未提供"
+  },
+  "dashboard": {
+    "title": "歡迎使用 CubeCraft",
+    "intro": "逐步學習魔術方塊、查詢演算法，並解出任何有效的狀態。",
+    "cards": {
+      "learn": "從基礎開始：記號、解題階段與互動示範。",
+      "techniques": "瀏覽演算法庫：基本動作、OLL 與 PLL 公式。",
+      "solver": "輸入魔術方塊狀態、檢查後取得可播放的解法。",
+      "settings": "選擇主題、動畫速度、語言與無障礙魔術方塊顯示方式。",
+      "about": "了解更多關於 CubeCraft 及其功能。"
+    }
+  },
+  "techniques": {
+    "title": "技巧庫",
+    "intro": "學習多種解法技巧，有助於辨認方塊狀態、選擇有效率的處理方式，並培養更流暢的轉動習慣。把公式當成工具：先確認是哪種情況，再透過播放逐步觀察每個轉動及其效果。",
+    "filterAll": "全部",
+    "filterBasics": "基本",
+    "filterOll": "OLL",
+    "filterPll": "PLL",
+    "search": "搜尋技巧",
+    "noResults": "沒有符合搜尋條件的技巧。",
+    "algorithm": "演算法",
+    "use": "用途",
+    "tip": "技巧提示",
+    "watchOut": "注意事項",
+    "demoTitle": "從這個狀態開始求解",
+    "demoIntro": "每個示範都會從與公式相符的未完成狀態開始。播放轉動即可還原方塊。",
+    "demoVariants": {
+      "standard": {
+        "name": "原始技巧",
+        "description": "使用列出的 {{name}} 公式。起始狀態是從完成狀態套用其逆公式產生，因此播放此公式即可解開。"
+      },
+      "inverse": {
+        "name": "逆公式",
+        "description": "依相反順序和方向執行 {{name}}。起始狀態由原公式產生，因此播放逆公式即可還原。"
+      },
+      "mirrored": {
+        "name": "鏡像",
+        "description": "將 {{name}} 左右鏡像：交換 R 和 L，並反轉轉動方向。起始狀態會對應這個鏡像公式。"
+      },
+      "upsideDown": {
+        "name": "上下顛倒",
+        "description": "將 {{name}} 調整為上下顛倒的握法：交換 U/D 和 R/L，轉動方向不變。起始狀態會對應轉換後的公式。"
+      }
+    },
+    "categories": {
+      "basics": "基本",
+      "oll": "OLL",
+      "pll": "PLL"
+    },
+    "items": {
+      "sexy": {
+        "name": "Sexy 動作",
+        "description": "由右面與上面轉動組成的四步觸發公式：R U R' U'。重複六次會讓任何方塊狀態回到原狀。",
+        "use": "可作為初學者角塊插入法的基本動作，也常出現在較長的公式中；適合練習快速且穩定的 R、U 轉動。",
+        "tip": "讓右面和上面的轉動連貫流暢，步驟之間不要停頓。",
+        "watchOut": "單獨使用這個觸發公式並不能解完一種情況。請先做好對應的預備狀態，並留意不要把轉動方向弄反。"
+      },
+      "sledgehammer": {
+        "name": "Sledgehammer",
+        "description": "由 R' F R F' 組成的精簡觸發公式，結合右面與前面的轉動，改變角塊及鄰近方塊的相對位置。",
+        "use": "常用於 F2L 插入或調整角塊與棱塊配對，也會作為部分最後一層公式的基本片段。",
+        "tip": "以放鬆的握法練習前面轉動，保持連貫並避免轉動整顆方塊。",
+        "watchOut": "效果取決於方塊狀態與方向；它並不是適用所有情況的插入公式。"
+      },
+      "sune": {
+        "name": "Sune（OLL 27）",
+        "description": "適用於 OLL 第 27 種情況的七步公式。在對應的最後一層圖樣下，它會調整角塊方向，使頂面顏色一致。",
+        "use": "當最後一層圖樣符合 Sune，且棱塊方向已完成時，在 OLL 階段使用。",
+        "tip": "先熟悉角塊貼紙的圖樣，並在開始前將方塊轉到正確方向。",
+        "watchOut": "這是針對特定情況的公式；若圖樣不同，可能會移動方塊但無法完成整個最後一層。"
+      },
+      "antisune": {
+        "name": "Antisune（OLL 26）",
+        "description": "適用於 OLL 第 26 種情況的七步公式，是 Sune 的反方向版本，會針對相應圖樣調整角塊方向。",
+        "use": "當最後一層圖樣符合 Antisune，且棱塊方向已完成時，在 OLL 階段使用。",
+        "tip": "比較角塊貼紙圖樣與 Sune 的差異，判斷應該使用哪個轉動方向。",
+        "watchOut": "不要只因為它看起來像 Sune 的鏡像就套用；請確認完整圖樣和方塊方向。"
+      },
+      "oll33": {
+        "name": "T 字形（OLL 33）",
+        "description": "適用於 T 字形第 33 種情況的六步 OLL 公式，圖樣符合時可用來調整最後一層方向。",
+        "use": "在 OLL 階段，當最後一層符合 T 字形圖樣且方塊方向正確時使用。",
+        "tip": "先辨認貼紙形成的 T 字形圖樣，再留意 F 面轉動的方向。",
+        "watchOut": "這不是通用的棱塊方向公式；必須確認 OLL 的特定情況和預備狀態。"
+      },
+      "tperm": {
+        "name": "T-perm",
+        "description": "一種 PLL 置換公式，會交換最後一層一對相鄰角塊和一對棱塊，同時保持該層方向不變。",
+        "use": "完成 OLL 後，當剩餘方塊位置符合 T-perm 圖樣時使用。",
+        "tip": "辨認角塊與棱塊的交換情況；必要時先轉動 U 面，讓圖樣對齊再執行公式。",
+        "watchOut": "PLL 假設最後一層方向已完成。若起始情況不同，公式結束後方塊仍可能未解開。"
+      },
+      "yperm": {
+        "name": "Y-perm",
+        "description": "一種 PLL 置換公式，會交換最後一層對角位置的角塊和兩個棱塊，同時保持該層方向不變。",
+        "use": "完成 OLL 後，當剩餘角塊和棱塊位置符合 Y-perm 圖樣時使用。",
+        "tip": "先確認角塊是對角交換，並辨認棱塊交換的位置，再選用此公式。",
+        "watchOut": "只從一個角度觀察容易看錯圖樣；請檢查各個側面，並先確認 OLL 已完成。"
+      },
+      "uaperm": {
+        "name": "Ua-perm",
+        "description": "一種 PLL 公式，會讓最後一層三個棱塊依一個方向循環，角塊則維持原位。",
+        "use": "完成 OLL 後，當剩餘棱塊循環方向符合 Ua 時使用。",
+        "tip": "先找出三個棱塊的循環方向，並在開始前對齊尚未完成的圖樣。",
+        "watchOut": "Ua 和 Ub 的棱塊循環方向相反；選錯方向就無法完成此情況。"
+      },
+      "jbperm": {
+        "name": "Jb-perm",
+        "description": "一種 PLL 公式，會交換一對相鄰角塊，並循環最後一層的三個棱塊。",
+        "use": "完成 OLL 後，當角塊交換與棱塊循環都符合 Jb 圖樣時使用。",
+        "tip": "確認相鄰角塊交換和棱塊循環方向；選公式前檢查各個側面。",
+        "watchOut": "不同 J-perm 公式外觀相似，但移動方式不同。請確認完整圖樣以及 OLL 已完成。"
+      }
+    }
+  },
+  "solver": {
+    "title": "解題器",
+    "intro": "從調色盤選擇一面，然後點擊或拖曳貼紙來上色。中心塊也可編輯；六個中心顏色會決定各面的對應方式，而且必須各不相同。",
+    "endState": {
+      "startLabel": "起始狀態",
+      "title": "期望的結束狀態（選用）",
+      "enable": "指定不同的結束狀態",
+      "intro": "未啟用此選項時，解法會讓每一面還原為單一顏色。",
+      "unspecified": "未指定",
+      "wildcardHelp": "用灰色 ? 將貼片標記為未指定。這些貼片最後可以是任何顏色；其餘貼片必須符合目標。",
+      "centreHelp": "已指定的目標中心貼片應與起始中心對應。兩項輸入描述的是同一個魔術方塊，參考朝向也應相同。",
+      "reverseHelp": "反轉會原樣交換兩項輸入。如果 ? 貼片被移入起始狀態，請先補上實際顏色再求解。",
+      "clear": "重設為完全還原狀態",
+      "copy": "複製起始狀態",
+      "reverse": "交換起始與結束狀態",
+      "check": "檢查結束狀態",
+      "needsStart": "請先輸入有效的起始方塊狀態，六個中心貼片的顏色必須各不相同。",
+      "valid": "期望狀態至少存在一種符合方塊物理規則的完整配置。",
+      "invalid": "期望的結束狀態無效：",
+      "incompleteStart": "起始狀態含有未指定的貼片。請補上實際顏色後再求解或查看方塊。",
+      "alreadyMatches": "起始狀態已符合期望的結束狀態。",
+      "comparisonNote": "每個解法都會核對已指定的目標貼片；? 可以是任何顏色。完成的最佳搜尋會證明通往任一符合目標的狀態的最短路徑。",
+      "constructedNote": "此方法先還原方塊，再建構一種符合目標的合法完整配置，不會直接搜尋最近的符合目標的狀態。"
+    },
+    "faces": {
+      "U": "上",
+      "R": "右",
+      "F": "前",
+      "D": "下",
+      "L": "左",
+      "B": "後"
+    },
+    "palette": "上色工具",
+    "clear": "清除",
+    "scramble": "隨機打亂",
+    "check": "檢查",
+    "solve": "求解",
+    "solving": "求解中…",
+    "valid": "魔術方塊狀態有效。",
+    "invalid": "魔術方塊狀態無效：",
+    "solvedAlready": "魔術方塊已經復原。",
+    "solutionTitle": "解法",
+    "moveCount": "{{count}} 步",
+    "stepIndex": "第 {{current}} 步，共 {{total}} 步",
+    "note": "所有已完成解法都會驗證。只有已完成的最佳解搜尋保證 HTM 轉動數最少；其他方法優先考量不同解題目標。",
+    "faceLabel": "{{face}} 面",
+    "stickerLabel": "{{face}}面貼紙",
+    "comparison": {
+      "title": "比較解題方法",
+      "intro": "每種方法都解同一個輸入狀態，回傳的序列也都會驗證。選取已完成的解法來播放並查看各階段。",
+      "metric": "半轉計量（HTM）：外層轉動包含半圈都算一次；M 算兩次等效外層轉動；整顆方塊旋轉不計入。轉動次數則將 M 算一次，且不包含整顆旋轉。",
+      "longSearch": "對打亂的方塊，最佳解搜尋與分階段搜尋可能耗時很久。不會因時間限制而改用近似解。可以取消個別搜尋，已完成的結果仍會保留。",
+      "searching": "準備並搜尋中…",
+      "progress": "搜尋深度 {{depth}}；已探索 {{nodes}} 個狀態。",
+      "counts": "{{faceTurns}} 次 HTM 轉動；{{turns}} 次轉動；{{rotations}} 次整顆旋轉。",
+      "difference": "比保證最短解多出的 HTM 轉動數：{{count}}。",
+      "elapsed": "耗時：{{seconds}} 秒。",
+      "cancel": "取消此搜尋",
+      "cancelAll": "取消尚未完成的搜尋",
+      "cancelled": "搜尋已取消。此搜尋不提供解法，也不宣稱已找到最短解。",
+      "view": "查看此解法",
+      "optimalProven": "已保證為 HTM 最短解：所有更短的搜尋深度都已排除。",
+      "alreadyComplete": "此階段原本已完成，不需要轉動。",
+      "methods": {
+        "two-phase": { "name": "兩階段搜尋（目前解題器）", "description": "現有 cubejs 解題器先到達受限制的狀態集合，再在其中完成解題。這個方法實用且通常很快，但不保證最短。" },
+        "optimal": { "name": "保證最短解", "description": "使用可採納下界的窮舉迭代加深搜尋，證明最少外層轉動次數。它最佳化轉動數，而非指法或辨識難度；困難狀態可能耗時極久。" },
+        "beginner": { "name": "逐層解法", "description": "建立十字、完成第一層、解中層，再調整最後一層方向與位置。清楚的中間目標便於初學者理解。轉動由分階段搜尋產生，不是從固定的初學公式表選取。" },
+        "cfop": { "name": "CFOP 解法", "description": "依序完成十字、前兩層（F2L）、最後一層方向（OLL）與最後一層排列（PLL）。搜尋為各階段目標產生轉動，並非速解者手選、經指法最佳化的公式集。" },
+        "roux": { "name": "Roux 解法", "description": "建立左右區塊、解最後一層角塊（CMLL），再以 M 與 U 完成剩餘棱塊（LSE）。分階段搜尋展示區塊構築；中層轉動與整顆旋轉分別計數。" }
+      },
+      "stages": { "target": "建構期望的結束狀態", "tables": "準備搜尋表", "optimal": "最佳解搜尋", "cross": "十字", "first-layer": "第一層", "middle-layer": "中層", "last-layer-orientation": "最後一層方向", "last-layer-permutation": "最後一層排列", "f2l": "前兩層（F2L）", "oll": "最後一層方向（OLL）", "pll": "最後一層排列（PLL）", "first-block": "第一區塊", "second-block": "第二區塊", "cmll": "最後一層角塊（CMLL）", "lse": "最後六個棱塊（LSE）" },
+      "stageNotes": {
+        "target": "這些轉動從已還原的方塊出發，建構一種符合目標圖案的合法完整配置。未指定的貼片最後可以是任何顏色。",
+        "tables": "查找表提供下界，協助搜尋排除不必要的分支。",
+        "optimal": "搜尋逐步提高轉動上限。第一個解法是 HTM 最短解，但不一定最容易操作。",
+        "cross": "放好下面的四個棱塊，並將側面顏色對齊中心。",
+        "first-layer": "放好下層角塊並調整方向，保留十字以完成第一層。",
+        "middle-layer": "放好中層四個棱塊，同時保留完整第一層。",
+        "last-layer-orientation": "調整最後一層貼紙方向，並在階段結束時還原已完成的下層。",
+        "last-layer-permutation": "將方向正確的最後一層塊移到最終位置，完成方塊。",
+        "f2l": "解下層角塊與中層棱塊，在階段結束時保留完整十字。",
+        "oll": "讓整個上面同色，並在階段結束時保留已解好的前兩層。",
+        "pll": "將最後一層塊放到正確位置，且不失去最終方向。",
+        "first-block": "先建立左下 1×2×3 區塊，而不是完整十字。",
+        "second-block": "建立右側對應區塊，同時保留左側區塊。",
+        "cmll": "調整並放好最後一層角塊，同時保留兩側區塊；剩餘棱塊仍可移動。",
+        "lse": "用上層與中層轉動解剩餘六個棱塊，在完成時保留區塊與角塊。"
+      }
+    },
+    "camera": {
+      "open": "使用相機掃描魔術方塊",
+      "title": "使用相機掃描魔術方塊",
+      "close": "關閉相機掃描器",
+      "privacy": "相機影像只會在此瀏覽器中處理，不會上傳。",
+      "instructions": "請一次掃描一個面，共六個面。將方塊面平整地對準格線，保持光線均勻，避免反光或強烈陰影。側面請將上面那條棱放在格線頂端；掃描上面時，將後側棱放在頂端；掃描下面時，將前側棱放在頂端。套用前可以手動修正結果。",
+      "guide": {
+        "title": "應該如何拿著方塊？",
+        "reference": "先選定參考姿勢：一個面朝向相機（前面 / F），另一個面在其上方（上面 / U）。右、左、後、下均以相機看到的方向命名。請用中心貼紙記住這些面；即使旋轉方塊，各面的名稱也不變。擷取之間請旋轉整顆方塊，不要轉動個別層。以下每項指示都從同一參考姿勢開始，而不是從上一次擷取的姿勢開始。",
+        "top": "上方",
+        "right": "右側",
+        "bottom": "下方",
+        "left": "左側",
+        "orientation": "讓{{face}}朝向相機。預覽中的相鄰面應為：上方是{{top}}、右側是{{right}}、下方是{{bottom}}、左側是{{left}}。",
+        "rotations": {
+          "F": "回到參考姿勢：前面朝向相機，上面保持在上方。不需要旋轉。",
+          "R": "從參考姿勢開始，將整顆方塊繞垂直軸旋轉四分之一圈，直到原本的右面朝向相機。原本的上面保持在上方。",
+          "B": "從參考姿勢開始，將整顆方塊繞垂直軸旋轉半圈，直到原本的後面朝向相機。原本的上面保持在上方。",
+          "L": "從參考姿勢開始，將整顆方塊繞垂直軸旋轉四分之一圈，直到原本的左面朝向相機。原本的上面保持在上方。",
+          "U": "從參考姿勢開始，將整顆方塊傾轉四分之一圈，直到原本的上面朝向相機。原本的後面必須位於擷取面的上方，前面位於下方。",
+          "D": "從參考姿勢開始，將整顆方塊朝相反方向傾轉四分之一圈，直到原本的下面朝向相機。原本的前面必須位於擷取面的上方，後面位於下方。"
+        },
+        "align": "圖中標示的是相鄰面，不是貼紙顏色：打亂的面不一定只有一種顏色。只有選取的面應填滿 3×3 格線。讓邊緣對齊格線，九張貼紙都清楚可見。擷取前先確認頂端邊緣；不要讓預覽中的面側轉。",
+        "tipsTitle": "每次擷取前",
+        "tips": {
+          "light": "確保房間有足夠光線。使用柔和、均勻的照明，讓每張貼紙都看得清楚；避免手或手機造成強烈陰影。",
+          "glare": "避免反光、陽光直射及貼紙上的強烈亮點。移動光源或調整位置，再將方塊面重新對齊格線。",
+          "flash": "關閉相機閃光燈、補光燈或手機手電筒，尤其是靠近方塊時：這些光源可能使顏色失真並造成反光。請改用房間照明。",
+          "focus": "如果方塊模糊，請將它移離鏡頭一些，等待對焦及曝光穩定。保持不動，手指不要遮住貼紙，並將整個面對齊格線。",
+          "review": "辨識可能出錯。套用狀態前，請檢查每張貼紙，手動修正顏色，或改善光線後重新掃描。"
+        }
+      },
+      "faceToScan": "要掃描的面",
+      "chooseCamera": "相機",
+      "cameraNumber": "相機 {{number}}",
+      "progressLabel": "各面掃描進度",
+      "scanned": "已擷取",
+      "notScanned": "未擷取",
+      "livePreview": "含有 3×3 對齊格線的即時相機預覽",
+      "previewPlaceholder": "啟動相機以顯示即時預覽。",
+      "noCamerasListed": "目前尚未列出相機，仍可嘗試啟動相機。",
+      "captureFace": "擷取選取的面",
+      "start": "啟動相機",
+      "starting": "正在啟動相機…",
+      "stop": "停止相機",
+      "facesCaptured": "已擷取 {{count}} / {{total}} 個面",
+      "reviewTitle": "檢查辨識結果",
+      "reviewInstructions": "六個中心貼紙會用來校準各面顏色。請檢查格線中的顏色，並在套用狀態前使用上色工具修正錯誤。",
+      "poorLighting": "這些面的光線可能太暗：{{faces}}。請改善光線、減少反光，必要時重新掃描。",
+      "uncertainColors": "有 {{count}} 個貼紙的顏色不易辨識。請檢查整個格線並手動修正錯誤。",
+      "rescan": "重新掃描",
+      "useState": "使用掃描結果",
+      "errors": {
+        "unsupported": "此瀏覽器不支援相機存取。",
+        "permission": "相機存取遭拒。請在瀏覽器設定中允許使用相機後再試一次。",
+        "noCamera": "此裝置找不到相機。",
+        "inUse": "無法啟動相機，可能正由其他應用程式使用。",
+        "cameraUnavailable": "選取的相機無法使用。請選擇其他相機後再試一次。",
+        "disconnected": "相機已中斷連線。請重新連接或選擇其他相機。",
+        "enumeration": "無法偵測可用的相機。請關閉掃描器後重新開啟。",
+        "playback": "無法啟動相機預覽，請重新啟動相機。",
+        "videoNotReady": "相機影像尚未就緒。請等待預覽畫面後再擷取。",
+        "canvasUnavailable": "此瀏覽器無法取樣顏色。",
+        "emptyCell": "無法讀取部分格子。請調整方塊與光線後再試一次。",
+        "unknown": "無法啟動或讀取相機。請檢查裝置後再試一次。"
+      }
+    },
+    "issues": {
+      "target_color_count": "目標中 {{color}} 出現了 {{count}} 次；每種顏色最多只能出現九次。",
+      "target_centers": "已指定的目標中心必須與起始中心對應。請保持相同的參考朝向，或將這些目標中心標記為未指定。",
+      "target_no_completion": "沒有可透過合法轉動達到的方塊狀態符合這些貼片。請檢查塊的顏色、朝向及各顏色的數量。",
+      "wrong_length": "狀態必須有 54 個貼紙，目前有 {{length}} 個。",
+      "invalid_character": "只允許字母 U、R、F、D、L 和 B（找到「{{character}}」）。",
+      "color_count": "{{color}} 出現 {{count}} 次；必須恰好出現九次。",
+      "centers_not_distinct": "六個中心貼紙必須各不相同。",
+      "invalid_piece": "有某個角塊或棱塊不存在：{{colors}}。",
+      "duplicate_piece": "有某個角塊或棱塊出現超過一次：{{colors}}。",
+      "edge_orientation": "棱塊的方向無法透過轉動達成。",
+      "corner_orientation": "角塊的方向無法透過轉動達成。",
+      "permutation_parity": "塊的排列無法透過轉動達成（奇偶性不符）。"
+    },
+    "errors": {
+      "unexpected": "解題器發生未預期的錯誤，請再試一次。"
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "theme": "主題",
+    "themes": {
+      "light": "淺色",
+      "dark": "深色",
+      "system": "跟隨系統"
+    },
+    "speed": "動畫速度",
+    "speeds": {
+      "slow": "慢",
+      "normal": "一般",
+      "fast": "快"
+    },
+    "language": "語言",
+    "languageAuto": "跟隨瀏覽器語言",
+    "cubeDisplay": {
+      "title": "魔術方塊顯示與無障礙設定",
+      "description": "選擇 3D 檢視中的貼紙呈現方式。設定會儲存在此瀏覽器，並套用至整個應用程式。",
+      "modes": {
+        "colors": "顏色",
+        "patterns": "圖樣",
+        "numbers": "數字",
+        "words": "文字",
+        "drawings": "繪圖",
+        "images": "圖片"
+      },
+      "modeDescriptions": {
+        "colors": "為六個面分別設定顏色。",
+        "patterns": "為每個面使用不同圖樣與顏色標示。",
+        "numbers": "以固定數字標示每個面。",
+        "words": "在每個面顯示自訂文字。",
+        "drawings": "為每個面繪製圖案。",
+        "images": "為每個面使用上傳的圖片。"
+      },
+      "editFace": "選擇要自訂的面",
+      "faceColor": "{{face}}面顏色",
+      "hexCode": "十六進位色碼",
+      "pattern": "{{face}}面的圖樣",
+      "patternColor": "{{face}}面圖樣的顏色",
+      "colorNameMode": "顏色命名方式",
+      "autoName": "自動",
+      "customName": "自訂",
+      "generatedName": "產生的名稱：{{name}}",
+      "colorName": "顏色名稱",
+      "artworkName": "圖像名稱",
+      "nameRequired": "請輸入非空名稱。",
+      "colorNames": { "dark": "深{{color}}", "medium": "中等{{color}}", "bright": "亮{{color}}" },
+      "artworkDefaults": { "U": "頂面", "R": "右面", "F": "前面", "D": "底面", "L": "左面", "B": "背面" },
+      "patterns": {
+        "stripes": "條紋",
+        "dots": "圓點",
+        "checkerboard": "棋盤格",
+        "crosshatch": "交叉網格",
+        "hearts": "愛心",
+        "diamonds": "菱形",
+        "houndstooth": "千鳥格",
+        "plaid": "蘇格蘭格紋",
+        "paisley": "佩斯利紋",
+        "botanical": "植物紋",
+        "chevron": "人字紋",
+        "damask": "錦緞紋",
+        "greekKey": "希臘回紋"
+      },
+      "numberExplanation": "數字在整個應用程式中固定對應相同的面：",
+      "faceWord": "{{face}}面顯示的文字",
+      "drawingCanvas": "目前選取面的繪圖畫布",
+      "drawingTools": "繪圖工具",
+      "brush": "畫筆",
+      "eraser": "橡皮擦",
+      "brushSize": "筆刷大小",
+      "brushColor": "筆刷顏色",
+      "clearCanvas": "清除繪圖",
+      "drawingDescription": "使用滑鼠或觸控在{{face}}面繪圖，圖案會自動儲存。",
+      "uploadImage": "上傳{{face}}面的圖片",
+      "imageDescription": "支援 BMP、GIF、PNG 和 JPEG。圖片會置中裁切為正方形；GIF 僅使用第一格。檔案上限：10 MB。",
+      "imagePreview": "{{face}}面的自訂圖片",
+      "removeImage": "移除圖片",
+      "reset": {
+        "title": "重設魔術方塊顯示",
+        "description": "恢復預設的顯示模式、面顏色、圖案、文字、繪圖和圖片。已儲存的魔術方塊顯示設定將從此裝置中刪除。主題、動畫速度和語言保持不變。",
+        "button": "重設魔術方塊顯示",
+        "confirm": "這將永久刪除你自訂的面顏色、圖案、文字、繪圖和上傳的圖片。是否繼續？",
+        "confirmButton": "是，重設",
+        "cancelButton": "取消",
+        "done": "魔術方塊顯示已恢復預設。已儲存的魔術方塊顯示設定已從此裝置中刪除。"
+      },
+      "imageErrors": {
+        "type": "請選擇 BMP、GIF、PNG 或 JPEG 圖片。",
+        "size": "請選擇小於 10 MB 的圖片。",
+        "decode": "無法讀取此圖片，請選擇其他檔案。"
+      }
+    }
+  },
+  "about": {
+    "title": "關於 CubeCraft",
+    "intro": "CubeCraft 是互動式魔術方塊學習與解題應用程式。透過動畫示範了解解法原理、練習辨識情況，並比較經過驗證的解法。",
+    "applicationTitle": "應用程式資訊",
+    "name": "應用程式名稱",
+    "author": "作者",
+    "version": "應用程式版本",
+    "featuresTitle": "主要功能",
+    "features": {
+      "learn": "引導式課程涵蓋初學者解法、OLL、PLL、CFOP、其他解法與進階概念。",
+      "techniques": "技巧庫提供詳細說明、案例研究與 3D 動畫示範。",
+      "solver": "可驗證的狀態繪製、解法比較，以及可包含未指定貼紙的自訂目標狀態。",
+      "camera": "在支援相機擷取的環境中，可使用相機輸入、中心顏色校準與手動修正。",
+      "appearance": "以顏色、圖案、數字、文字、繪圖或圖片呈現的無障礙魔術方塊。",
+      "languages": "十種介面語言，包括由右至左的阿拉伯文，並提供主題與動畫設定。",
+      "packaging": "共用前端搭配網頁、Tauri 桌面版與 Capacitor Android 打包流程；原生版本仍需各平台驗證。"
+    },
+    "technologyTitle": "技術致謝",
+    "technologyRoles": {
+      "interface": "介面與導覽",
+      "cube": "3D 圖形與解題基礎",
+      "state": "狀態管理與在地化",
+      "tooling": "型別檢查、建置、測試與程式碼檢查",
+      "native": "桌面版與 Android 打包"
+    },
+    "acknowledgementsTitle": "開源專案致謝",
+    "acknowledgementsIntro": "CubeCraft 使用下列主要函式庫與工具。連結指向各專案；所列識別碼是各專案的授權條款，而非 CubeCraft 的授權。",
+    "licenceTitle": "專案授權",
+    "licenceStatus": "尚未指定專案授權條款",
+    "licenceExplanation": "CubeCraft 尚未選定開源授權條款。請勿假設已獲准重複使用或散布其程式碼。第三方元件保留各自的授權條款。",
+    "copyrightTitle": "著作權",
+    "thirdPartyCopyright": "第三方著作權屬於各自的權利人，並保留於下方聲明中。",
+    "sourceTitle": "原始碼儲存庫",
+    "sourceStatus": "原始碼已在 GitHub 上公開。",
+    "privacySummary": "CubeCraft 不會收集個人資料。相機影像只在你的裝置上處理，絕不會被儲存或傳送到任何地方。",
+    "privacyLink": "閱讀隱私權政策",
+    "downloadsTitle": "下載與建置產物",
+    "downloadsIntro": "安裝程式與應用程式套件由 GitHub Actions 從此儲存庫自動建置，可在以下兩處取得：",
+    "downloadsActions": "每次工作流程執行：開啟該次執行，捲動到「Artifacts」區段。下載產物須登入 GitHub，且產物會在一段時間後過期。",
+    "downloadsReleases": "已標記的發行版本（例如 v1.0.0）：已發布的版本及其下載檔列於 Releases 頁面。",
+    "downloadsActionsLink": "所有工作流程",
+    "downloadsReleasesLink": "發行版本",
+    "downloadsNote": "只有在對應的工作流程成功執行後才有可下載的檔案。未經程式碼簽章的建置可能會觸發作業系統的安全警告。",
+    "signingTitle": "程式碼簽章政策",
+    "signingIntro": "CubeCraft 計畫使用 SignPath Foundation 為 Windows 發行版本進行程式碼簽章。此安排尚未生效：目前的建置並未透過 SignPath 簽章。",
+    "signingAttribution": "免費程式碼簽章由 SignPath.io 提供，憑證由 SignPath Foundation 提供。",
+    "signingRoles": "團隊角色——提交者、審查者與核准者：s-ccy。",
+    "signingPrivacy": "隱私：除非使用者或安裝、操作本程式的人明確要求，本程式不會將任何資訊傳送到其他網路系統。",
+    "sourceLink": "GitHub 儲存庫",
+    "creditsTitle": "開發者與專案致謝",
+    "credits": "CubeCraft 的作者是 s-ccy。感謝所列開源專案的維護者、貢獻者與魔術方塊社群。",
+    "noticesTitle": "第三方聲明",
+    "noticesIntro": "展開專案可閱讀原始授權與著作權聲明。法律文字保留英文原文。此清單涵蓋主要直接使用的函式庫與工具；原生平台元件及其他間接相依套件另有聲明與授權要求。",
+    "noticeLink": "授權與著作權聲明",
+    "noticeLabel": "{{library}}：授權與著作權聲明",
+    "backDashboard": "返回主畫面",
+    "solverNote": "解題器比較兩階段、最佳解、逐層、CFOP 與 Roux 搜尋。人類解法的各階段使用搜尋產生的轉動。只有已完成的最佳解搜尋保證 HTM 最短；耗時搜尋可以取消。"
+  },
+  "privacy": {
+    "title": "隱私權政策",
+    "updated": "最後更新：{{date}}",
+    "intro": "本政策說明 CubeCraft 處理哪些資訊以及如何處理。本政策適用於應用程式的所有版本：網站，以及 Windows、macOS、Linux 和 Android 應用程式。簡而言之，CubeCraft 不會收集個人資料。",
+    "contents": "目錄",
+    "linksTitle": "相關連結",
+    "issuesLink": "透過 GitHub Issues 聯絡作者",
+    "githubPrivacyLink": "GitHub 一般隱私權聲明",
+    "backAbout": "返回「關於」",
+    "sections": [
+      {
+        "id": "summary",
+        "title": "重點摘要",
+        "items": [
+          "CubeCraft 不會收集、出售或分享個人資料。",
+          "沒有帳號、登入、廣告、分析、追蹤或 Cookie。",
+          "相機為選用功能，只用於讀取魔術方塊的顏色。相機擷取的任何內容都不會存到磁碟或傳送到任何地方。",
+          "你的設定只儲存在你自己的裝置上。"
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "我們收集的資訊",
+        "paragraphs": [
+          "沒有。CubeCraft 沒有自己的伺服器，應用程式也不會將關於你或你使用方式的資訊傳送給作者或任何人。它不包含分析、當機回報、廣告或追蹤程式碼，也不會設定 Cookie。",
+          "當語言設定為自動時，應用程式會在你的裝置上讀取瀏覽器的偏好語言，以選擇介面語言。此資訊不會被記錄或傳送。"
+        ]
+      },
+      {
+        "id": "camera",
+        "title": "相機使用",
+        "paragraphs": [
+          "相機只用於「解題器」中選用的相機輸入，以讀取實體魔術方塊的顏色。其他頁面都不會使用相機。"
+        ],
+        "items": [
+          "只有在你開啟相機輸入並啟動後，相機才會開始運作。瀏覽器或作業系統會先請求權限，你可以拒絕。不使用相機時，手動輸入仍可正常使用。",
+          "只請求影像。應用程式絕不會要求麥克風或音訊存取權。",
+          "即時預覽顯示在你的螢幕上並在你的裝置上處理。擷取一個面時，應用程式只讀取該單一畫面一次，僅保留九個平均顏色和一個亮度值，並立即丟棄該畫面。",
+          "不會將任何照片、影片或畫面存到磁碟、保存在瀏覽器儲存空間，或透過網路傳送。",
+          "偵測到的顏色只暫存在記憶體中，供你檢查和修正；離開或重新載入頁面時即被丟棄。",
+          "確認結果、關閉相機面板或離開頁面時，相機會關閉。",
+          "為了填入相機選單，應用程式會詢問裝置有哪些可用相機。此清單只用於選單，不會被儲存。",
+          "你可以隨時在瀏覽器或裝置設定中撤銷相機權限。"
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "儲存在你裝置上的資訊",
+        "paragraphs": [
+          "CubeCraft 會將你的偏好設定儲存在瀏覽器的本機儲存空間（或桌面版、Android 應用程式內的對應儲存空間），以便下次開啟時保留。這些資料留在你的裝置上，絕不會被傳送。"
+        ],
+        "items": [
+          "主題、動畫速度和語言。",
+          "方塊外觀設定，包括自訂顏色、圖案、面文字、面繪圖，以及你為各面選擇的圖片。",
+          "你選擇的面圖片會在你的裝置上讀取、縮放並裁切為 256 × 256 像素，再作為設定的一部分儲存。原始檔案不會被保留，重新編碼也會移除相機資訊或位置等內嵌中繼資料（EXIF）。",
+          "你在解題器中繪製或掃描的方塊狀態及找到的解法不會被儲存，重新載入或關閉應用程式後即消失。",
+          "要刪除已儲存的資料，可在「設定」中使用「重設魔術方塊顯示」（這會刪除所有已儲存的魔術方塊顯示設定，包括繪圖和圖片），在「設定」中移除個別圖片或繪圖，或在瀏覽器設定中清除此網站的資料。對於桌面版或 Android 應用程式，清除應用程式儲存空間或解除安裝會刪除這些資料。"
+        ]
+      },
+      {
+        "id": "network",
+        "title": "網路連線",
+        "items": [
+          "應用程式完全在你的裝置上執行。課程、示範、解題器和相機辨識都不需傳送任何資料。",
+          "網頁版由 GitHub Pages 託管。如同任何網站，瀏覽器下載應用程式時，GitHub 會收到 IP 位址等標準技術資訊。這受 GitHub 的隱私權聲明規範，而非 CubeCraft。",
+          "從 GitHub Releases 或 GitHub Actions 下載安裝程式或應用程式套件，同樣由 GitHub 處理。",
+          "如果你的電腦尚未安裝 Microsoft WebView2 執行階段，Windows 安裝程式可能會下載它。",
+          "Android 應用程式宣告了其應用程式框架（Capacitor）內含的標準網際網路權限，但 CubeCraft 不會用它傳送你的資訊。",
+          "外部網站（例如 GitHub、SignPath 或開放原始碼專案）的連結會開啟這些網站，它們有各自的隱私權政策。"
+        ]
+      },
+      {
+        "id": "permissions",
+        "title": "裝置權限",
+        "items": [
+          "相機：選用，只用於解題器中的相機輸入。",
+          "檔案：在「設定」中選擇圖片時，應用程式只能讀取你選取的檔案，無法瀏覽你的檔案。",
+          "應用程式不會要求位置、聯絡人、麥克風、通知或任何其他權限。"
+        ]
+      },
+      {
+        "id": "children",
+        "title": "兒童隱私",
+        "paragraphs": [
+          "CubeCraft 不會向任何人（包括兒童）收集個人資料。年紀較小的使用者在允許相機存取前，應先詢問家長或監護人。"
+        ]
+      },
+      {
+        "id": "security",
+        "title": "安全性",
+        "paragraphs": [
+          "由於你的資訊不會離開你的裝置，其安全取決於你的裝置和瀏覽器。任何能存取你裝置或瀏覽器設定檔的人，都可能看到你儲存的設定和圖片。原始碼是公開的，任何人都可以檢查應用程式如何處理資料。"
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "本政策的變更",
+        "paragraphs": [
+          "如果 CubeCraft 處理資訊的方式有所變更，本頁會隨應用程式一起更新，頂端的日期也會改變。完整的變更紀錄公開於原始碼儲存庫。"
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "聯絡方式",
+        "paragraphs": [
+          "如對本政策有任何疑問，請使用下方連結在 GitHub 儲存庫中建立 issue。請勿在公開的 issue 中提供個人資料。"
+        ]
+      }
+    ]
+  }
+}

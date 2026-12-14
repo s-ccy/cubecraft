@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.sccy.cubecraft",
+  "appName": "CubeCraft",
+  "webDir": "dist",
+  "loggingBehavior": "debug",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "zoomEnabled": true
+  }
+}

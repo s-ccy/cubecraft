@@ -1,0 +1,606 @@
+{
+  "nav": {
+    "dashboard": {
+      "title": "Übersicht",
+      "description": "Hauptübersicht von CubeCraft."
+    },
+    "learn": {
+      "title": "Lernen",
+      "description": "Lerne den Rubik-Würfel Schritt für Schritt."
+    },
+    "techniques": {
+      "title": "Techniken",
+      "description": "Durchsuche die Algorithmusbibliothek und lerne Lösungstechniken."
+    },
+    "solver": {
+      "title": "Löser",
+      "description": "Gib einen Würfelzustand ein und erhalte eine abspielbare Lösung."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "description": "Wähle ein Design, die Animationsgeschwindigkeit, Sprache und einen barrierearmen Würfelanzeigemodus."
+    },
+    "about": {
+      "title": "Über",
+      "description": "Erfahre mehr über CubeCraft und seine Funktionen."
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "Besuche das CubeCraft-Repository auf GitHub."
+    },
+    "main": "Hauptmenü"
+  },
+  "common": {
+    "cubeLabel": "3D-Ansicht des Rubik-Würfels",
+    "webglUnavailable": "Für die 3D-Ansicht wird WebGL benötigt, das in diesem Browser nicht verfügbar ist.",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "reverse": "Umkehren",
+    "stepBack": "Einen Schritt zurück",
+    "stepForward": "Einen Schritt weiter",
+    "reset": "Zurücksetzen",
+    "playbackControls": "Wiedergabesteuerung",
+    "view": {
+      "controls": "Ansichtssteuerung",
+      "rotateLeft": "Ansicht nach links drehen",
+      "rotateRight": "Ansicht nach rechts drehen",
+      "rotateUp": "Ansicht nach oben drehen",
+      "rotateDown": "Ansicht nach unten drehen",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "reset": "Ansicht zurücksetzen"
+    },
+    "notAvailable": "Noch nicht verfügbar"
+  },
+  "dashboard": {
+    "title": "Willkommen bei CubeCraft",
+    "intro": "Lerne den Rubik-Würfel Schritt für Schritt, schlage Algorithmen nach und löse jeden gültigen Zustand.",
+    "cards": {
+      "learn": "Beginne mit den Grundlagen: Notation, Lösungsphasen und interaktive Demonstrationen.",
+      "techniques": "Durchsuche die Algorithmusbibliothek: Grundzüge sowie OLL- und PLL-Fälle.",
+      "solver": "Gib einen Würfelzustand ein, überprüfe ihn und erhalte eine abspielbare Lösung.",
+      "settings": "Wähle ein Design, die Animationsgeschwindigkeit, Sprache und einen barrierearmen Würfelanzeigemodus.",
+      "about": "Erfahre mehr über CubeCraft und seine Funktionen."
+    }
+  },
+  "techniques": {
+    "title": "Technikbibliothek",
+    "intro": "Verschiedene Lösungstechniken helfen dir, Würfelmuster zu erkennen, effiziente Züge zu wählen und flüssiger zu drehen. Betrachte Algorithmen als Werkzeuge: Erkenne zuerst den Fall und verfolge dann bei der Wiedergabe jeden Zug und seine Wirkung.",
+    "filterAll": "Alle",
+    "filterBasics": "Grundlagen",
+    "filterOll": "OLL",
+    "filterPll": "PLL",
+    "search": "Techniken suchen",
+    "noResults": "Keine Technik passt zu deiner Suche.",
+    "algorithm": "Algorithmus",
+    "use": "Verwendung",
+    "tip": "Tipp",
+    "watchOut": "Achtung",
+    "demoTitle": "Diesen Fall lösen",
+    "demoIntro": "Jede Demonstration beginnt mit einem passenden ungelösten Fall. Spiele die Züge ab, um den Würfel zu lösen.",
+    "demoVariants": {
+      "standard": {
+        "name": "Technik",
+        "description": "Hier wird die angegebene {{name}}-Sequenz verwendet. Der Startfall entsteht, indem die inverse Sequenz auf einen gelösten Würfel angewendet wird; die Sequenz löst ihn daher."
+      },
+      "inverse": {
+        "name": "Inverse",
+        "description": "Diese Variante führt die Züge von {{name}} in umgekehrter Reihenfolge und Richtung aus. Der Startfall entsteht mit der ursprünglichen Sequenz, sodass die inverse Sequenz ihn löst."
+      },
+      "mirrored": {
+        "name": "Gespiegelt",
+        "description": "Diese Variante spiegelt {{name}} von links nach rechts: R und L werden vertauscht und die Drehrichtung kehrt sich um. Der Startfall entspricht dieser gespiegelten Sequenz."
+      },
+      "upsideDown": {
+        "name": "Auf dem Kopf",
+        "description": "Diese Variante passt {{name}} an einen umgedrehten Griff an, indem U/D und R/L vertauscht werden; die Drehrichtungen bleiben gleich. Der Startfall entspricht der umgewandelten Sequenz."
+      }
+    },
+    "categories": {
+      "basics": "Grundlagen",
+      "oll": "OLL",
+      "pll": "PLL"
+    },
+    "items": {
+      "sexy": {
+        "name": "Sexy Move",
+        "description": "Ein vierzügiger Rechts-Oben-Trigger: R U R' U'. Sechsmal wiederholt führt die Sequenz jeden Würfelzustand wieder zu sich selbst.",
+        "use": "Ein Baustein für das Einsetzen von Anfängerecken und viele längere Algorithmen. Außerdem eignet er sich zum Üben schneller, kontrollierter R- und U-Drehungen.",
+        "tip": "Lass die rechte und obere Seite flüssig drehen, ohne zwischen den Zügen zu pausieren.",
+        "watchOut": "Der Trigger allein löst keinen Fall. Beginne mit der vorgesehenen Ausgangslage und vertausche nicht die Drehrichtung einer Seite."
+      },
+      "sledgehammer": {
+        "name": "Sledgehammer",
+        "description": "Ein kompakter Trigger, R' F R F', der rechte und vordere Drehungen kombiniert und einen Eckstein samt benachbarter Teile verändert.",
+        "use": "Wird oft verwendet, um beim F2L ein Ecke-Kante-Paar einzusetzen oder anzupassen, und dient als Baustein mancher Algorithmen für die letzte Ebene.",
+        "tip": "Drehe die Vorderseite mit lockerem Griff, damit die Sequenz flüssig bleibt und der Würfel sich nicht in deinen Händen dreht.",
+        "watchOut": "Die Wirkung hängt vom Fall und der Würfelorientierung ab; es ist kein universeller Einsetz-Zug."
+      },
+      "sune": {
+        "name": "Sune (OLL 27)",
+        "description": "Ein OLL-Algorithmus mit sieben Zügen für Fall 27. Im passenden Muster orientiert er die Ecken, sodass die obere Seite einfarbig wird.",
+        "use": "Verwende ihn bei OLL, wenn das Muster der letzten Ebene zu Sune passt und die Kanten bereits orientiert sind.",
+        "tip": "Lerne das Ecksteinmuster zu erkennen und halte den Würfel vor dem Start in der passenden Orientierung.",
+        "watchOut": "Der Algorithmus gilt nur für diesen Fall; bei einem anderen Muster kann er Teile bewegen, ohne die ganze letzte Ebene zu orientieren."
+      },
+      "antisune": {
+        "name": "Antisune (OLL 26)",
+        "description": "Ein OLL-Algorithmus mit sieben Zügen für Fall 26. Er ist das Gegenstück zu Sune in umgekehrter Richtung und orientiert die Ecken des passenden Musters.",
+        "use": "Verwende ihn bei OLL, wenn das Muster zu Antisune passt und die Kanten bereits orientiert sind.",
+        "tip": "Vergleiche das Ecksteinmuster mit Sune, um die erforderliche Richtung zu erkennen.",
+        "watchOut": "Wähle ihn nicht nur, weil das Muster von einer Seite gespiegelt aussieht; prüfe den gesamten Fall und die Würfelorientierung."
+      },
+      "oll33": {
+        "name": "T-Form (OLL 33)",
+        "description": "Ein OLL-Algorithmus mit sechs Zügen für den T-förmigen Fall 33, um die letzte Ebene bei passendem Muster zu orientieren.",
+        "use": "Verwende ihn bei passendem T-Muster und korrekter Würfelorientierung.",
+        "tip": "Erkenne zuerst das T-förmige Aufklebermuster und führe dann die F-Drehungen sorgfältig aus.",
+        "watchOut": "Dies ist kein allgemeiner Algorithmus zur Kantenorientierung; der genaue OLL-Fall und die Ausgangslage sind entscheidend."
+      },
+      "tperm": {
+        "name": "T-perm",
+        "description": "Eine PLL-Permutation, die zwei benachbarte Ecken und zwei Kanten der letzten Ebene vertauscht, während deren Orientierung erhalten bleibt.",
+        "use": "Verwende sie nach OLL, wenn die verbleibenden Teile zum T-perm-Muster passen.",
+        "tip": "Suche die passenden Ecken- und Kantentausche und richte den Fall bei Bedarf mit einer U-Drehung aus.",
+        "watchOut": "PLL setzt eine bereits orientierte letzte Ebene voraus. Ein anderer Startfall kann ungelöst bleiben."
+      },
+      "yperm": {
+        "name": "Y-perm",
+        "description": "Eine PLL-Permutation, die diagonal liegende Ecken und zwei Kanten vertauscht und dabei die Orientierung der letzten Ebene erhält.",
+        "use": "Verwende sie nach OLL, wenn die verbleibenden Ecken- und Kantenpositionen dem Y-perm-Muster entsprechen.",
+        "tip": "Prüfe, ob die Ecken diagonal vertauscht sind, und erkenne den Kantentausch, bevor du den Algorithmus auswählst.",
+        "watchOut": "Aus einem einzelnen Blickwinkel kann das Muster täuschen; prüfe alle Seiten und schließe OLL zuerst ab."
+      },
+      "uaperm": {
+        "name": "Ua-perm",
+        "description": "Ein PLL-Algorithmus, der drei Kanten der letzten Ebene in eine Richtung zyklisch verschiebt und die Ecken an Ort und Stelle lässt.",
+        "use": "Verwende ihn nach OLL, wenn der verbleibende Kantenzyklus der Ua-Richtung entspricht.",
+        "tip": "Erkenne den Dreierzyklus und richte das ungelöste Kantenmuster vor dem Start aus.",
+        "watchOut": "Ua und Ub verschieben die Kanten in entgegengesetzte Richtungen; mit der falschen Richtung löst du den Fall nicht."
+      },
+      "jbperm": {
+        "name": "Jb-perm",
+        "description": "Ein PLL-Algorithmus, der zwei benachbarte Ecken vertauscht und drei Kanten zyklisch verschiebt.",
+        "use": "Verwende ihn nach OLL, wenn sowohl der Eckentausch als auch der Kantenzyklus dem Jb-Muster entsprechen.",
+        "tip": "Prüfe neben dem Kantenzyklus auch den Tausch benachbarter Ecken; sieh dir vor der Wahl alle Seiten an.",
+        "watchOut": "J-perm-Varianten sehen ähnlich aus, bewegen die Teile aber unterschiedlich. Prüfe das vollständige Muster und ob OLL abgeschlossen ist."
+      }
+    }
+  },
+  "solver": {
+    "title": "Löser",
+    "intro": "Wähle eine Seite aus der Palette und klicke oder ziehe über die Aufkleber, um sie einzufärben. Die Mittelsteine sind bearbeitbar; ihre sechs Farben legen die Seitenzuordnung fest und müssen verschieden sein.",
+    "endState": {
+      "startLabel": "Ausgangszustand",
+      "title": "Gewünschter Endzustand (optional)",
+      "enable": "Anderen Endzustand festlegen",
+      "intro": "Ohne diese Option enden Lösungen mit einer einzigen Farbe auf jeder Seite.",
+      "unspecified": "Nicht festgelegt",
+      "wildcardHelp": "Mit dem grauen ? bleibt ein Feld offen. Es darf am Ende jede Farbe haben; alle anderen Felder müssen deinem Ziel entsprechen.",
+      "centreHelp": "Richte festgelegte Zielzentren an den Ausgangszentren aus. Beide Eingaben beschreiben denselben Würfel in derselben Bezugsorientierung.",
+      "reverseHelp": "Umkehren tauscht beide Eingaben unverändert. Wenn ?-Felder in den Ausgangszustand gelangen, trage vor dem Lösen ihre tatsächlichen Farben ein.",
+      "clear": "Auf gelösten Zustand zurücksetzen",
+      "copy": "Ausgangszustand kopieren",
+      "reverse": "Anfang und Ende tauschen",
+      "check": "Endzustand prüfen",
+      "needsStart": "Gib zuerst einen gültigen Ausgangswürfel mit sechs unterschiedlichen Zentren ein.",
+      "valid": "Der gewünschte Zustand lässt sich zu mindestens einem physikalisch möglichen Würfel vervollständigen.",
+      "invalid": "Der gewünschte Endzustand ist ungültig:",
+      "incompleteStart": "Der Ausgangszustand enthält offene Felder. Trage ihre tatsächlichen Farben ein, bevor du den Würfel löst oder anzeigst.",
+      "alreadyMatches": "Der Ausgangszustand entspricht bereits dem gewünschten Endzustand.",
+      "comparisonNote": "Jede Lösung wird gegen die festgelegten Zielfelder geprüft; ? erlaubt jede Farbe. Die abgeschlossene optimale Suche beweist den kürzesten Weg zu irgendeinem passenden Zustand.",
+      "constructedNote": "Diese Methode löst zuerst den Würfel und erstellt dann eine gültige Vervollständigung deines Ziels. Sie sucht nicht direkt den nächstgelegenen passenden Zustand."
+    },
+    "faces": {
+      "U": "Oben",
+      "R": "Rechts",
+      "F": "Vorne",
+      "D": "Unten",
+      "L": "Links",
+      "B": "Hinten"
+    },
+    "palette": "Malen mit",
+    "clear": "Löschen",
+    "scramble": "Zufällige Mischung",
+    "check": "Prüfen",
+    "solve": "Lösen",
+    "solving": "Wird gelöst…",
+    "valid": "Der Würfelzustand ist gültig.",
+    "invalid": "Der Würfelzustand ist ungültig:",
+    "solvedAlready": "Der Würfel ist bereits gelöst.",
+    "solutionTitle": "Lösung",
+    "moveCount": "{{count}} Züge",
+    "stepIndex": "Zug {{current}} von {{total}}",
+    "note": "Alle fertigen Lösungen werden geprüft. Nur die abgeschlossene optimale Suche garantiert die wenigsten HTM-Flächendrehungen; andere Methoden verfolgen andere Ziele.",
+    "faceLabel": "Seite {{face}}",
+    "stickerLabel": "Aufkleber der Seite {{face}}",
+    "comparison": {
+      "title": "Lösungsmethoden vergleichen",
+      "intro": "Jede Methode löst denselben eingegebenen Zustand; jede zurückgegebene Zugfolge wird geprüft. Wähle eine fertige Lösung aus, um sie abzuspielen und ihre Schritte zu betrachten.",
+      "metric": "Halbdrehungsmetrik (HTM): Jede Außenflächendrehung, auch eine halbe, zählt als eins; M entspricht zwei Flächendrehungen; Würfelrotationen sind kostenlos. Die Zugzahl zählt M als eins und schließt Rotationen aus.",
+      "longSearch": "Optimale und schrittweise Suchen können bei einem gemischten Würfel sehr lange dauern. Es gibt keine zeitbegrenzte Näherung. Du kannst eine Suche abbrechen, ohne fertige Ergebnisse zu verlieren.",
+      "searching": "Vorbereitung und Suche…",
+      "progress": "Suchtiefe {{depth}}; {{nodes}} untersuchte Zustände.",
+      "counts": "{{faceTurns}} HTM-Flächendrehungen; {{turns}} Züge; {{rotations}} Würfelrotationen.",
+      "difference": "Zusätzliche HTM-Flächendrehungen gegenüber der garantiert kürzesten Lösung: {{count}}.",
+      "elapsed": "Dauer: {{seconds}} Sekunden.",
+      "cancel": "Diese Suche abbrechen",
+      "cancelAll": "Übrige Suchen abbrechen",
+      "cancelled": "Suche abgebrochen. Für diese Suche wird keine Lösung oder Garantie einer kürzesten Lösung angegeben.",
+      "view": "Diese Lösung ansehen",
+      "optimalProven": "Garantiert kürzeste Lösung in HTM: Alle geringeren Suchtiefen wurden ausgeschlossen.",
+      "alreadyComplete": "Dieser Schritt war bereits abgeschlossen; keine Züge waren nötig.",
+      "methods": {
+        "two-phase": { "name": "Zwei-Phasen-Suche (bisheriger Löser)", "description": "Der cubejs-Löser erreicht zunächst eine eingeschränkte Zustandsmenge und löst dann darin. Das ist praktisch und meist schnell, garantiert aber nicht die kürzeste Lösung." },
+        "optimal": { "name": "Garantiert kürzeste Lösung", "description": "Eine vollständige iterative Tiefensuche mit zulässigen unteren Schranken beweist die minimale Zahl der Flächendrehungen. Sie optimiert die Zugzahl, nicht Fingertricks oder Erkennung, und kann bei schwierigen Zuständen extrem lange dauern." },
+        "beginner": { "name": "Schicht-für-Schicht-Methode", "description": "Baue das Kreuz, vervollständige die erste und mittlere Schicht und orientiere und permutiere dann die letzte. Die klaren Zwischenziele helfen Anfängern. Die Züge entstehen durch schrittweise Suche, nicht aus einer festen Anfängertabelle." },
+        "cfop": { "name": "CFOP-Methode", "description": "Folge Kreuz, den ersten zwei Schichten (F2L), Orientierung der letzten Schicht (OLL) und Permutation der letzten Schicht (PLL). Die Suche erreicht jedes Schrittziel; dies ist keine von Speedcubern für Fingertricks ausgewählte Algorithmensammlung." },
+        "roux": { "name": "Roux-Methode", "description": "Baue den linken und rechten Block, löse die oberen Ecken (CMLL) und dann die übrigen Kanten (LSE) mit M und U. Die schrittweise Suche zeigt den Blockaufbau; Mittelschichtzüge und Würfelrotationen werden getrennt gezählt." }
+      },
+      "stages": { "target": "Gewünschten Endzustand erstellen", "tables": "Suchtabellen vorbereiten", "optimal": "Optimale Suche", "cross": "Kreuz", "first-layer": "Erste Schicht", "middle-layer": "Mittlere Schicht", "last-layer-orientation": "Orientierung der letzten Schicht", "last-layer-permutation": "Permutation der letzten Schicht", "f2l": "Erste zwei Schichten (F2L)", "oll": "Orientierung der letzten Schicht (OLL)", "pll": "Permutation der letzten Schicht (PLL)", "first-block": "Erster Block", "second-block": "Zweiter Block", "cmll": "Ecken der letzten Schicht (CMLL)", "lse": "Letzte sechs Kanten (LSE)" },
+      "stageNotes": {
+        "target": "Vom gelösten Würfel aus erstellen diese Züge eine gültige Vervollständigung des Zielmusters. Offene Felder dürfen am Ende jede Farbe haben.",
+        "tables": "Nachschlagetabellen liefern untere Schranken, um unnötige Suchzweige auszuschließen.",
+        "optimal": "Die Suche erhöht das Zuglimit. Die erste Lösung ist in HTM minimal, aber nicht unbedingt am einfachsten auszuführen.",
+        "cross": "Platziere die vier unteren Kanten und gleiche ihre Seitenfarben mit den Zentren ab.",
+        "first-layer": "Platziere und orientiere die unteren Ecken und erhalte dabei das Kreuz.",
+        "middle-layer": "Platziere die vier mittleren Kanten und erhalte die erste Schicht.",
+        "last-layer-orientation": "Orientiere die oberen Sticker und stelle die fertigen unteren Schichten bis zum Schrittende wieder her.",
+        "last-layer-permutation": "Bringe die orientierten oberen Teile an ihre endgültigen Plätze.",
+        "f2l": "Löse untere Ecken und mittlere Kanten; am Schrittende bleibt das Kreuz vollständig.",
+        "oll": "Mache die gesamte Oberseite einfarbig und erhalte die ersten zwei Schichten am Schrittende.",
+        "pll": "Platziere die oberen Teile richtig, ohne ihre endgültige Orientierung zu verlieren.",
+        "first-block": "Baue den unteren linken 1×2×3-Block statt eines vollständigen Kreuzes.",
+        "second-block": "Baue den entsprechenden rechten Block und erhalte den linken.",
+        "cmll": "Orientiere und platziere die oberen Ecken unter Erhaltung beider Blöcke; die übrigen Kanten dürfen sich noch bewegen.",
+        "lse": "Löse die sechs übrigen Kanten mit Oberseiten- und Mittelschichtzügen; Blöcke und Ecken bleiben am Ende erhalten."
+      }
+    },
+    "camera": {
+      "open": "Würfel mit Kamera scannen",
+      "title": "Würfel mit Kamera scannen",
+      "close": "Kamerascanner schließen",
+      "privacy": "Das Kameravideo wird nur in diesem Browser verarbeitet und niemals hochgeladen.",
+      "instructions": "Nimm alle sechs Seiten nacheinander auf. Halte jede Seite flach in das Raster, sorge für gleichmäßiges Licht und vermeide Spiegelungen oder starke Schatten. Bei Seitenflächen muss die obere Kante oben bleiben; bei Oben kommt die hintere Kante nach oben, bei Unten die vordere. Du kannst die Ergebnisse vor der Verwendung manuell korrigieren.",
+      "guide": {
+        "title": "Wie soll ich den Würfel halten?",
+        "reference": "Wähle zuerst die Ausgangsposition: Eine Seite zeigt zur Kamera (Vorne / F), eine weitere nach oben (Oben / U). Rechts, Links, Hinten und Unten sind aus Sicht der Kamera benannt. Merke dir die Seiten anhand ihrer Mittelsteine; ihre Namen bleiben auch beim Drehen des Würfels gleich. Drehe zwischen den Aufnahmen den ganzen Würfel, nicht einzelne Ebenen. Jede Anleitung unten beginnt wieder an dieser Ausgangsposition, nicht bei der vorherigen Aufnahme.",
+        "top": "Oben",
+        "right": "Rechts",
+        "bottom": "Unten",
+        "left": "Links",
+        "orientation": "Richte die Seite {{face}} auf die Kamera. Im Vorschaubild müssen ihre Nachbarseiten so liegen: {{top}} oben, {{right}} rechts, {{bottom}} unten und {{left}} links.",
+        "rotations": {
+          "F": "Kehre zur Ausgangsposition zurück: Vorne zeigt zur Kamera und Oben bleibt darüber. Keine Drehung erforderlich.",
+          "R": "Drehe aus der Ausgangsposition den ganzen Würfel eine Vierteldrehung um die senkrechte Achse, bis die ursprüngliche rechte Seite zur Kamera zeigt. Die ursprüngliche Oberseite bleibt oben.",
+          "B": "Drehe aus der Ausgangsposition den ganzen Würfel um eine halbe Drehung um die senkrechte Achse, bis die ursprüngliche Rückseite zur Kamera zeigt. Die ursprüngliche Oberseite bleibt oben.",
+          "L": "Drehe aus der Ausgangsposition den ganzen Würfel eine Vierteldrehung um die senkrechte Achse, bis die ursprüngliche linke Seite zur Kamera zeigt. Die ursprüngliche Oberseite bleibt oben.",
+          "U": "Kippe aus der Ausgangsposition den ganzen Würfel eine Vierteldrehung, bis die ursprüngliche Oberseite zur Kamera zeigt. Die ursprüngliche Rückseite muss über der aufgenommenen Seite und die Vorderseite darunter liegen.",
+          "D": "Kippe aus der Ausgangsposition den ganzen Würfel in die Gegenrichtung, bis die ursprüngliche Unterseite zur Kamera zeigt. Die ursprüngliche Vorderseite muss über der aufgenommenen Seite und die Rückseite darunter liegen."
+        },
+        "align": "Die Grafik benennt Nachbarseiten, nicht Aufkleberfarben: Eine gemischte Seite muss nicht einfarbig sein. Nur die ausgewählte Seite soll das 3×3-Raster ausfüllen. Richte ihre Kanten rechtwinklig zum Raster aus und lass alle neun Aufkleber sichtbar. Prüfe vor der Aufnahme die obere Kante und drehe die Seite nicht seitlich in der Vorschau.",
+        "tipsTitle": "Vor jeder Aufnahme",
+        "tips": {
+          "light": "Sorge für ausreichend Licht im Raum. Weiches, gleichmäßiges Licht macht alle Aufkleber sichtbar; vermeide starke Schatten durch Hände oder Telefon.",
+          "glare": "Vermeide Spiegelungen, direktes Sonnenlicht und helle Reflexe. Versetze die Lichtquelle oder ändere deine Position und richte die Seite erneut am Raster aus.",
+          "flash": "Schalte Blitz, Taschenlampe oder Handylicht aus, besonders nahe am Würfel: Sie können Farben auswaschen und Spiegelungen verursachen. Verwende stattdessen die Raumbeleuchtung.",
+          "focus": "Ist der Würfel unscharf, halte ihn weiter vom Objektiv entfernt und warte, bis Fokus und Belichtung stabil sind. Halte still, verdecke keine Aufkleber und richte die ganze Seite im Raster aus.",
+          "review": "Die Erkennung kann Fehler machen. Prüfe jeden Aufkleber, korrigiere Farben manuell oder scanne bei besserem Licht erneut, bevor du den Zustand übernimmst."
+        }
+      },
+      "faceToScan": "Zu scannende Seite",
+      "chooseCamera": "Kamera",
+      "cameraNumber": "Kamera {{number}}",
+      "progressLabel": "Scanfortschritt",
+      "scanned": "aufgenommen",
+      "notScanned": "nicht aufgenommen",
+      "livePreview": "Live-Kameravorschau mit 3×3-Ausrichtungsraster",
+      "previewPlaceholder": "Starte die Kamera, um die Live-Vorschau zu sehen.",
+      "noCamerasListed": "Es werden noch keine Kameras angezeigt. Du kannst trotzdem versuchen, die Kamera zu starten.",
+      "captureFace": "Ausgewählte Seite aufnehmen",
+      "start": "Kamera starten",
+      "starting": "Kamera wird gestartet…",
+      "stop": "Kamera anhalten",
+      "facesCaptured": "{{count}} von {{total}} Seiten aufgenommen",
+      "reviewTitle": "Erkannte Aufkleber prüfen",
+      "reviewInstructions": "Die sechs mittleren Aufkleber kalibrieren die Seitenfarben. Prüfe das erkannte Raster und korrigiere Aufkleber mit dem Malwerkzeug, bevor du den Zustand übernimmst.",
+      "poorLighting": "Das Licht ist für diese Seiten möglicherweise zu schwach: {{faces}}. Verbessere die Beleuchtung, verringere Spiegelungen und scanne bei Bedarf erneut.",
+      "uncertainColors": "{{count}} Aufkleber waren schwer zu unterscheiden. Prüfe das ganze Raster und korrigiere Fehler manuell.",
+      "rescan": "Seiten erneut scannen",
+      "useState": "Gescannte Belegung verwenden",
+      "errors": {
+        "unsupported": "Dieser Browser unterstützt keinen Kamerazugriff.",
+        "permission": "Der Kamerazugriff wurde verweigert. Erlaube ihn in den Browsereinstellungen und versuche es erneut.",
+        "noCamera": "Auf diesem Gerät wurde keine Kamera gefunden.",
+        "inUse": "Die Kamera konnte nicht gestartet werden. Möglicherweise wird sie von einer anderen Anwendung verwendet.",
+        "cameraUnavailable": "Die ausgewählte Kamera ist nicht verfügbar. Wähle eine andere aus und versuche es erneut.",
+        "disconnected": "Die Kamera wurde getrennt. Verbinde sie erneut oder wähle eine andere aus.",
+        "enumeration": "Verfügbare Kameras konnten nicht erkannt werden. Schließe den Scanner und öffne ihn erneut.",
+        "playback": "Die Kameravorschau konnte nicht gestartet werden. Starte die Kamera erneut.",
+        "videoNotReady": "Das Kameravideo ist noch nicht bereit. Warte auf die Vorschau und nimm dann erneut auf.",
+        "canvasUnavailable": "Die Farberkennung ist in diesem Browser nicht verfügbar.",
+        "emptyCell": "Das Raster konnte eine oder mehrere Zellen nicht lesen. Richte den Würfel und das Licht neu aus und versuche es erneut.",
+        "unknown": "Die Kamera konnte nicht gestartet oder ausgelesen werden. Prüfe das Gerät und versuche es erneut."
+      }
+    },
+    "issues": {
+      "target_color_count": "{{color}} kommt im Ziel {{count}}-mal vor; eine Farbe darf höchstens neunmal vorkommen.",
+      "target_centers": "Festgelegte Zielzentren müssen den Ausgangszentren entsprechen. Behalte dieselbe Bezugsorientierung bei oder lasse diese Zielzentren offen.",
+      "target_no_completion": "Kein physikalisch erreichbarer Würfel entspricht diesen Feldern. Prüfe die Farben der Teile, ihre Orientierung und die Anzahl jeder Farbe.",
+      "wrong_length": "Der Zustand muss 54 Aufkleber enthalten, enthält aber {{length}}.",
+      "invalid_character": "Nur die Buchstaben U, R, F, D, L und B sind zulässig (gefunden: „{{character}}“).",
+      "color_count": "{{color}} kommt {{count}}-mal vor; erforderlich sind genau neun Vorkommen.",
+      "centers_not_distinct": "Die sechs Mittelaufkleber müssen alle verschieden sein.",
+      "invalid_piece": "Einige Eck- oder Kantensteine gibt es nicht: {{colors}}.",
+      "duplicate_piece": "Einige Eck- oder Kantensteine kommen mehrfach vor: {{colors}}.",
+      "edge_orientation": "Diese Kantenorientierungen lassen sich nicht durch Drehungen erreichen.",
+      "corner_orientation": "Diese Eckenorientierungen lassen sich nicht durch Drehungen erreichen.",
+      "permutation_parity": "Diese Steinpositionen lassen sich nicht durch Drehungen erreichen (Paritätsfehler)."
+    },
+    "errors": {
+      "unexpected": "Beim Lösen ist ein unerwarteter Fehler aufgetreten. Bitte versuche es erneut."
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "theme": "Design",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "Systemeinstellung"
+    },
+    "speed": "Animationsgeschwindigkeit",
+    "speeds": {
+      "slow": "Langsam",
+      "normal": "Normal",
+      "fast": "Schnell"
+    },
+    "language": "Sprache",
+    "languageAuto": "Browsersprache übernehmen",
+    "cubeDisplay": {
+      "title": "Würfelanzeige und Barrierefreiheit",
+      "description": "Lege fest, wie Aufkleber in 3D-Ansichten dargestellt werden. Diese Einstellungen werden in diesem Browser gespeichert und gelten für die gesamte App.",
+      "modes": {
+        "colors": "Farben",
+        "patterns": "Muster",
+        "numbers": "Zahlen",
+        "words": "Wörter",
+        "drawings": "Zeichnungen",
+        "images": "Bilder"
+      },
+      "modeDescriptions": {
+        "colors": "Für jede Seite eine eigene Farbe verwenden.",
+        "patterns": "Für jede Seite ein eigenes Muster und eine eigene Farbe verwenden.",
+        "numbers": "Jede Seite mit einer festen Zahl markieren.",
+        "words": "Auf jeder Seite ein eigenes Wort anzeigen.",
+        "drawings": "Für jede Seite ein Muster zeichnen.",
+        "images": "Für jede Seite ein hochgeladenes Bild verwenden."
+      },
+      "editFace": "Seite zum Anpassen auswählen",
+      "faceColor": "Farbe der Seite {{face}}",
+      "hexCode": "Hexadezimalcode",
+      "pattern": "Muster für die Seite {{face}}",
+      "patternColor": "Musterfarbe für die Seite {{face}}",
+      "colorNameMode": "Farbbenennung",
+      "autoName": "Automatisch",
+      "customName": "Benutzerdefiniert",
+      "generatedName": "Generierter Name: {{name}}",
+      "colorName": "Farbname",
+      "artworkName": "Name des Bildes",
+      "nameRequired": "Gib einen nicht leeren Namen ein.",
+      "colorNames": { "dark": "Dunkel-{{color}}", "medium": "Mittleres {{color}}", "bright": "Helles {{color}}" },
+      "artworkDefaults": { "U": "Oberseite", "R": "Rechte Seite", "F": "Vorderseite", "D": "Unterseite", "L": "Linke Seite", "B": "Rückseite" },
+      "patterns": {
+        "stripes": "Streifen",
+        "dots": "Punkte",
+        "checkerboard": "Schachbrett",
+        "crosshatch": "Kreuzschraffur",
+        "hearts": "Herzen",
+        "diamonds": "Rauten",
+        "houndstooth": "Hahnentritt",
+        "plaid": "Karomuster",
+        "paisley": "Paisley",
+        "botanical": "Blattmuster",
+        "chevron": "Zickzack",
+        "damask": "Damast",
+        "greekKey": "Mäander"
+      },
+      "numberExplanation": "Die Seitenzahlen sind in der gesamten App gleich:",
+      "faceWord": "Wort auf der Seite {{face}}",
+      "drawingCanvas": "Zeichenfläche für die ausgewählte Würfelseite",
+      "drawingTools": "Zeichenwerkzeuge",
+      "brush": "Pinsel",
+      "eraser": "Radierer",
+      "brushSize": "Pinselgröße",
+      "brushColor": "Pinselfarbe",
+      "clearCanvas": "Zeichnung löschen",
+      "drawingDescription": "Zeichne mit Maus oder Touch auf der Seite {{face}}; das Bild wird automatisch gespeichert.",
+      "uploadImage": "Bild für die Seite {{face}} hochladen",
+      "imageDescription": "Unterstützte Formate: BMP, GIF, PNG und JPEG. Bilder werden mittig quadratisch zugeschnitten; bei GIF wird das erste Bild verwendet. Maximale Dateigröße: 10 MB.",
+      "imagePreview": "Eigenes Bild für die Seite {{face}}",
+      "removeImage": "Bild entfernen",
+      "reset": {
+        "title": "Würfeldarstellung zurücksetzen",
+        "description": "Stellt Standard-Darstellungsmodus, Flächenfarben, Muster, Wörter, Zeichnungen und Bilder wieder her. Gespeicherte Darstellungseinstellungen werden von diesem Gerät entfernt. Design, Animationsgeschwindigkeit und Sprache bleiben erhalten.",
+        "button": "Würfeldarstellung zurücksetzen",
+        "confirm": "Dadurch werden deine eigenen Flächenfarben, Muster, Wörter, Zeichnungen und hochgeladenen Bilder dauerhaft gelöscht. Fortfahren?",
+        "confirmButton": "Ja, zurücksetzen",
+        "cancelButton": "Abbrechen",
+        "done": "Würfeldarstellung auf Standard zurückgesetzt. Gespeicherte Darstellungseinstellungen wurden von diesem Gerät entfernt."
+      },
+      "imageErrors": {
+        "type": "Wähle ein BMP-, GIF-, PNG- oder JPEG-Bild aus.",
+        "size": "Wähle ein Bild mit weniger als 10 MB aus.",
+        "decode": "Dieses Bild konnte nicht gelesen werden. Bitte wähle eine andere Datei."
+      }
+    }
+  },
+  "about": {
+    "title": "Über CubeCraft",
+    "intro": "CubeCraft ist eine interaktive Anwendung zum Lernen und Lösen des Rubik-Würfels. Lerne die Methoden kennen, übe das Erkennen von Fällen und vergleiche geprüfte Lösungen anhand animierter Demonstrationen.",
+    "applicationTitle": "Informationen zur Anwendung",
+    "name": "Anwendungsname",
+    "author": "Autor",
+    "version": "Anwendungsversion",
+    "featuresTitle": "Hauptfunktionen",
+    "features": {
+      "learn": "Geführte Lektionen zu Anfängermethoden, OLL, PLL, CFOP, alternativen Methoden und fortgeschrittenen Konzepten.",
+      "techniques": "Technikbibliothek mit ausführlichen Erklärungen, Fallstudien und animierten 3D-Demonstrationen.",
+      "solver": "Geprüfte Zustandseingabe, Lösungsvergleiche und optionale Zielzustände mit nicht festgelegten Aufklebern.",
+      "camera": "Kameraeingabe mit Kalibrierung anhand der Mittelfarben und manueller Korrektur, sofern die Aufnahme unterstützt wird.",
+      "appearance": "Barrierearme Darstellungen mit Farben, Mustern, Zahlen, Wörtern, Zeichnungen oder Bildern.",
+      "languages": "Zehn Oberflächensprachen, darunter Arabisch von rechts nach links, sowie Design- und Animationseinstellungen.",
+      "packaging": "Gemeinsames Frontend mit Workflows für Web, Tauri-Desktop und Capacitor-Android; native Builds müssen noch auf den jeweiligen Plattformen geprüft werden."
+    },
+    "technologyTitle": "Verwendete Technologien",
+    "technologyRoles": {
+      "interface": "Oberfläche und Navigation",
+      "cube": "3D-Grafik und Grundlage des Lösers",
+      "state": "Zustandsverwaltung und Lokalisierung",
+      "tooling": "Typprüfung, Erstellung, Tests und Codeprüfung",
+      "native": "Desktop- und Android-Paketierung"
+    },
+    "acknowledgementsTitle": "Open-Source-Danksagungen",
+    "acknowledgementsIntro": "CubeCraft verwendet die folgenden wesentlichen Bibliotheken und Werkzeuge. Die Links führen zu deren Projekten; die Kennungen bezeichnen deren eigene Lizenzen, nicht eine Lizenz für CubeCraft.",
+    "licenceTitle": "Projektlizenz",
+    "licenceStatus": "Keine Projektlizenz angegeben",
+    "licenceExplanation": "Für CubeCraft wurde keine Open-Source-Lizenz gewählt. Gehe nicht davon aus, den Code wiederverwenden oder weiterverbreiten zu dürfen. Drittanbieterkomponenten behalten ihre eigenen Lizenzen.",
+    "copyrightTitle": "Urheberrecht",
+    "thirdPartyCopyright": "Die Urheberrechte Dritter liegen bei den jeweiligen Rechteinhabern und bleiben in den folgenden Hinweisen erhalten.",
+    "sourceTitle": "Quellcode-Repository",
+    "sourceStatus": "Der Quellcode ist öffentlich auf GitHub verfügbar.",
+    "privacySummary": "CubeCraft erhebt keine personenbezogenen Daten. Kamerabilder werden auf Ihrem Gerät verarbeitet und niemals gespeichert oder irgendwohin gesendet.",
+    "privacyLink": "Datenschutzerklärung lesen",
+    "downloadsTitle": "Downloads und Build-Artefakte",
+    "downloadsIntro": "Installationsprogramme und App-Pakete werden von GitHub Actions automatisch aus diesem Repository gebaut. Sie finden sie an zwei Stellen:",
+    "downloadsActions": "Jeder Workflow-Lauf: Öffnen Sie den Lauf und scrollen Sie zum Abschnitt „Artifacts“. Zum Herunterladen müssen Sie bei GitHub angemeldet sein; Artefakte verfallen nach begrenzter Zeit.",
+    "downloadsReleases": "Getaggte Releases (zum Beispiel v1.0.0): Veröffentlichte Versionen und ihre Downloads stehen auf der Releases-Seite.",
+    "downloadsActionsLink": "Alle Workflows",
+    "downloadsReleasesLink": "Releases",
+    "downloadsNote": "Downloads sind erst verfügbar, nachdem der zugehörige Workflow erfolgreich gelaufen ist. Nicht codesignierte Builds können Sicherheitswarnungen des Betriebssystems auslösen.",
+    "signingTitle": "Richtlinie zur Codesignierung",
+    "signingIntro": "CubeCraft beabsichtigt, die SignPath Foundation für die Codesignierung seiner Windows-Releases zu nutzen. Dies ist geplant und noch nicht aktiv: Aktuelle Builds werden nicht über SignPath signiert.",
+    "signingAttribution": "Kostenlose Codesignierung bereitgestellt von SignPath.io, Zertifikat von der SignPath Foundation.",
+    "signingRoles": "Teamrollen — Committer, Reviewer und Genehmiger: s-ccy.",
+    "signingPrivacy": "Datenschutz: Dieses Programm überträgt keine Informationen an andere vernetzte Systeme, sofern dies nicht ausdrücklich vom Benutzer oder der Person angefordert wird, die es installiert oder betreibt.",
+    "sourceLink": "GitHub-Repository",
+    "creditsTitle": "Entwickler- und Projektdanksagungen",
+    "credits": "CubeCraft stammt von s-ccy. Vielen Dank an die Verantwortlichen und Mitwirkenden der genannten Open-Source-Projekte sowie an die Würfel-Community.",
+    "noticesTitle": "Drittanbieterhinweise",
+    "noticesIntro": "Klappe ein Projekt auf, um seine ursprünglichen Lizenz- und Urheberrechtshinweise zu lesen. Rechtstexte bleiben im englischen Original. Die Liste umfasst die wesentlichen direkten Bibliotheken und Werkzeuge; native Plattformkomponenten und weitere transitive Abhängigkeiten haben eigene Hinweise und Lizenzpflichten.",
+    "noticeLink": "Lizenz- und Urheberrechtshinweis",
+    "noticeLabel": "{{library}}: Lizenz- und Urheberrechtshinweis",
+    "backDashboard": "Zurück zur Hauptübersicht",
+    "solverNote": "Der Löser vergleicht Zwei-Phasen-, optimale, Schicht-für-Schicht-, CFOP- und Roux-Suche. Menschliche Methodenschritte verwenden suchgenerierte Züge. Nur die fertige optimale Suche garantiert die kürzeste HTM-Lösung; lange Suchen sind abbrechbar."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "updated": "Zuletzt aktualisiert: {{date}}",
+    "intro": "Diese Erklärung beschreibt, welche Informationen CubeCraft verarbeitet und wie. Sie gilt für alle Versionen der App: die Website sowie die Apps für Windows, macOS, Linux und Android. Kurz gesagt: CubeCraft erhebt keine personenbezogenen Daten.",
+    "contents": "Inhalt",
+    "linksTitle": "Weiterführende Links",
+    "issuesLink": "Den Autor über GitHub Issues kontaktieren",
+    "githubPrivacyLink": "Allgemeine Datenschutzerklärung von GitHub",
+    "backAbout": "Zurück zu „Über“",
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Auf einen Blick",
+        "items": [
+          "CubeCraft erhebt, verkauft oder teilt keine personenbezogenen Daten.",
+          "Es gibt keine Konten, Anmeldungen, Werbung, Analysen, Tracking oder Cookies.",
+          "Die Kamera ist optional und dient nur zum Erkennen der Farben Ihres Würfels. Nichts, was sie aufnimmt, wird auf der Festplatte gespeichert oder irgendwohin gesendet.",
+          "Ihre Einstellungen werden nur auf Ihrem eigenen Gerät gespeichert."
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "Welche Daten wir erheben",
+        "paragraphs": [
+          "Keine. CubeCraft hat keinen eigenen Server, und die App sendet keine Informationen über Sie oder Ihre Nutzung an den Autor oder an andere. Sie enthält keinen Code für Analysen, Absturzberichte, Werbung oder Tracking und setzt keine Cookies.",
+          "Ist die Sprache auf automatisch eingestellt, liest die App auf Ihrem Gerät die bevorzugte Sprache Ihres Browsers, um die Oberflächensprache zu wählen. Diese wird weder aufgezeichnet noch gesendet."
+        ]
+      },
+      {
+        "id": "camera",
+        "title": "Kameranutzung",
+        "paragraphs": [
+          "Die Kamera wird nur von der optionalen Kameraeingabe im Löser verwendet, um die Farben Ihres echten Würfels zu erkennen. Keine andere Seite nutzt die Kamera."
+        ],
+        "items": [
+          "Die Kamera startet erst, nachdem Sie die Kameraeingabe geöffnet und gestartet haben. Ihr Browser oder Betriebssystem fragt zuerst nach der Berechtigung, die Sie ablehnen können. Die manuelle Eingabe funktioniert immer auch ohne Kamera.",
+          "Es wird nur Video angefordert. Die App fragt nie nach Mikrofon- oder Audiozugriff.",
+          "Die Live-Vorschau wird auf Ihrem Bildschirm angezeigt und auf Ihrem Gerät verarbeitet. Beim Erfassen einer Seite liest die App dieses eine Bild einmal, behält nur neun Durchschnittsfarben und einen Helligkeitswert und verwirft das Bild sofort.",
+          "Kein Foto, Video oder Einzelbild wird auf der Festplatte gespeichert, im Browserspeicher abgelegt oder über das Netzwerk gesendet.",
+          "Die erkannten Farben werden nur im Arbeitsspeicher gehalten, damit Sie sie prüfen und korrigieren können. Sie werden verworfen, wenn Sie die Seite verlassen oder neu laden.",
+          "Die Kamera schaltet sich aus, wenn Sie das Ergebnis bestätigen, das Kamerafenster schließen oder die Seite verlassen.",
+          "Für die Kameraauswahl fragt die App Ihr Gerät, welche Kameras verfügbar sind. Diese Liste dient nur der Auswahl und wird nicht gespeichert.",
+          "Sie können die Kameraberechtigung jederzeit in den Einstellungen Ihres Browsers oder Geräts widerrufen."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Auf Ihrem Gerät gespeicherte Informationen",
+        "paragraphs": [
+          "CubeCraft speichert Ihre Einstellungen im lokalen Speicher Ihres Browsers (bzw. im entsprechenden Speicher der Desktop- oder Android-App), damit sie beim nächsten Öffnen erhalten bleiben. Diese Daten bleiben auf Ihrem Gerät und werden nie übertragen."
+        ],
+        "items": [
+          "Design, Animationsgeschwindigkeit und Sprache.",
+          "Einstellungen zum Würfelaussehen, darunter eigene Farben, Muster, Seitenbeschriftungen, Seitenzeichnungen und die für die Seiten gewählten Bilder.",
+          "Von Ihnen gewählte Seitenbilder werden auf Ihrem Gerät gelesen, auf 256 × 256 Pixel skaliert und zugeschnitten und als Teil Ihrer Einstellungen gespeichert. Die Originaldatei wird nicht aufbewahrt, und die Neucodierung entfernt eingebettete Metadaten wie Kameradaten oder Standort (EXIF).",
+          "Würfelzustände, die Sie im Löser malen oder scannen, und die gefundenen Lösungen werden nicht gespeichert. Sie gehen beim Neuladen oder Schließen der App verloren.",
+          "Um gespeicherte Daten zu löschen, verwenden Sie in den Einstellungen „Würfeldarstellung zurücksetzen“ (dies entfernt alle gespeicherten Darstellungseinstellungen einschließlich Zeichnungen und Bilder), entfernen Sie einzelne Bilder oder Zeichnungen in den Einstellungen oder löschen Sie die Websitedaten in Ihren Browsereinstellungen. Bei der Desktop- oder Android-App entfernt das Löschen des App-Speichers oder die Deinstallation die Daten."
+        ]
+      },
+      {
+        "id": "network",
+        "title": "Netzwerkverbindungen",
+        "items": [
+          "Die App läuft vollständig auf Ihrem Gerät. Lektionen, Vorführungen, der Löser und die Kameraerkennung funktionieren, ohne Daten zu senden.",
+          "Die Webversion wird auf GitHub Pages gehostet. Wie bei jeder Website erhält GitHub beim Herunterladen der App durch Ihren Browser übliche technische Informationen wie Ihre IP-Adresse. Dafür gilt die Datenschutzerklärung von GitHub, nicht die von CubeCraft.",
+          "Auch das Herunterladen von Installationsprogrammen oder App-Paketen über GitHub Releases oder GitHub Actions wird von GitHub abgewickelt.",
+          "Das Windows-Installationsprogramm lädt ggf. die WebView2-Laufzeit von Microsoft herunter, falls sie auf Ihrem Computer fehlt.",
+          "Die Android-App deklariert die übliche Internetberechtigung ihres App-Frameworks (Capacitor), CubeCraft nutzt sie jedoch nicht, um Ihre Informationen zu senden.",
+          "Links zu externen Websites wie GitHub, SignPath oder Open-Source-Projekten öffnen diese Seiten, für die eigene Datenschutzerklärungen gelten."
+        ]
+      },
+      {
+        "id": "permissions",
+        "title": "Geräteberechtigungen",
+        "items": [
+          "Kamera: optional, nur für die Kameraeingabe im Löser.",
+          "Dateien: Wenn Sie in den Einstellungen ein Bild wählen, kann die App nur die ausgewählte Datei lesen. Sie kann Ihre Dateien nicht durchsuchen.",
+          "Die App fordert weder Standort, Kontakte, Mikrofon, Benachrichtigungen noch andere Berechtigungen an."
+        ]
+      },
+      {
+        "id": "children",
+        "title": "Datenschutz für Kinder",
+        "paragraphs": [
+          "CubeCraft erhebt von niemandem personenbezogene Daten, auch nicht von Kindern. Jüngere Nutzer sollten einen Elternteil oder Erziehungsberechtigten fragen, bevor sie den Kamerazugriff erlauben."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Sicherheit",
+        "paragraphs": [
+          "Da Ihre Informationen Ihr Gerät nie verlassen, hängt ihre Sicherheit von Ihrem Gerät und Browser ab. Wer Zugriff auf Ihr Gerät oder Ihr Browserprofil hat, kann möglicherweise Ihre gespeicherten Einstellungen und Bilder sehen. Der Quellcode ist öffentlich, sodass jeder prüfen kann, wie die App mit Daten umgeht."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Änderungen dieser Erklärung",
+        "paragraphs": [
+          "Ändert sich der Umgang von CubeCraft mit Informationen, wird diese Seite zusammen mit der App aktualisiert und das Datum oben angepasst. Der vollständige Änderungsverlauf ist im Quellcode-Repository öffentlich einsehbar."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Kontakt",
+        "paragraphs": [
+          "Bei Fragen zu dieser Erklärung eröffnen Sie bitte über den Link unten ein Issue im GitHub-Repository. Geben Sie in öffentlichen Issues keine personenbezogenen Daten an."
+        ]
+      }
+    ]
+  }
+}

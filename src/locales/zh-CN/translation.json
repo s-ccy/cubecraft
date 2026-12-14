@@ -1,0 +1,606 @@
+{
+  "nav": {
+    "dashboard": {
+      "title": "总览",
+      "description": "CubeCraft 的总览页面"
+    },
+    "learn": {
+      "title": "学习",
+      "description": "学习魔方的基础知识与解法"
+    },
+    "techniques": {
+      "title": "技巧库",
+      "description": "浏览各种解法技巧与公式"
+    },
+    "solver": {
+      "title": "求解器",
+      "description": "输入魔方状态并获取解法"
+    },
+    "settings": {
+      "title": "设置",
+      "description": "调整主题、动画速度、语言与无障碍选项"
+    },
+    "about": {
+      "title": "关于",
+      "description": "了解 CubeCraft 的相关信息"
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "前往 CubeCraft 的 GitHub 页面"
+    },
+    "main": "主菜单"
+  },
+  "common": {
+    "cubeLabel": "魔方 3D 视图",
+    "webglUnavailable": "3D 视图需要 WebGL，但此浏览器不支持。",
+    "play": "播放",
+    "pause": "暂停",
+    "reverse": "倒放",
+    "stepBack": "上一步",
+    "stepForward": "下一步",
+    "reset": "重置",
+    "playbackControls": "播放控制",
+    "view": {
+      "controls": "视图控制",
+      "rotateLeft": "向左旋转视角",
+      "rotateRight": "向右旋转视角",
+      "rotateUp": "向上旋转视角",
+      "rotateDown": "向下旋转视角",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "reset": "重置视角"
+    },
+    "notAvailable": "尚未提供"
+  },
+  "dashboard": {
+    "title": "欢迎使用 CubeCraft",
+    "intro": "循序学习魔方、查询算法，并还原任何有效状态。",
+    "cards": {
+      "learn": "从基础开始：记号、还原阶段和互动演示。",
+      "techniques": "浏览算法库：基础动作、OLL 和 PLL 情形。",
+      "solver": "输入魔方状态，检查后获取可播放的解法。",
+      "settings": "选择主题、动画速度、语言和无障碍魔方显示方式。",
+      "about": "了解更多关于 CubeCraft 及其功能。"
+    }
+  },
+  "techniques": {
+    "title": "技巧库",
+    "intro": "学习多种还原技巧，有助于识别魔方状态、选择高效的处理方式，并培养更流畅的转动习惯。把公式当作工具：先确认情形，再通过播放逐步观察每一步转动及其效果。",
+    "filterAll": "全部",
+    "filterBasics": "基础",
+    "filterOll": "OLL",
+    "filterPll": "PLL",
+    "search": "搜索技巧",
+    "noResults": "没有符合搜索条件的技巧。",
+    "algorithm": "算法",
+    "use": "用途",
+    "tip": "技巧提示",
+    "watchOut": "注意事项",
+    "demoTitle": "从此情形开始还原",
+    "demoIntro": "每个演示都从与公式相符的未还原状态开始。播放转动即可还原魔方。",
+    "demoVariants": {
+      "standard": {
+        "name": "原始技巧",
+        "description": "使用列出的 {{name}} 公式。起始状态是对已还原的魔方应用其逆公式生成的，因此播放此公式即可还原。"
+      },
+      "inverse": {
+        "name": "逆公式",
+        "description": "按相反顺序和方向执行 {{name}}。起始状态由原公式生成，因此播放逆公式即可还原。"
+      },
+      "mirrored": {
+        "name": "镜像",
+        "description": "将 {{name}} 左右镜像：交换 R 和 L，并反转转动方向。起始状态与此镜像公式对应。"
+      },
+      "upsideDown": {
+        "name": "上下颠倒",
+        "description": "将 {{name}} 调整为上下颠倒的握法：交换 U/D 和 R/L，转动方向保持不变。起始状态与转换后的公式对应。"
+      }
+    },
+    "categories": {
+      "basics": "基础",
+      "oll": "OLL",
+      "pll": "PLL"
+    },
+    "items": {
+      "sexy": {
+        "name": "Sexy 动作",
+        "description": "由右面和上面转动组成的四步触发公式：R U R' U'。重复六次会让任意魔方状态回到原样。",
+        "use": "可作为初学者角块插入的基本动作，也常出现在较长的公式中；适合练习快速、稳定的 R 和 U 转动。",
+        "tip": "让右面和上面的转动连贯流畅，步骤之间不要停顿。",
+        "watchOut": "单独使用此触发公式无法还原某种情形。请先摆好对应的预备状态，并注意不要弄反转动方向。"
+      },
+      "sledgehammer": {
+        "name": "Sledgehammer",
+        "description": "由 R' F R F' 组成的精简触发公式，结合右面和前面的转动，改变角块及相邻块的相对位置。",
+        "use": "常用于 F2L 插入或调整角棱配对，也可作为部分最后一层公式的基本片段。",
+        "tip": "放松握持并练习前面转动，保持动作连贯，避免转动整颗魔方。",
+        "watchOut": "效果取决于具体情形和魔方方向；它不是适用于所有情况的通用插入动作。"
+      },
+      "sune": {
+        "name": "Sune（OLL 27）",
+        "description": "适用于 OLL 第 27 种情形的七步公式。在对应的最后一层图样下，它会调整角块方向，使顶面颜色一致。",
+        "use": "最后一层图样符合 Sune 且棱块方向已完成时，在 OLL 阶段使用。",
+        "tip": "先熟悉角块贴纸图样，并在开始前将魔方摆到正确方向。",
+        "watchOut": "这是针对特定情形的公式；若图样不同，可能会移动方块，却无法完成整个最后一层。"
+      },
+      "antisune": {
+        "name": "Antisune（OLL 26）",
+        "description": "适用于 OLL 第 26 种情形的七步公式，是 Sune 的反方向版本，会针对相应图样调整角块方向。",
+        "use": "最后一层图样符合 Antisune 且棱块方向已完成时，在 OLL 阶段使用。",
+        "tip": "比较角块贴纸图样与 Sune 的差异，判断应使用哪个转动方向。",
+        "watchOut": "不要仅凭它看起来像 Sune 的镜像就套用；请确认完整情形和魔方方向。"
+      },
+      "oll33": {
+        "name": "T 字形（OLL 33）",
+        "description": "适用于 T 字形第 33 种情形的六步 OLL 公式，图样符合时可用来调整最后一层方向。",
+        "use": "在 OLL 阶段，最后一层符合 T 字形图样且魔方方向正确时使用。",
+        "tip": "先识别贴纸形成的 T 字形图样，再留意 F 面转动的方向。",
+        "watchOut": "这不是通用的棱块定向公式；必须确认 OLL 的具体情形和预备状态。"
+      },
+      "tperm": {
+        "name": "T-perm",
+        "description": "一种 PLL 置换公式，会交换最后一层一对相邻角块和一对棱块，同时保持该层方向不变。",
+        "use": "完成 OLL 后，剩余方块位置符合 T-perm 图样时使用。",
+        "tip": "识别角块和棱块的交换情况；必要时先转动 U 面，使图样对齐再执行公式。",
+        "watchOut": "PLL 的前提是最后一层方向已完成。若起始情形不同，公式结束后魔方仍可能未还原。"
+      },
+      "yperm": {
+        "name": "Y-perm",
+        "description": "一种 PLL 置换公式，会交换最后一层对角位置的角块和两个棱块，同时保持该层方向不变。",
+        "use": "完成 OLL 后，剩余角块和棱块位置符合 Y-perm 图样时使用。",
+        "tip": "先确认角块是对角交换，并识别棱块交换的位置，再选用此公式。",
+        "watchOut": "只从一个角度观察容易看错图样；请检查各个侧面，并先确认 OLL 已完成。"
+      },
+      "uaperm": {
+        "name": "Ua-perm",
+        "description": "一种 PLL 公式，会让最后一层三个棱块沿一个方向循环，而角块保持原位。",
+        "use": "完成 OLL 后，剩余棱块循环方向符合 Ua 时使用。",
+        "tip": "先找出三个棱块的循环方向，并在开始前对齐尚未完成的图样。",
+        "watchOut": "Ua 和 Ub 的棱块循环方向相反；选错方向就无法完成此情形。"
+      },
+      "jbperm": {
+        "name": "Jb-perm",
+        "description": "一种 PLL 公式，会交换一对相邻角块，并循环最后一层的三个棱块。",
+        "use": "完成 OLL 后，角块交换与棱块循环都符合 Jb 图样时使用。",
+        "tip": "确认相邻角块交换和棱块循环方向；选公式前检查各个侧面。",
+        "watchOut": "不同 J-perm 公式外观相似，但移动方式不同。请确认完整图样以及 OLL 已完成。"
+      }
+    }
+  },
+  "solver": {
+    "title": "求解器",
+    "intro": "从调色板选择一个面，然后点击或拖动贴纸进行上色。中心块也可编辑；六个中心颜色决定各面的对应关系，并且必须各不相同。",
+    "endState": {
+      "startLabel": "起始状态",
+      "title": "期望的结束状态（可选）",
+      "enable": "指定不同的结束状态",
+      "intro": "不启用此选项时，解法会使每一面恢复为单一颜色。",
+      "unspecified": "未指定",
+      "wildcardHelp": "用灰色 ? 将贴片标记为未指定。这些贴片最终可以是任何颜色；其余贴片必须符合目标。",
+      "centreHelp": "已指定的目标中心贴片应与起始中心对应。两项输入描述的是同一个魔方，参考朝向也应相同。",
+      "reverseHelp": "反转会原样交换两项输入。如果 ? 贴片被移入起始状态，请先补上实际颜色再求解。",
+      "clear": "重置为完全复原状态",
+      "copy": "复制起始状态",
+      "reverse": "交换起始与结束状态",
+      "check": "检查结束状态",
+      "needsStart": "请先输入有效的起始魔方状态，六个中心贴片的颜色必须各不相同。",
+      "valid": "期望状态至少存在一种符合魔方物理规则的完整配置。",
+      "invalid": "期望的结束状态无效：",
+      "incompleteStart": "起始状态含有未指定的贴片。请补上实际颜色后再求解或查看魔方。",
+      "alreadyMatches": "起始状态已符合期望的结束状态。",
+      "comparisonNote": "每个解法都会核对已指定的目标贴片；? 可以是任何颜色。完成的最优搜索会证明通往任一符合目标的状态的最短路径。",
+      "constructedNote": "此方法先复原魔方，再构建一种符合目标的合法完整配置，不会直接搜索最近的符合目标的状态。"
+    },
+    "faces": {
+      "U": "上",
+      "R": "右",
+      "F": "前",
+      "D": "下",
+      "L": "左",
+      "B": "后"
+    },
+    "palette": "上色工具",
+    "clear": "清除",
+    "scramble": "随机打乱",
+    "check": "检查",
+    "solve": "求解",
+    "solving": "正在求解…",
+    "valid": "魔方状态有效。",
+    "invalid": "魔方状态无效：",
+    "solvedAlready": "魔方已经还原。",
+    "solutionTitle": "解法",
+    "moveCount": "{{count}} 步",
+    "stepIndex": "第 {{current}} 步，共 {{total}} 步",
+    "note": "所有已完成解法都会验证。只有已完成的最优解搜索保证 HTM 转动数最少；其他方法优先考虑不同解题目标。",
+    "faceLabel": "{{face}} 面",
+    "stickerLabel": "{{face}} 面贴纸",
+    "comparison": {
+      "title": "比较解题方法",
+      "intro": "每种方法都解同一个输入状态，返回的序列也都会验证。选择已完成的解法来播放并查看各阶段。",
+      "metric": "半转计量（HTM）：外层转动包含半圈都算一次；M 算两次等效外层转动；整颗魔方旋转不计入。转动次数则将 M 算一次，且不包含整颗旋转。",
+      "longSearch": "对于打乱的魔方，最优解搜索与分阶段搜索可能耗时很久。不会因时间限制改用近似解。可以取消单独的搜索，已完成的结果仍会保留。",
+      "searching": "准备并搜索中…",
+      "progress": "搜索深度 {{depth}}；已探索 {{nodes}} 个状态。",
+      "counts": "{{faceTurns}} 次 HTM 转动；{{turns}} 次转动；{{rotations}} 次整体旋转。",
+      "difference": "比保证最短解多出的 HTM 转动数：{{count}}。",
+      "elapsed": "耗时：{{seconds}} 秒。",
+      "cancel": "取消此搜索",
+      "cancelAll": "取消尚未完成的搜索",
+      "cancelled": "搜索已取消。此搜索不提供解法，也不宣称已找到最短解。",
+      "view": "查看此解法",
+      "optimalProven": "已保证为 HTM 最短解：所有更短的搜索深度都已排除。",
+      "alreadyComplete": "此阶段原本已完成，不需要转动。",
+      "methods": {
+        "two-phase": { "name": "两阶段搜索（当前求解器）", "description": "现有 cubejs 求解器先到达受限制的状态集合，再在其中完成求解。这种方法实用且通常很快，但不保证最短。" },
+        "optimal": { "name": "保证最短解", "description": "使用可采纳下界的穷举迭代加深搜索，证明最少外层转动次数。它优化转动数，而非指法或识别难度；困难状态可能耗时极久。" },
+        "beginner": { "name": "层先法", "description": "建立十字、完成第一层、解中层，再调整最后一层方向与位置。清楚的中间目标便于初学者理解。转动由分阶段搜索生成，不是从固定的初学公式表选取。" },
+        "cfop": { "name": "CFOP 方法", "description": "依次完成十字、前两层（F2L）、最后一层方向（OLL）与最后一层排列（PLL）。搜索为各阶段目标生成转动，并非速解者手选、经过指法优化的公式集。" },
+        "roux": { "name": "Roux 方法", "description": "建立左右区块、解最后一层角块（CMLL），再以 M 与 U 完成剩余棱块（LSE）。分阶段搜索展示区块构建；中层转动与整体旋转分别计数。" }
+      },
+      "stages": { "target": "构建期望的结束状态", "tables": "准备搜索表", "optimal": "最优解搜索", "cross": "十字", "first-layer": "第一层", "middle-layer": "中层", "last-layer-orientation": "最后一层方向", "last-layer-permutation": "最后一层排列", "f2l": "前两层（F2L）", "oll": "最后一层方向（OLL）", "pll": "最后一层排列（PLL）", "first-block": "第一区块", "second-block": "第二区块", "cmll": "最后一层角块（CMLL）", "lse": "最后六个棱块（LSE）" },
+      "stageNotes": {
+        "target": "这些转动从已复原的魔方出发，构建一种符合目标图案的合法完整配置。未指定的贴片最终可以是任何颜色。",
+        "tables": "查找表提供下界，帮助搜索排除不必要的分支。",
+        "optimal": "搜索逐步提高转动上限。第一个解法是 HTM 最短解，但不一定最容易操作。",
+        "cross": "放好底面的四个棱块，并将侧面颜色对齐中心。",
+        "first-layer": "放好底层角块并调整方向，保留十字以完成第一层。",
+        "middle-layer": "放好中层四个棱块，同时保留完整第一层。",
+        "last-layer-orientation": "调整最后一层贴纸方向，并在阶段结束时还原已完成的下层。",
+        "last-layer-permutation": "将方向正确的最后一层块移到最终位置，完成魔方。",
+        "f2l": "解底层角块与中层棱块，在阶段结束时保留完整十字。",
+        "oll": "让整个顶面同色，并在阶段结束时保留已解好的前两层。",
+        "pll": "将最后一层块放到正确位置，且不失去最终方向。",
+        "first-block": "先建立左下 1×2×3 区块，而不是完整十字。",
+        "second-block": "建立右侧对应区块，同时保留左侧区块。",
+        "cmll": "调整并放好最后一层角块，同时保留两侧区块；剩余棱块仍可移动。",
+        "lse": "用上层与中层转动解剩余六个棱块，在完成时保留区块与角块。"
+      }
+    },
+    "camera": {
+      "open": "使用相机扫描魔方",
+      "title": "使用相机扫描魔方",
+      "close": "关闭相机扫描器",
+      "privacy": "相机画面只在此浏览器中处理，不会上传。",
+      "instructions": "一次扫描一个面，共六个面。将魔方面平整地对准网格，保持光线均匀，避免反光或强烈阴影。侧面请将上面的棱放在网格顶端；扫描上面时，将后侧棱放在顶端；扫描下面时，将前侧棱放在顶端。应用前可以手动修正结果。",
+      "guide": {
+        "title": "应该怎样拿着魔方？",
+        "reference": "先选定参考姿势：一个面朝向相机（前面 / F），另一个面在其上方（上面 / U）。右、左、后、下均按相机所见方向命名。请用中心贴纸记住这些面；即使旋转魔方，各面的名称也不变。每次扫描之间旋转整颗魔方，不要转动单独的层。以下每项说明都从同一参考姿势开始，而不是从上一次扫描的姿势开始。",
+        "top": "上方",
+        "right": "右侧",
+        "bottom": "下方",
+        "left": "左侧",
+        "orientation": "让{{face}}朝向相机。预览中的相邻面应为：上方是{{top}}、右侧是{{right}}、下方是{{bottom}}、左侧是{{left}}。",
+        "rotations": {
+          "F": "回到参考姿势：前面朝向相机，上面保持在上方。无需旋转。",
+          "R": "从参考姿势开始，将整颗魔方绕垂直轴旋转四分之一圈，直到原来的右面朝向相机。原来的上面保持在上方。",
+          "B": "从参考姿势开始，将整颗魔方绕垂直轴旋转半圈，直到原来的后面朝向相机。原来的上面保持在上方。",
+          "L": "从参考姿势开始，将整颗魔方绕垂直轴旋转四分之一圈，直到原来的左面朝向相机。原来的上面保持在上方。",
+          "U": "从参考姿势开始，将整颗魔方倾转四分之一圈，直到原来的上面朝向相机。原来的后面必须位于扫描面的上方，前面位于下方。",
+          "D": "从参考姿势开始，将整颗魔方向相反方向倾转四分之一圈，直到原来的下面朝向相机。原来的前面必须位于扫描面的上方，后面位于下方。"
+        },
+        "align": "图中标示的是相邻面，而不是贴纸颜色：打乱后的一个面不一定只有一种颜色。只有选中的面应填满 3×3 网格。让边缘与网格对齐，并确保九张贴纸都清晰可见。扫描前确认顶端边缘；不要让预览中的面侧转。",
+        "tipsTitle": "每次扫描前",
+        "tips": {
+          "light": "确保房间光线充足。使用柔和、均匀的照明，让每张贴纸都清晰可见；避免手或手机造成强烈阴影。",
+          "glare": "避免反光、阳光直射和贴纸上的强烈亮点。移动光源或调整位置，再将魔方面重新对齐网格。",
+          "flash": "关闭相机闪光灯、补光灯或手机手电筒，尤其不要靠近魔方使用：这些光源可能使颜色失真并造成反光。请改用室内照明。",
+          "focus": "如果魔方模糊，请将它移离镜头一些，等待对焦和曝光稳定。保持不动，手指不要遮住贴纸，并将整个面与网格对齐。",
+          "review": "识别结果可能有误。应用状态前，请检查每张贴纸，手动修正颜色，或改善光线后重新扫描。"
+        }
+      },
+      "faceToScan": "要扫描的面",
+      "chooseCamera": "相机",
+      "cameraNumber": "相机 {{number}}",
+      "progressLabel": "各面扫描进度",
+      "scanned": "已采集",
+      "notScanned": "未采集",
+      "livePreview": "带有 3×3 对齐网格的实时相机预览",
+      "previewPlaceholder": "启动相机以显示实时预览。",
+      "noCamerasListed": "目前尚未列出相机，但仍可尝试启动相机。",
+      "captureFace": "采集选中的面",
+      "start": "启动相机",
+      "starting": "正在启动相机…",
+      "stop": "停止相机",
+      "facesCaptured": "已采集 {{count}} / {{total}} 个面",
+      "reviewTitle": "检查识别结果",
+      "reviewInstructions": "六个中心贴纸用于校准各面的颜色。请检查网格中的颜色，并在应用状态前使用上色工具修正错误。",
+      "poorLighting": "这些面的光线可能太暗：{{faces}}。请改善光线、减少反光，必要时重新扫描。",
+      "uncertainColors": "有 {{count}} 张贴纸的颜色不易辨认。请检查整个网格并手动修正错误。",
+      "rescan": "重新扫描",
+      "useState": "使用扫描结果",
+      "errors": {
+        "unsupported": "此浏览器不支持相机访问。",
+        "permission": "相机访问被拒绝。请在浏览器设置中允许使用相机后重试。",
+        "noCamera": "此设备上找不到相机。",
+        "inUse": "无法启动相机，它可能正被其他应用使用。",
+        "cameraUnavailable": "所选相机不可用。请选择其他相机后重试。",
+        "disconnected": "相机已断开连接。请重新连接或选择其他相机。",
+        "enumeration": "无法检测可用相机。请关闭扫描器后重新打开。",
+        "playback": "无法启动相机预览，请重新启动相机。",
+        "videoNotReady": "相机画面尚未就绪。请等待预览画面出现后再采集。",
+        "canvasUnavailable": "此浏览器无法采样颜色。",
+        "emptyCell": "无法读取部分网格单元。请调整魔方和光线后重试。",
+        "unknown": "无法启动或读取相机。请检查设备后重试。"
+      }
+    },
+    "issues": {
+      "target_color_count": "目标中 {{color}} 出现了 {{count}} 次；每种颜色最多只能出现九次。",
+      "target_centers": "已指定的目标中心必须与起始中心对应。请保持相同的参考朝向，或将这些目标中心标记为未指定。",
+      "target_no_completion": "没有可通过合法转动达到的魔方状态符合这些贴片。请检查块的颜色、朝向及各颜色的数量。",
+      "wrong_length": "状态必须包含 54 张贴纸，目前有 {{length}} 张。",
+      "invalid_character": "只允许字母 U、R、F、D、L 和 B（发现“{{character}}”）。",
+      "color_count": "{{color}} 出现了 {{count}} 次；必须恰好出现九次。",
+      "centers_not_distinct": "六个中心贴纸必须各不相同。",
+      "invalid_piece": "有一个角块或棱块不存在：{{colors}}。",
+      "duplicate_piece": "有一个角块或棱块出现了多次：{{colors}}。",
+      "edge_orientation": "无法通过转动达到此棱块方向。",
+      "corner_orientation": "无法通过转动达到此角块方向。",
+      "permutation_parity": "无法通过转动达到此方块排列（奇偶性不符）。"
+    },
+    "errors": {
+      "unexpected": "求解器发生意外错误，请重试。"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "theme": "主题",
+    "themes": {
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统"
+    },
+    "speed": "动画速度",
+    "speeds": {
+      "slow": "慢",
+      "normal": "正常",
+      "fast": "快"
+    },
+    "language": "语言",
+    "languageAuto": "跟随浏览器语言",
+    "cubeDisplay": {
+      "title": "魔方显示与无障碍设置",
+      "description": "选择 3D 视图中贴纸的显示方式。设置会保存在此浏览器中，并应用于整个应用。",
+      "modes": {
+        "colors": "颜色",
+        "patterns": "图案",
+        "numbers": "数字",
+        "words": "文字",
+        "drawings": "绘画",
+        "images": "图片"
+      },
+      "modeDescriptions": {
+        "colors": "为六个面分别设置颜色。",
+        "patterns": "为每个面使用不同的图案和颜色标记。",
+        "numbers": "用固定数字标记每个面。",
+        "words": "在每个面显示自定义文字。",
+        "drawings": "为每个面绘制图案。",
+        "images": "为每个面使用上传的图片。"
+      },
+      "editFace": "选择要自定义的面",
+      "faceColor": "{{face}} 面颜色",
+      "hexCode": "十六进制颜色代码",
+      "pattern": "{{face}} 面的图案",
+      "patternColor": "{{face}} 面图案的颜色",
+      "colorNameMode": "颜色命名方式",
+      "autoName": "自动",
+      "customName": "自定义",
+      "generatedName": "生成的名称：{{name}}",
+      "colorName": "颜色名称",
+      "artworkName": "图像名称",
+      "nameRequired": "请输入非空名称。",
+      "colorNames": { "dark": "深{{color}}", "medium": "中等{{color}}", "bright": "亮{{color}}" },
+      "artworkDefaults": { "U": "顶面", "R": "右面", "F": "前面", "D": "底面", "L": "左面", "B": "背面" },
+      "patterns": {
+        "stripes": "条纹",
+        "dots": "圆点",
+        "checkerboard": "棋盘格",
+        "crosshatch": "交叉网格",
+        "hearts": "爱心",
+        "diamonds": "菱形",
+        "houndstooth": "千鸟格",
+        "plaid": "苏格兰格纹",
+        "paisley": "佩斯利纹",
+        "botanical": "植物纹",
+        "chevron": "人字纹",
+        "damask": "锦缎纹",
+        "greekKey": "希腊回纹"
+      },
+      "numberExplanation": "数字在整个应用中固定对应同一个面：",
+      "faceWord": "{{face}} 面显示的文字",
+      "drawingCanvas": "当前选中面的绘图画布",
+      "drawingTools": "绘图工具",
+      "brush": "画笔",
+      "eraser": "橡皮擦",
+      "brushSize": "画笔大小",
+      "brushColor": "画笔颜色",
+      "clearCanvas": "清除绘图",
+      "drawingDescription": "使用鼠标或触控在{{face}}面绘图，图案会自动保存。",
+      "uploadImage": "上传{{face}}面的图片",
+      "imageDescription": "支持 BMP、GIF、PNG 和 JPEG。图片会居中裁剪为正方形；GIF 仅使用第一帧。文件上限：10 MB。",
+      "imagePreview": "{{face}}面的自定义图片",
+      "removeImage": "移除图片",
+      "reset": {
+        "title": "重置魔方显示",
+        "description": "恢复默认的显示模式、面颜色、图案、文字、绘图和图片。已保存的魔方显示设置将从此设备中删除。主题、动画速度和语言保持不变。",
+        "button": "重置魔方显示",
+        "confirm": "这将永久删除你自定义的面颜色、图案、文字、绘图和上传的图片。是否继续？",
+        "confirmButton": "是，重置",
+        "cancelButton": "取消",
+        "done": "魔方显示已恢复默认。已保存的魔方显示设置已从此设备中删除。"
+      },
+      "imageErrors": {
+        "type": "请选择 BMP、GIF、PNG 或 JPEG 图片。",
+        "size": "请选择小于 10 MB 的图片。",
+        "decode": "无法读取此图片，请选择其他文件。"
+      }
+    }
+  },
+  "about": {
+    "title": "关于 CubeCraft",
+    "intro": "CubeCraft 是一款交互式魔方学习与求解应用。通过动画演示了解解法原理、练习识别情况，并比较经过验证的解法。",
+    "applicationTitle": "应用信息",
+    "name": "应用名称",
+    "author": "作者",
+    "version": "应用版本",
+    "featuresTitle": "主要功能",
+    "features": {
+      "learn": "引导式课程涵盖初学者解法、OLL、PLL、CFOP、其他解法和进阶概念。",
+      "techniques": "技巧库提供详细说明、案例研究和 3D 动画演示。",
+      "solver": "可验证的状态绘制、解法比较，以及可包含未指定贴纸的自定义目标状态。",
+      "camera": "在支持相机采集的环境中，可使用相机输入、中心颜色校准和手动修正。",
+      "appearance": "使用颜色、图案、数字、文字、绘图或图片呈现的无障碍魔方。",
+      "languages": "十种界面语言，包括从右到左的阿拉伯语，并提供主题和动画设置。",
+      "packaging": "共用前端配合网页、Tauri 桌面版和 Capacitor Android 打包流程；原生版本仍需各平台验证。"
+    },
+    "technologyTitle": "技术致谢",
+    "technologyRoles": {
+      "interface": "界面与导航",
+      "cube": "3D 图形与求解基础",
+      "state": "状态管理与本地化",
+      "tooling": "类型检查、构建、测试与代码检查",
+      "native": "桌面版与 Android 打包"
+    },
+    "acknowledgementsTitle": "开源项目致谢",
+    "acknowledgementsIntro": "CubeCraft 使用以下主要库和工具。链接指向各项目；所列标识符是各项目的许可证，而非 CubeCraft 的许可证。",
+    "licenceTitle": "项目许可",
+    "licenceStatus": "尚未指定项目许可证",
+    "licenceExplanation": "CubeCraft 尚未选定开源许可证。请勿假定已获准重复使用或分发其代码。第三方组件保留各自的许可证。",
+    "copyrightTitle": "版权",
+    "thirdPartyCopyright": "第三方版权属于各自的权利人，并保留在下方声明中。",
+    "sourceTitle": "源代码仓库",
+    "sourceStatus": "源代码已在 GitHub 上公开。",
+    "privacySummary": "CubeCraft 不收集个人信息。相机图像只在你的设备上处理，绝不会被保存或发送到任何地方。",
+    "privacyLink": "阅读隐私政策",
+    "downloadsTitle": "下载与构建产物",
+    "downloadsIntro": "安装程序和应用包由 GitHub Actions 从此仓库自动构建，可在以下两处获取：",
+    "downloadsActions": "每次工作流运行：打开该次运行，滚动到“Artifacts”部分。下载产物需要登录 GitHub，且产物会在一段时间后过期。",
+    "downloadsReleases": "带标签的发布版本（例如 v1.0.0）：已发布的版本及其下载文件列在 Releases 页面。",
+    "downloadsActionsLink": "所有工作流",
+    "downloadsReleasesLink": "发布版本",
+    "downloadsNote": "只有在相应工作流成功运行后才有可下载的文件。未经代码签名的构建可能会触发操作系统的安全警告。",
+    "signingTitle": "代码签名政策",
+    "signingIntro": "CubeCraft 计划使用 SignPath Foundation 为 Windows 发布版本进行代码签名。此安排尚未生效：当前构建并未通过 SignPath 签名。",
+    "signingAttribution": "免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 提供。",
+    "signingRoles": "团队角色——提交者、审阅者和批准者：s-ccy。",
+    "signingPrivacy": "隐私：除非用户或安装、操作本程序的人明确要求，本程序不会将任何信息传输到其他网络系统。",
+    "sourceLink": "GitHub 仓库",
+    "creditsTitle": "开发者与项目致谢",
+    "credits": "CubeCraft 的作者是 s-ccy。感谢所列开源项目的维护者、贡献者和魔方社区。",
+    "noticesTitle": "第三方声明",
+    "noticesIntro": "展开项目可阅读原始许可和版权声明。法律文本保留英文原文。此列表涵盖主要直接使用的库和工具；原生平台组件及其他间接依赖另有声明和许可要求。",
+    "noticeLink": "许可与版权声明",
+    "noticeLabel": "{{library}}：许可与版权声明",
+    "backDashboard": "返回主面板",
+    "solverNote": "求解器比较两阶段、最优解、层先、CFOP 与 Roux 搜索。人类解法的各阶段使用搜索生成的转动。只有已完成的最优解搜索保证 HTM 最短；耗时搜索可以取消。"
+  },
+  "privacy": {
+    "title": "隐私政策",
+    "updated": "最后更新：{{date}}",
+    "intro": "本政策说明 CubeCraft 处理哪些信息以及如何处理。本政策适用于应用的所有版本：网站，以及 Windows、macOS、Linux 和 Android 应用。简而言之，CubeCraft 不收集个人信息。",
+    "contents": "目录",
+    "linksTitle": "相关链接",
+    "issuesLink": "通过 GitHub Issues 联系作者",
+    "githubPrivacyLink": "GitHub 通用隐私声明",
+    "backAbout": "返回“关于”",
+    "sections": [
+      {
+        "id": "summary",
+        "title": "要点概览",
+        "items": [
+          "CubeCraft 不收集、出售或分享个人信息。",
+          "没有账号、登录、广告、分析、跟踪或 Cookie。",
+          "相机是可选功能，只用于读取魔方的颜色。相机捕获的任何内容都不会保存到磁盘或发送到任何地方。",
+          "你的设置只保存在你自己的设备上。"
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "我们收集的信息",
+        "paragraphs": [
+          "没有。CubeCraft 没有自己的服务器，应用也不会把关于你或你使用方式的信息发送给作者或任何人。它不包含分析、崩溃报告、广告或跟踪代码，也不会设置 Cookie。",
+          "当语言设置为自动时，应用会在你的设备上读取浏览器的首选语言，以选择界面语言。该信息不会被记录或发送。"
+        ]
+      },
+      {
+        "id": "camera",
+        "title": "相机使用",
+        "paragraphs": [
+          "相机只用于“求解器”中可选的相机输入，以读取实体魔方的颜色。其他页面都不会使用相机。"
+        ],
+        "items": [
+          "只有在你打开相机输入并启动后，相机才会开始工作。浏览器或操作系统会先请求权限，你可以拒绝。不使用相机时，手动输入始终可用。",
+          "只请求视频。应用绝不会请求麦克风或音频访问权限。",
+          "实时预览显示在你的屏幕上并在你的设备上处理。捕获一个面时，应用只读取该单帧画面一次，仅保留九个平均颜色和一个亮度值，并立即丢弃该画面。",
+          "不会将任何照片、视频或画面保存到磁盘、保存在浏览器存储中，或通过网络发送。",
+          "检测到的颜色只保存在内存中，供你检查和修正；离开或重新加载页面时即被丢弃。",
+          "确认结果、关闭相机面板或离开页面时，相机会关闭。",
+          "为了填充相机选择列表，应用会询问设备有哪些可用相机。该列表只用于选择列表，不会被保存。",
+          "你可以随时在浏览器或设备设置中撤销相机权限。"
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "保存在你设备上的信息",
+        "paragraphs": [
+          "CubeCraft 会把你的偏好设置保存在浏览器的本地存储（或桌面版、Android 应用内的对应存储）中，以便下次打开时保留。这些数据留在你的设备上，绝不会被传输。"
+        ],
+        "items": [
+          "主题、动画速度和语言。",
+          "魔方外观设置，包括自定义颜色、图案、面文字、面绘图，以及你为各面选择的图片。",
+          "你选择的面图片会在你的设备上读取、缩放并裁剪为 256 × 256 像素，然后作为设置的一部分保存。原始文件不会被保留，重新编码还会移除相机信息或位置等嵌入的元数据（EXIF）。",
+          "你在求解器中绘制或扫描的魔方状态及找到的解法不会被保存，重新加载或关闭应用后即消失。",
+          "要删除已存储的数据，可在“设置”中使用“重置魔方显示”（这会删除所有已保存的魔方显示设置，包括绘图和图片），在“设置”中移除单个图片或绘图，或在浏览器设置中清除此网站的数据。对于桌面版或 Android 应用，清除应用存储或卸载应用会删除这些数据。"
+        ]
+      },
+      {
+        "id": "network",
+        "title": "网络连接",
+        "items": [
+          "应用完全在你的设备上运行。课程、演示、求解器和相机识别都无需发送任何数据。",
+          "网页版托管在 GitHub Pages 上。与任何网站一样，浏览器下载应用时，GitHub 会收到 IP 地址等标准技术信息。这受 GitHub 的隐私声明约束，而非 CubeCraft。",
+          "从 GitHub Releases 或 GitHub Actions 下载安装程序或应用包，同样由 GitHub 处理。",
+          "如果你的电脑尚未安装 Microsoft WebView2 运行时，Windows 安装程序可能会下载它。",
+          "Android 应用声明了其应用框架（Capacitor）自带的标准互联网权限，但 CubeCraft 不会用它发送你的信息。",
+          "外部网站（例如 GitHub、SignPath 或开源项目）的链接会打开这些网站，它们有各自的隐私政策。"
+        ]
+      },
+      {
+        "id": "permissions",
+        "title": "设备权限",
+        "items": [
+          "相机：可选，只用于求解器中的相机输入。",
+          "文件：在“设置”中选择图片时，应用只能读取你选中的文件，无法浏览你的文件。",
+          "应用不会请求位置、通讯录、麦克风、通知或任何其他权限。"
+        ]
+      },
+      {
+        "id": "children",
+        "title": "儿童隐私",
+        "paragraphs": [
+          "CubeCraft 不会向任何人（包括儿童）收集个人信息。年龄较小的用户在允许相机访问前，应先征得家长或监护人同意。"
+        ]
+      },
+      {
+        "id": "security",
+        "title": "安全",
+        "paragraphs": [
+          "由于你的信息从不离开你的设备，其安全取决于你的设备和浏览器。任何能访问你的设备或浏览器配置文件的人，都可能看到你保存的设置和图片。源代码是公开的，任何人都可以检查应用如何处理数据。"
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "本政策的变更",
+        "paragraphs": [
+          "如果 CubeCraft 处理信息的方式发生变化，本页面会随应用一起更新，顶部的日期也会改变。完整的变更历史公开在源代码仓库中。"
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "联系方式",
+        "paragraphs": [
+          "如对本政策有任何疑问，请使用下方链接在 GitHub 仓库中提交 issue。请勿在公开的 issue 中包含个人信息。"
+        ]
+      }
+    ]
+  }
+}

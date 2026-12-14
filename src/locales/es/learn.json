@@ -1,0 +1,1664 @@
+{
+  "ui": {
+    "title": "Aprender",
+    "intro": "Un curso estructurado que va desde los conceptos básicos y un método para principiantes hasta los algoritmos de la última capa y métodos avanzados como CFOP, Roux y ZZ. Sigue las lecciones en orden o explora el método que te interese.",
+    "moduleLabel": "Módulo {{number}}",
+    "modules": {
+      "1": "Primeros pasos",
+      "2": "Notación del cubo",
+      "3": "Conceptos básicos",
+      "4": "Método de resolución para principiantes",
+      "5": "Última capa: OLL y PLL",
+      "6": "Técnicas de speedcubing",
+      "7": "Métodos de resolución alternativos",
+      "8": "Conceptos avanzados",
+      "9": "Estudios de casos guiados"
+    },
+    "moduleDescriptions": {
+      "5": "Aprende cómo OLL orienta la última capa y cómo PLL coloca sus piezas en las posiciones finales.",
+      "6": "Aprende CFOP, F2L, planificación de la cruz, anticipación y finger tricks paso a paso.",
+      "7": "Compara métodos establecidos que resuelven el cubo de formas distintas, como Roux, ZZ y Petrus.",
+      "8": "Comprende la notación y las ideas de conmutadores, conjugados, cancelaciones, rotaciones y optimización.",
+      "9": "Aplica las lecciones anteriores a casos guiados de F2L, OLL y PLL."
+    },
+    "lessonCount": "Lección {{current}} de {{total}}",
+    "progressLabel": "Progreso de la lección",
+    "previous": "Lección anterior",
+    "next": "Lección siguiente",
+    "backToLearn": "Volver a la visión general de Aprender",
+    "backToDashboard": "Volver al panel",
+    "startCourse": "Empezar el curso",
+    "demonstration": "Demostración",
+    "demoVisual": "Demostración visual",
+    "demoText": "Explicación en texto",
+    "demoViewLabel": "Elige cómo mostrar esta demostración",
+    "demoIntro": "La demostración parte de un cubo resuelto. Reproduce, pausa, avanza paso a paso por los movimientos o gira la vista.",
+    "demoCaseIntro": "Este caso se creó invirtiendo la secuencia mostrada. Reproduce los movimientos para devolver el cubo al estado resuelto.",
+    "demoMoves": "Los movimientos: <notation>{{moves}}</notation>",
+    "staticDemo": "Observa el cubo. Gira la vista para ver todas las caras.",
+    "steps": "Pasos",
+    "noSteps": "Esta demostración no tiene movimientos. Usa los controles de vista para observar el cubo.",
+    "highlightNote": "Las pegatinas resaltadas brillan para que puedas seguir esas piezas.",
+    "describe": {
+      "clockwise": "Gira la cara {{face}} en sentido horario.",
+      "counterClockwise": "Gira la cara {{face}} en sentido antihorario.",
+      "half": "Gira la cara {{face}} media vuelta."
+    },
+    "faceNames": {
+      "U": "Superior",
+      "D": "Inferior",
+      "L": "Izquierda",
+      "R": "Derecha",
+      "F": "Frontal",
+      "B": "Trasera"
+    },
+    "notFound": "Esa lección no existe. Elige una desde la visión general de Aprender."
+  },
+  "lessons": {
+    "introduction": {
+      "title": "Introducción al cubo de Rubik",
+      "summary": "Qué es el rompecabezas y cómo es el cubo estándar de 3×3×3.",
+      "sections": [
+        {
+          "heading": "Qué es",
+          "paragraphs": [
+            "El cubo de Rubik es un rompecabezas formado por cubos más pequeños que giran alrededor de un núcleo central. Cada cara es una cuadrícula de 3 por 3 de pegatinas de colores. Un cubo revuelto tiene sus colores mezclados, y el objetivo es devolver cada cara a un único color."
+          ]
+        },
+        {
+          "heading": "El cubo estándar de 3×3×3",
+          "paragraphs": [
+            "El cubo estándar tiene 26 piezas visibles y un núcleo oculto. Las 26 piezas visibles son 6 centros, 12 aristas y 8 esquinas. El núcleo mantiene unidos los centros, así que los centros nunca se mueven unos respecto a otros."
+          ]
+        },
+        {
+          "heading": "Pruébalo",
+          "paragraphs": [
+            "El cubo de abajo está resuelto. Gira la vista para observar las seis caras y luego continúa con la siguiente lección."
+          ]
+        }
+      ]
+    },
+    "faces-colours": {
+      "title": "Las seis caras y sus colores",
+      "summary": "Cada cara tiene un color fijo. Conocerlos es el primer paso para leer un cubo.",
+      "sections": [
+        {
+          "heading": "Seis caras",
+          "paragraphs": [
+            "El cubo tiene seis caras: Superior, Inferior, Izquierda, Derecha, Frontal y Trasera. Cuando el cubo está resuelto, solo la pegatina central de cada cara muestra su color."
+          ]
+        },
+        {
+          "heading": "Colores estándar en esta aplicación",
+          "paragraphs": [
+            "En esta aplicación la cara superior es blanca, la derecha es roja, la frontal es verde, la inferior es amarilla, la izquierda es naranja y la trasera es azul. Las caras opuestas son blanca y amarilla, roja y naranja, verde y azul."
+          ],
+          "items": [
+            "Blanco opuesto a amarillo",
+            "Rojo opuesto a naranja",
+            "Verde opuesto a azul"
+          ]
+        },
+        {
+          "heading": "Observa la cara blanca",
+          "paragraphs": [
+            "La demostración de abajo resalta las pegatinas blancas. Fíjate en que forman la cara superior y las aristas y esquinas que la rodean."
+          ]
+        }
+      ]
+    },
+    "pieces": {
+      "title": "Centros, aristas y esquinas",
+      "summary": "El cubo tiene tres tipos de piezas visibles, y cada tipo se mueve de una manera distinta.",
+      "sections": [
+        {
+          "heading": "Centros",
+          "paragraphs": [
+            "Cada cara tiene una pieza central de un solo color. Los centros están fijados al núcleo, así que permanecen en la misma posición relativa entre sí. Su color indica el nombre de la cara."
+          ]
+        },
+        {
+          "heading": "Aristas",
+          "paragraphs": [
+            "Una arista tiene dos pegatinas de color y se sitúa entre dos centros. Hay 12 aristas."
+          ]
+        },
+        {
+          "heading": "Esquinas",
+          "paragraphs": [
+            "Una esquina tiene tres pegatinas de color y se sitúa en una esquina del cubo. Hay 8 esquinas. Las pegatinas resaltadas de abajo son las blancas, que pertenecen tanto al centro de la cara blanca como a sus aristas y esquinas."
+          ]
+        }
+      ]
+    },
+    "piece-movement": {
+      "title": "Cómo se mueven las piezas del cubo",
+      "summary": "Un giro mueve una capa completa. Observa cómo viajan las piezas alrededor del cubo.",
+      "sections": [
+        {
+          "heading": "Un giro mueve una capa",
+          "paragraphs": [
+            "Cuando giras una cara, las cuatro piezas de esa capa se mueven juntas alrededor de la cara. El resto del cubo permanece quieto. El centro de la cara girada se mantiene en su sitio."
+          ]
+        },
+        {
+          "heading": "Observa un giro",
+          "paragraphs": [
+            "La primera demostración gira la cara superior una vez. La segunda gira la cara derecha una vez. Fíjate en qué piezas salen de la cara y cuáles llegan."
+          ]
+        }
+      ]
+    },
+    "orientation": {
+      "title": "Entender la orientación del cubo",
+      "summary": "La orientación describe hacia dónde mira una pieza y cómo se sostiene el cubo al leerlo.",
+      "sections": [
+        {
+          "heading": "Sostener el cubo",
+          "paragraphs": [
+            "La orientación tiene dos significados. El primero es cómo sostienes el cubo. Sostenlo de modo que la cara con la que trabajas quede arriba o al frente. Mantén esa elección igual durante todo un método, para que las instrucciones sigan siendo correctas."
+          ]
+        },
+        {
+          "heading": "Orientación de las piezas",
+          "paragraphs": [
+            "El segundo significado es hacia dónde mira cada pieza. Una esquina puede estar en el lugar correcto pero girada. Resolver el cubo exige que cada pieza esté en su lugar y mirando en la dirección correcta."
+          ]
+        },
+        {
+          "heading": "Gira la cara frontal",
+          "paragraphs": [
+            "La demostración de abajo gira la cara frontal. Observa cómo cambian de posición las piezas que la rodean mientras la cara gira."
+          ]
+        }
+      ]
+    },
+    "handling": {
+      "title": "Técnicas básicas de manejo y giro",
+      "summary": "Un buen agarre y giros suaves hacen que aprender sea más rápido y reducen los errores.",
+      "sections": [
+        {
+          "heading": "Agarre",
+          "paragraphs": [
+            "Sostén el cubo con las yemas de los dedos en las piezas exteriores para que el núcleo pueda girar libremente. Evita presionar con fuerza los centros, que pueden salirse de un cubo barato."
+          ]
+        },
+        {
+          "heading": "Giros",
+          "paragraphs": [
+            "Gira con un movimiento suave y corto del pulgar o del índice. Mantén los giros firmes en lugar de rápidos. La velocidad llega con la práctica."
+          ]
+        },
+        {
+          "heading": "Leer una secuencia",
+          "paragraphs": [
+            "La demostración de abajo reproduce una secuencia corta. Pausa después de cada movimiento y comprueba adónde fueron las piezas. Este hábito es lo que hace que el método se quede contigo."
+          ]
+        }
+      ]
+    },
+    "notation-letters": {
+      "title": "Notación de Singmaster: U, D, L, R, F, B",
+      "summary": "Las letras estándar nombran cada cara, de modo que un algoritmo completo se puede escribir.",
+      "sections": [
+        {
+          "heading": "Las seis letras",
+          "paragraphs": [
+            "U significa Superior (Up), D significa Inferior (Down), L significa Izquierda (Left), R significa Derecha (Right), F significa Frontal (Front) y B significa Trasera (Back). Una letra sola indica girar esa cara un cuarto de vuelta en sentido horario, visto desde la cara."
+          ],
+          "items": [
+            "U: cara superior",
+            "D: cara inferior",
+            "L: cara izquierda",
+            "R: cara derecha",
+            "F: cara frontal",
+            "B: cara trasera"
+          ]
+        },
+        {
+          "heading": "Observa cada letra",
+          "paragraphs": [
+            "Cada demostración de abajo gira una cara. Avanza por ellas y comprueba que cada letra mueve la cara que esperas."
+          ]
+        }
+      ]
+    },
+    "notation-modifiers": {
+      "title": "Movimientos prima y giros dobles",
+      "summary": "Una pequeña marca después de una letra cambia la dirección o la cantidad del giro.",
+      "sections": [
+        {
+          "heading": "Prima",
+          "paragraphs": [
+            "La marca prima, como en R', significa un cuarto de vuelta en sentido antihorario. Es lo contrario de la letra sola, así que R seguido de R' devuelve la cara a su posición inicial."
+          ]
+        },
+        {
+          "heading": "Doble",
+          "paragraphs": [
+            "Un 2 después de una letra, como en R2, significa media vuelta. La dirección no importa en una media vuelta, porque girar dos veces en cualquier sentido da el mismo resultado."
+          ]
+        },
+        {
+          "heading": "Compáralos",
+          "paragraphs": [
+            "Reproduce R' y después R2 de abajo. Compara cómo se ve cada uno con la R simple de la lección anterior."
+          ]
+        }
+      ]
+    },
+    "notation-sequences": {
+      "title": "Secuencias de movimientos y algoritmos",
+      "summary": "Los algoritmos son secuencias cortas y memorizadas que mueven unas pocas piezas y dejan el resto intacto.",
+      "sections": [
+        {
+          "heading": "Secuencias",
+          "paragraphs": [
+            "Los movimientos se escriben de izquierda a derecha y se realizan en ese orden. Los espacios separan los movimientos. Una secuencia escrita entre corchetes o con un número de repeticiones es una forma abreviada de varios movimientos."
+          ]
+        },
+        {
+          "heading": "Leer un algoritmo",
+          "paragraphs": [
+            "Lee un movimiento a la vez. Realiza el movimiento, comprueba el cubo y luego realiza el siguiente. Los algoritmos solo son útiles cuando conoces la razón de cada movimiento, así que no memorices letras sin observar el efecto."
+          ]
+        },
+        {
+          "heading": "Inverso de un algoritmo",
+          "paragraphs": [
+            "El inverso de una secuencia la deshace. Invierte el orden de los movimientos y cambia el sentido de cada uno. Por ejemplo, el inverso de R U es U' R'."
+          ]
+        },
+        {
+          "heading": "Demostraciones",
+          "paragraphs": [
+            "La primera demostración reproduce una secuencia que suele llamarse el movimiento sexy. La segunda es una inserción de esquina de la primera capa, habitual y usada más adelante en el curso."
+          ]
+        }
+      ]
+    },
+    "turn-types": {
+      "title": "Giros de cara, giros de capa y rotaciones del cubo completo",
+      "summary": "Distintos tipos de giro cambian distintas partes del cubo.",
+      "sections": [
+        {
+          "heading": "Giros de cara",
+          "paragraphs": [
+            "Un giro de cara mueve la capa exterior de un lado del cubo. Todas las notaciones de este curso son giros de cara, que es lo que puede reproducir el motor de esta aplicación."
+          ]
+        },
+        {
+          "heading": "Giros de capa",
+          "paragraphs": [
+            "Un giro de capa mueve dos capas a la vez, como la capa exterior más la central. Algunos libros los escriben con letras minúsculas o con las letras M, E y S. Los giros de capa no se animan en esta aplicación, así que léelos como la descripción de un movimiento mayor."
+          ]
+        },
+        {
+          "heading": "Rotaciones del cubo completo",
+          "paragraphs": [
+            "Una rotación del cubo completo gira todo el cubo y mantiene las piezas en las mismas posiciones relativas. Se escribe como x, y o z. Usa los controles de vista para ver el cubo desde otro ángulo en lugar de girarlo en la demostración."
+          ]
+        },
+        {
+          "heading": "Prueba los giros",
+          "paragraphs": [
+            "La primera demostración reproduce un cuarto de vuelta de la cara derecha. La segunda reproduce media vuelta de la cara superior. La tercera demuestra un cuarto de vuelta de la cara frontal y la cuarta media vuelta de la cara trasera."
+          ]
+        }
+      ]
+    },
+    "orientation-permutation": {
+      "title": "Orientación de aristas, orientación de esquinas y permutación",
+      "summary": "Cada pieza tiene un lugar y una dirección. Resolver significa fijar ambas cosas.",
+      "sections": [
+        {
+          "heading": "Permutación",
+          "paragraphs": [
+            "La permutación es qué pieza está en qué lugar. Intercambiar dos esquinas de sitio es una permutación de esquinas."
+          ]
+        },
+        {
+          "heading": "Orientación",
+          "paragraphs": [
+            "La orientación es hacia dónde mira una pieza en su lugar. Una arista puede estar en el sitio correcto pero volteada, y una esquina puede estar en el sitio correcto pero girada. Cada secuencia de giros puede cambiar la orientación de una forma específica."
+          ]
+        },
+        {
+          "heading": "Observa el ciclo",
+          "paragraphs": [
+            "La demostración de abajo reproduce una secuencia que mueve varias piezas. Pausa, encuentra una pieza que se haya movido y luego localiza adónde fue."
+          ]
+        }
+      ]
+    },
+    "centres-and-states": {
+      "title": "Coincidencia de colores de centros y reconocimiento de estados del cubo",
+      "summary": "Los centros indican qué color corresponde a cada cara, y los estados describen cuánto le falta al cubo para estar resuelto.",
+      "sections": [
+        {
+          "heading": "Coincidencia de centros",
+          "paragraphs": [
+            "Como los centros nunca se mueven unos respecto a otros, el color del centro de cada cara indica el nombre de esa cara. Un cubo resuelto tiene cada centro igual a su propia cara. Usa los centros como puntos de referencia al leer un cubo revuelto."
+          ]
+        },
+        {
+          "heading": "Reconocer un estado",
+          "paragraphs": [
+            "Un estado es la disposición completa del cubo. Muchos estados se ven distintos pero tienen la misma estructura. Por ejemplo, un cubo con una sola esquina girada no se puede obtener con un solo giro."
+          ]
+        },
+        {
+          "heading": "Observa los centros",
+          "paragraphs": [
+            "La demostración de abajo resalta el centro frontal verde. Úsala para comprobar que el centro coincide con la cara que nombra."
+          ]
+        }
+      ]
+    },
+    "layer-concept": {
+      "title": "El concepto de capa",
+      "summary": "El método para principiantes resuelve el cubo una capa a la vez, empezando por la cara blanca.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Aprende a pensar en el cubo como tres capas: la primera capa, la capa central y la última capa. Resuelve una capa por completo antes de pasar a la siguiente."
+          ]
+        },
+        {
+          "heading": "Por qué capas",
+          "paragraphs": [
+            "Una capa es un grupo de nueve pegatinas en un lado del cubo más las piezas que la tocan. Una vez resuelta una capa, los pasos siguientes pueden usar algoritmos que la mantienen resuelta."
+          ]
+        },
+        {
+          "heading": "Plan de trabajo",
+          "paragraphs": [
+            "Este curso resuelve primero la cara blanca, luego la capa central y después la cara amarilla. Las pegatinas blancas resaltadas de abajo muestran la primera capa."
+          ]
+        }
+      ]
+    },
+    "white-cross": {
+      "title": "Forma la cruz blanca",
+      "summary": "Coloca las cuatro aristas blancas alrededor del centro blanco para que coincidan con los colores laterales.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Forma un signo de más blanco en la cara blanca. Cada arista blanca debe quedar junto al centro que coincide con su otro color."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Busca aristas blancas. Cada una tiene una pegatina blanca y una segunda pegatina de un color lateral. El segundo color debe coincidir con el centro de ese lado."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Una arista blanca de la capa inferior está bien cuando su pegatina blanca mira hacia abajo y su pegatina lateral coincide con el centro que tiene debajo. Una arista en el lugar equivocado es una que debes mover."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Solo se mueven las aristas blancas en este paso. Toma cada arista desde donde esté y llévala a la cara blanca, junto a su centro correspondiente. Usa giros simples, no algoritmos, y no molestes una arista blanca que ya hayas colocado."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Este paso no usa un algoritmo fijo. Gira las caras y la capa superior para llevar cada arista a su sitio."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "La cruz es la base de todo el método. Cada paso posterior depende de que las aristas blancas estén en el lugar correcto, así que construirla primero evita correcciones repetidas."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Colocar una arista blanca con su pegatina blanca hacia el lateral. Parece terminada, pero la cruz está mal. Otro error es mover una arista ya terminada mientras traes la siguiente."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "La cara blanca muestra un signo de más y cada arista blanca coincide con el centro que tiene al lado. Las pegatinas resaltadas de abajo muestran la cruz completa."
+          ]
+        }
+      ]
+    },
+    "first-layer-corners": {
+      "title": "Completa las esquinas de la primera capa",
+      "summary": "Inserta cada esquina blanca en la primera capa usando un algoritmo que se repite.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Termina la cara blanca colocando las cuatro esquinas blancas junto a sus centros correspondientes, de modo que la primera capa quede completa."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Busca esquinas blancas en la capa inferior. Cada una tiene una pegatina blanca y dos pegatinas laterales que deben coincidir con dos centros."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Una esquina está en el lugar correcto cuando sus colores coinciden con los centros que la rodean. Una esquina que está en la capa inferior pero no en la posición correcta debe moverse con el algoritmo de abajo."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Sostén el cubo de modo que la esquina objetivo esté en la capa inferior, en la posición trasera derecha, con su pegatina blanca mirando a la derecha. Luego aplica el algoritmo. Este mueve esa esquina a la capa superior."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Aplica R' U' R U. Repítelo, girando solo la capa superior entre repeticiones, hasta que cada esquina esté en su lugar."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "El algoritmo saca una esquina de la capa inferior y la lleva a la capa superior, mientras la cruz de la cara superior se mantiene en su sitio. Repetirlo con la capa superior girada entre repeticiones llena cada hueco por turno."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Olvidar que la esquina blanca debe mirar a la derecha antes de empezar el algoritmo. Otro error es girar la capa superior más de lo que el algoritmo espera, lo que rompe la cruz."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "La cara blanca es completamente blanca y las dos pegatinas inferiores de cada lado coinciden con el centro de ese lado. Las pegatinas resaltadas de abajo muestran la primera capa terminada."
+          ]
+        }
+      ]
+    },
+    "middle-layer-edges": {
+      "title": "Resuelve las aristas de la capa central",
+      "summary": "Coloca las cuatro aristas que pertenecen a la capa central, usando un algoritmo para cada dirección.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Completa la capa central colocando las cuatro aristas que no tienen pegatina amarilla. Cada una debe quedar entre los dos centros que coinciden con ella."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Busca aristas en la capa inferior que no tengan pegatina amarilla. Son aristas de la capa central que todavía no están colocadas."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Una arista de la capa central está en la ranura correcta cuando sus dos colores coinciden con los centros de ambos lados. La cara amarilla queda abajo, así que las aristas de la capa central no deben tener amarillo."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Mueve la arista a la capa inferior, en la posición trasera, con su color mirando hacia el lado al que pertenece. Luego aplica el algoritmo de ese lado. La demostración muestra la versión del lado derecho."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Para una arista que pertenece al lado derecho, aplica D R D' R' D' B' D B. Para el lado izquierdo, usa la imagen especular de este algoritmo, con L en lugar de R y el lado izquierdo en lugar del derecho."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "El algoritmo levanta la arista a la capa central mientras mantiene la primera capa y el resto de la capa central en su sitio. Funciona porque los movimientos sobre la capa inferior quedan deshechos por los movimientos correspondientes que vienen después."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Usar el algoritmo del lado derecho para una arista del lado izquierdo, lo que la pone en la ranura equivocada. Otro error es empezar con una arista que tiene amarillo, que el algoritmo no puede colocar."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "La capa central está completa cuando cada arista central coincide con los centros de ambos lados y no quedan aristas de la capa central en la capa inferior. Las pegatinas resaltadas de abajo muestran la arista que coloca la demostración."
+          ]
+        }
+      ]
+    },
+    "yellow-cross": {
+      "title": "Forma la cruz amarilla",
+      "summary": "Crea un signo de más amarillo en la última capa, lo que prepara los pasos de la última capa.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Forma un signo de más amarillo en la cara amarilla. Las aristas todavía no necesitan coincidir con los centros de sus lados. Esto solo trata de la orientación de las aristas."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Observa las pegatinas amarillas de la cara amarilla. La forma que hacen indica qué algoritmo usar. Hay tres formas: un punto, una L y una línea."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Un punto no tiene aristas amarillas en la cara. Una L tiene dos aristas amarillas contiguas. Una línea tiene dos aristas amarillas opuestas entre sí."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Solo se mueven las aristas amarillas. Sostén el cubo de modo que la forma que ves coincida con la que necesita el algoritmo. Para un punto, aplica el algoritmo una vez. Para una L, gira la cara hasta que la L quede en la posición trasera izquierda y luego aplícalo. Para una línea, gira la cara hasta que la línea vaya de izquierda a derecha."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Aplica B R D R' D' B'. Repítelo hasta que la cara amarilla muestre un signo de más."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "El algoritmo voltea las aristas de la cara amarilla de una forma fija y deja intactas las dos primeras capas. Cada repetición cambia solo las pegatinas amarillas, así que las dos primeras capas siguen resueltas."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Girar la capa inferior en una cantidad equivocada antes del algoritmo, lo que mueve la primera capa. Otro error es mirar la cara equivocada, ya que la cara amarilla es la que queda abajo."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "La cara amarilla muestra un signo de más. Las pegatinas resaltadas de abajo muestran la cruz amarilla completa."
+          ]
+        }
+      ]
+    },
+    "last-layer-corner-orientation": {
+      "title": "Orienta las esquinas de la última capa",
+      "summary": "Gira las esquinas amarillas para que sus pegatinas amarillas miren hacia arriba.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Haz que las cuatro esquinas amarillas tengan el amarillo mirando hacia abajo, de modo que la cara amarilla sea completamente amarilla. Las esquinas todavía no necesitan estar en el lugar correcto."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Observa las cuatro esquinas de la cara amarilla. Algunas mostrarán amarillo en la cara y otras mostrarán amarillo en un lateral."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Una esquina está bien orientada cuando su pegatina amarilla mira hacia abajo. Una esquina está mal cuando su pegatina amarilla está en un lateral."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Solo cambian las cuatro esquinas amarillas. Sostén el cubo con una esquina que ya esté bien orientada en la posición delantera derecha de la cara amarilla, si existe una, o con cualquier esquina en la posición delantera derecha, y luego aplica el algoritmo."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Aplica R D R' D R D2 R'. Repítelo girando la cara amarilla entre repeticiones hasta que todas las esquinas estén orientadas."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "El algoritmo gira la esquina delantera derecha de la cara amarilla y deja intactas las aristas y las otras esquinas. Girar la cara amarilla lleva la siguiente esquina a la posición delantera derecha."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Aplicar el algoritmo a un cubo en el que ninguna esquina amarilla está bien, lo que puede empeorar la orientación. Otro error es girar la capa superior por accidente, lo que deshace la primera capa."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "La cara amarilla es completamente amarilla en cada pegatina. Las esquinas pueden seguir en lugares equivocados, lo que corresponde al siguiente paso."
+          ]
+        }
+      ]
+    },
+    "last-layer-corner-positions": {
+      "title": "Coloca las esquinas de la última capa",
+      "summary": "Mueve las esquinas amarillas a sus lugares correctos sin cambiar su orientación.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Pon cada esquina amarilla en el lugar correcto. Los colores de cada esquina deben coincidir con los dos centros que tiene al lado."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Observa las esquinas de la cara amarilla. Busca una que ya esté correcta, o esquinas que estén intercambiadas entre sí."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Una esquina está correcta cuando sus colores coinciden con los centros que tiene al lado. Algunos cubos tienen una esquina correcta y otros ninguna; en ese caso, el algoritmo se aplica una vez para crear una."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Sostén el cubo con una esquina correcta en la posición trasera izquierda de la cara amarilla. Esta esquina es la que permanece en su sitio. Aplica el algoritmo para mover las otras tres esquinas."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Aplica R' B R' F2 R B' R' F2 R2. Si las esquinas siguen mal, gira la cara amarilla y aplica el algoritmo de nuevo."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "El algoritmo intercambia tres esquinas de la cara amarilla en un ciclo, y no cambia ninguna arista ni la orientación de las esquinas. La esquina trasera izquierda permanece en su sitio, así que puedes usarla como referencia."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Sostener el cubo con la esquina equivocada en la posición trasera izquierda, de modo que el algoritmo mueva una esquina correcta. Otro error es saltarse el paso de orientación, lo que impide que el ciclo termine."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "Cada esquina coincide con los centros que tiene al lado, y todo el cubo está resuelto excepto quizá por las aristas de la última capa, que todavía puedan necesitar colocarse."
+          ]
+        }
+      ]
+    },
+    "last-layer-edge-positions": {
+      "title": "Coloca las aristas de la última capa",
+      "summary": "Termina el cubo moviendo las últimas cuatro aristas a sus lugares correctos.",
+      "sections": [
+        {
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Coloca las cuatro aristas de la cara amarilla en los lugares correctos, lo que resuelve el cubo."
+          ]
+        },
+        {
+          "heading": "Qué buscar",
+          "paragraphs": [
+            "Observa las aristas de la cara amarilla. Algunas pueden estar correctas y otras pueden estar intercambiadas entre sí."
+          ]
+        },
+        {
+          "heading": "Cómo reconocerlo",
+          "paragraphs": [
+            "Una arista está correcta cuando sus colores coinciden con el centro que tiene al lado. Si ninguna está correcta, aplica el algoritmo una vez para crear una correcta."
+          ]
+        },
+        {
+          "heading": "Piezas que mover",
+          "paragraphs": [
+            "Sostén el cubo con una arista correcta en la parte delantera de la cara amarilla. Esta arista se queda en su sitio. Aplica el algoritmo para hacer ciclar las otras tres aristas."
+          ]
+        },
+        {
+          "heading": "Algoritmo",
+          "paragraphs": [
+            "Aplica R D' R D R D R D' R' D' R2. Repítelo, girando la cara amarilla entre repeticiones, hasta que el cubo esté resuelto."
+          ]
+        },
+        {
+          "heading": "Por qué funciona",
+          "paragraphs": [
+            "El algoritmo hace ciclar tres aristas de la cara amarilla y deja la capa superior y las aristas centrales intactas. La arista delantera permanece en su sitio, así que sirve como referencia."
+          ]
+        },
+        {
+          "heading": "Errores comunes",
+          "paragraphs": [
+            "Sostener el cubo con la arista equivocada al frente, lo que hace que el algoritmo mueva una arista correcta. Otro error es olvidar que el cubo puede necesitar el algoritmo más de una vez."
+          ]
+        },
+        {
+          "heading": "Cómo saber que está completa",
+          "paragraphs": [
+            "Cada cara es de un solo color, y cada arista y cada esquina coinciden con los centros que las rodean. Has resuelto el cubo."
+          ]
+        }
+      ]
+    },
+    "oll-overview": {
+      "title": "OLL: Orientar la última capa",
+      "summary": "Haz que la cara superior sea de un solo color antes de colocar sus piezas en sus posiciones finales.",
+      "sections": [
+        {
+          "heading": "Qué hace OLL",
+          "paragraphs": [
+            "OLL significa Orientación de la última capa. Su objetivo es girar las pegatinas de la última capa para que todas miren hacia arriba y la cara superior quede de un solo color. Las piezas aún pueden estar en posiciones incorrectas, así que los colores laterales todavía no tienen que coincidir con sus centros.",
+            "La orientación describe si una pieza está girada o volteada; es distinta de la permutación, que describe dónde está esa pieza."
+          ]
+        },
+        {
+          "heading": "En qué etapa se usa",
+          "paragraphs": [
+            "En CFOP, OLL se realiza después de resolver la cruz y F2L, es decir, las dos primeras capas. Después viene PLL, que coloca las piezas de la última capa. Los métodos para principiantes suelen llegar al mismo objetivo en pasos más pequeños."
+          ]
+        },
+        {
+          "heading": "Cómo aprender OLL",
+          "paragraphs": [
+            "OLL completo tiene 57 casos. Un comienzo práctico es OLL en dos pasos: primero orienta las aristas de la última capa y luego las esquinas. Sune y Antisune son ejemplos conocidos para orientar esquinas en esta biblioteca."
+          ],
+          "items": [
+            "Reconoce el patrón de pegatinas antes de elegir un algoritmo.",
+            "Mantén la misma cara arriba mientras aprendes un caso y comprueba después que todas las pegatinas superiores miren hacia arriba.",
+            "Aprende bien un grupo pequeño antes de añadir más casos."
+          ]
+        },
+        {
+          "heading": "Precaución",
+          "paragraphs": [
+            "Que la cara superior sea de un solo color no significa que el cubo esté resuelto: los colores laterales aún pueden estar fuera de lugar. Además, patrones parecidos pueden requerir otro algoritmo o una orientación distinta."
+          ]
+        }
+      ]
+    },
+    "pll-overview": {
+      "title": "PLL: Permutar la última capa",
+      "summary": "Después de OLL, mueve las piezas orientadas de la última capa a sus posiciones correctas.",
+      "sections": [
+        {
+          "heading": "Qué hace PLL",
+          "paragraphs": [
+            "PLL significa Permutación de la última capa. Reordena las esquinas y aristas de la última capa sin cambiar su orientación. Cuando las piezas coinciden con los centros que las rodean, el cubo queda resuelto."
+          ]
+        }
+      ]
+    },
+    "oll-two-look": {
+      "title": "OLL en dos pasos: orientar en dos etapas",
+      "summary": "Divide la orientación de la última capa en un paso para las aristas y otro para las esquinas.",
+      "sections": [
+        {
+          "heading": "Por qué usar dos pasos",
+          "paragraphs": [
+            "OLL completo requiere reconocer y aprender 57 patrones. OLL en dos pasos alcanza el mismo objetivo en dos etapas manejables, para que puedas aprender el concepto antes de memorizar muchos algoritmos."
+          ]
+        },
+        {
+          "heading": "Primer paso: orientar las aristas",
+          "paragraphs": [
+            "Por ahora no te preocupes por la orientación de las esquinas. Observa solo las cuatro pegatinas de arista superiores y usa una secuencia adecuada para orientarlas todas hacia arriba. El patrón visible suele describirse como punto, L, línea o cruz."
+          ],
+          "items": [
+            "Sostén el cubo para que el punto, la L o la línea coincida con la preparación del algoritmo elegido.",
+            "Después de la secuencia, comprueba las cuatro aristas en vez de asumir que el patrón estaba bien colocado."
+          ]
+        },
+        {
+          "heading": "Segundo paso: orientar las esquinas",
+          "paragraphs": [
+            "Con las aristas orientadas, observa las pegatinas superiores de las cuatro esquinas. Elige un algoritmo de orientación que coincida con ese patrón. Sune y Antisune son ejemplos habituales; el correcto depende de cómo estén dispuestas las pegatinas."
+          ]
+        },
+        {
+          "heading": "Comprueba el resultado",
+          "paragraphs": [
+            "Cuando OLL termine, toda la cara superior tendrá un solo color. Los colores laterales aún pueden estar mezclados porque OLL cambia la orientación, no las posiciones finales. Es lo esperado: PLL coloca esas piezas después."
+          ]
+        }
+      ]
+    },
+    "pll-two-look": {
+      "title": "PLL en dos pasos: coloca las esquinas y luego las aristas",
+      "summary": "Resuelve las posiciones de la última capa en dos etapas después de orientar la cara superior.",
+      "sections": [
+        {
+          "heading": "Empieza con OLL completo",
+          "paragraphs": [
+            "Antes de PLL, todas las pegatinas de la cara superior deben mostrar el color de arriba. Si no es así, termina OLL primero. Durante PLL, el objetivo es mover las piezas sin girarlas ni voltearlas."
+          ]
+        },
+        {
+          "heading": "Primer paso: coloca las esquinas",
+          "paragraphs": [
+            "Compara los colores laterales de cada esquina con los dos centros que rodean su posición objetivo. Usa una secuencia de permutación de esquinas, aunque deban ciclar alrededor de la capa superior."
+          ],
+          "items": [
+            "Una esquina solo está en su sitio cuando sus dos colores laterales coinciden con los centros vecinos.",
+            "Gira U para alinear el caso si hace falta, pero mantén orientada la cara superior."
+          ]
+        },
+        {
+          "heading": "Segundo paso: coloca las aristas",
+          "paragraphs": [
+            "Cuando las esquinas estén colocadas, observa las cuatro aristas de la última capa y elige un ciclo o intercambio que coincida. En este curso aparecen, por ejemplo, Ua-perm y T-perm."
+          ]
+        },
+        {
+          "heading": "Cuándo detenerse",
+          "paragraphs": [
+            "Comprueba cada lado con su centro. Puede hacer falta un giro U final para alinear la capa resuelta; si un lado sigue sin coincidir, vuelve a identificar el caso en vez de repetir un algoritmo al azar."
+          ]
+        }
+      ]
+    },
+    "last-layer-recognition": {
+      "title": "Reconoce y alinea casos de la última capa",
+      "summary": "Usa las pegatinas superiores y los colores laterales para decidir si necesitas OLL, PLL o un simple giro de alineación.",
+      "sections": [
+        {
+          "heading": "Primero pregunta: orientación o posición",
+          "paragraphs": [
+            "Mira la cara superior. Si sus pegatinas no son todas del mismo color, la última capa aún no está orientada: usa OLL. Si la cara superior ya tiene un color, pero los colores laterales no coinciden con sus centros, la orientación está lista y necesitas PLL."
+          ]
+        },
+        {
+          "heading": "Observa más de una cara",
+          "paragraphs": [
+            "Gira el cubo en las manos para inspeccionar las pegatinas laterales alrededor de la última capa. Los centros no se mueven entre sí, así que son referencias fiables. Comprueba tanto las esquinas como las aristas: mirar un solo lado puede ocultar otro caso."
+          ]
+        },
+        {
+          "heading": "Alinea antes y después",
+          "paragraphs": [
+            "Un giro U, U' o U2 puede rotar el patrón de la última capa hasta la orientación que requiere un algoritmo. El mismo tipo de giro después del algoritmo puede alinear las piezas con los centros. Estos ajustes suelen llamarse AUF."
+          ],
+          "items": [
+            "No cuentes un giro U como parte del algoritmo si la notación no lo incluye.",
+            "Después de la secuencia, comprueba primero el color superior y luego los cuatro lados.",
+            "Si el resultado no parece correcto, detente y vuelve a identificar el caso antes de probar otra secuencia."
+          ]
+        }
+      ]
+    },
+    "cfop-method": {
+      "title": "CFOP: cruz, F2L, OLL y PLL",
+      "summary": "Un método popular de speedcubing que construye las dos primeras capas y luego resuelve la última.",
+      "sections": [
+        {
+          "heading": "Las cuatro etapas",
+          "paragraphs": [
+            "CFOP recibe su nombre de sus etapas: cruz, primeras dos capas (F2L), orientación de la última capa (OLL) y permutación de la última capa (PLL). Amplía las ideas por capas del curso para principiantes."
+          ],
+          "items": [
+            "Cruz: resuelve cuatro aristas alrededor de un centro.",
+            "F2L: empareja cada esquina de la primera capa con su arista central correspondiente e inserta el par en una ranura.",
+            "OLL: orienta todas las piezas de la última capa.",
+            "PLL: coloca las piezas orientadas en sus posiciones resueltas."
+          ]
+        },
+        {
+          "heading": "En palabras sencillas",
+          "paragraphs": [
+            "Piensa en CFOP como cuatro puntos de control: forma una cruz, completa las dos primeras capas, orienta las pegatinas superiores y, por último, coloca las piezas superiores en su sitio. Puedes aprender y practicar cada punto por separado."
+          ]
+        },
+        {
+          "heading": "Cómo abordarlo",
+          "paragraphs": [
+            "Empieza con la cruz abajo y resuelve pares de esquina y arista en lugar de completar por separado la primera y la segunda capa. Cuando F2L sea consistente, aprende OLL y PLL en dos pasos antes de decidir si quieres memorizar los conjuntos completos."
+          ]
+        },
+        {
+          "heading": "Consejo de práctica",
+          "paragraphs": [
+            "Planifica la cruz antes de girar y busca el siguiente par mientras insertas el actual. Las soluciones precisas y con pocas pausas son una base mejor que girar lo más rápido posible."
+          ]
+        }
+      ],
+      "demos": {
+        "f2lPair": "Esta breve secuencia R/U es un ejemplo aislado de los pequeños patrones de giros que se usan al trabajar con un par de esquina y arista en F2L. No es un caso F2L completo: en una resolución real también hay que encontrar y alinear las piezas correctas.",
+        "sune": "Sune es un algoritmo OLL. Esta demostración parte de una preparación que coincide con la secuencia y vuelve al estado resuelto; muestra cómo OLL orienta la cara superior antes de que PLL coloque las piezas."
+      }
+    },
+    "roux-method": {
+      "title": "Roux: construir bloques y resolver las últimas seis aristas",
+      "summary": "Un método basado en dos bloques laterales, la resolución de esquinas y el uso eficiente de la capa central.",
+      "sections": [
+        {
+          "heading": "Las etapas principales",
+          "paragraphs": [
+            "Roux comienza construyendo un bloque de 1×2×3 en un lado y otro bloque equivalente en el lado opuesto. Después se resuelven por etapas las piezas abiertas del centro y de la última capa."
+          ],
+          "items": [
+            "Construye el primer bloque de 1×2×3 y luego el segundo en el lado opuesto.",
+            "Resuelve las esquinas de la última capa con CMLL (esquinas de la última capa).",
+            "Termina las últimas seis aristas con LSE (últimas seis aristas), usando giros U y de la capa central."
+          ]
+        },
+        {
+          "heading": "Qué diferencia a Roux",
+          "paragraphs": [
+            "Roux pone énfasis en construir bloques y puede reducir las rotaciones de todo el cubo. Sus etapas finales usan deliberadamente la capa M, por lo que conviene practicar esos giros y seguir las aristas restantes."
+          ]
+        },
+        {
+          "heading": "En palabras sencillas",
+          "paragraphs": [
+            "Imagina construir dos pequeñas paredes de 2×3 en lados opuestos del cubo y luego resolver las piezas del espacio entre ellas. Esas paredes son bloques que se construyen pieza a pieza, no capas completas."
+          ]
+        },
+        {
+          "heading": "Consejo de práctica",
+          "paragraphs": [
+            "Aprende a construir bloques emparejando y uniendo piezas, no memorizando una única secuencia fija. Al principio, prioriza mantener intactos los bloques resueltos mientras trabajas en la siguiente etapa."
+          ]
+        }
+      ],
+      "demos": {
+        "blockBuilding": "Esta secuencia breve permite observar cómo actúa un pequeño grupo de giros. No es una preparación completa de un bloque Roux: en una resolución real, eliges giros que unen esquinas y aristas concretas sin deshacer el bloque ya construido."
+      }
+    },
+    "zz-method": {
+      "title": "ZZ: orientación de aristas y EOLine",
+      "summary": "Orienta pronto las aristas, forma una línea y continúa con bloques y la última capa.",
+      "sections": [
+        {
+          "heading": "El inicio EOLine",
+          "paragraphs": [
+            "ZZ empieza con EOLine: orienta las doce aristas y resuelve las dos aristas opuestas de la cruz para formar una línea. La orientación de una arista indica si puede llegar a su posición correcta sin tener que voltearla más adelante."
+          ]
+        },
+        {
+          "heading": "Continúa la resolución",
+          "paragraphs": [
+            "Después de EOLine, construye los bloques restantes de las dos primeras capas y resuelve la última capa. Como las aristas ya se orientaron al principio, muchas soluciones evitan voltearlas más tarde y permiten usar un conjunto de giros reducido al construir bloques."
+          ]
+        },
+        {
+          "heading": "En palabras sencillas",
+          "paragraphs": [
+            "ZZ comprueba al principio hacia dónde miran las aristas, en vez de corregir su dirección más adelante. Después de formar una línea, completas el resto de las dos primeras capas y terminas la cara superior."
+          ]
+        },
+        {
+          "heading": "Ventajas y compromisos",
+          "paragraphs": [
+            "ZZ puede permitir giros eficientes una vez terminada EOLine, pero planificar la orientación de aristas requiere práctica. Es una ruta diferente, no un atajo que sea automáticamente más rápido para todos."
+          ]
+        }
+      ],
+      "demos": {
+        "edgeOrientation": "Observa cómo una secuencia breve cambia el patrón de la última capa y luego devuelve el cubo al estado resuelto. Ilustra giros relacionados con la orientación de aristas, no una solución EOLine completa; EOLine también resuelve dos aristas opuestas de la cruz."
+      }
+    },
+    "advanced-practice": {
+      "title": "Técnicas de práctica: anticipación y giros",
+      "summary": "Mejora la fluidez combinando reconocimiento de casos, planificación y giros controlados con los dedos.",
+      "sections": [
+        {
+          "heading": "Anticipación",
+          "paragraphs": [
+            "La anticipación consiste en buscar las siguientes piezas útiles mientras terminas el paso actual. Empieza despacio: sigue un único par o objetivo siguiente en vez de intentar observar todo el cubo a la vez."
+          ]
+        },
+        {
+          "heading": "Giros eficientes",
+          "paragraphs": [
+            "Los finger tricks usan los dedos y pequeños movimientos de muñeca para ejecutar giros sin cambiar constantemente el agarre. Los giros fluidos y precisos ayudan a mantener la vista en las piezas y facilitan planificar el siguiente paso."
+          ],
+          "items": [
+            "Aprende finger tricks cómodos para los giros U, R y F más frecuentes.",
+            "Reduce las rotaciones innecesarias del cubo y las pausas.",
+            "Elige un algoritmo que puedas reconocer y ejecutar con fiabilidad, no solo uno que tenga menos movimientos."
+          ]
+        },
+        {
+          "heading": "En palabras sencillas",
+          "paragraphs": [
+            "Anticipar es como comprobar qué necesitarás después mientras terminas la tarea actual. Los finger tricks son formas cómodas de girar con los dedos en vez de parar para cambiar todo el agarre. Primero busca el control fluido; la velocidad puede llegar después."
+          ]
+        },
+        {
+          "heading": "Crea una rutina de práctica",
+          "paragraphs": [
+            "Practica una habilidad cada vez: planificar la cruz, emparejar en F2L, reconocer casos de la última capa o ejecutar un algoritmo concreto. Revisa las resoluciones lentas para encontrar pausas y aumenta la velocidad solo mientras mantengas el control."
+          ]
+        }
+      ],
+      "demos": {
+        "sexyMove": "Usa el conocido Sexy Move, R U R' U', como ejercicio de finger tricks. Concéntrate en giros fluidos y un agarre relajado; es una práctica de giros, no una resolución completa."
+      }
+    },
+    "case-study-sledgehammer": {
+      "title": "Caso práctico: Sledgehammer para un par F2L",
+      "summary": "Analiza el disparador R' F R F' y por qué su efecto depende del par y la ranura que prepares.",
+      "sections": [
+        {
+          "heading": "Reconoce la tarea",
+          "paragraphs": [
+            "Sledgehammer es una secuencia breve: R' F R F'. En F2L, un disparador como este puede ayudar a insertar o ajustar un par de esquina y arista, pero no identifica el par por ti. Primero encuentra la esquina y la arista que van juntas y la ranura donde deben ir."
+          ]
+        },
+        {
+          "heading": "Prepara y ejecuta",
+          "items": [
+            "Mantén intactos la cruz y los huecos F2L que ya hayas resuelto.",
+            "Coloca el par objetivo sobre su ranura con la orientación adecuada para el disparador.",
+            "Haz R' F R F' con giros frontales controlados y después revisa el par y la ranura."
+          ]
+        },
+        {
+          "heading": "Aprende del resultado",
+          "paragraphs": [
+            "La demostración resuelve una preparación generada a partir de la secuencia; no es una receta F2L universal. Si el par no se inserta como esperabas, comprueba la orientación del cubo y la preparación del par en vez de repetir el disparador sin pensar."
+          ]
+        }
+      ],
+      "demos": {
+        "sledgehammer": "Esta reproducción invierte Sledgehammer para crear un caso breve de práctica y luego aplica R' F R F' para resolverlo. Sigue los giros; una inserción F2L real también depende del par y la ranura que prepares."
+      }
+    },
+    "case-study-sune": {
+      "title": "Caso práctico: Sune (OLL 27)",
+      "summary": "Reconoce y orienta el patrón de esquinas de Sune después de orientar las aristas de la última capa.",
+      "sections": [
+        {
+          "heading": "Reconoce el caso",
+          "paragraphs": [
+            "Sune es el caso OLL 27 de orientación de esquinas. Se aplica cuando las pegatinas de las aristas de la última capa ya miran hacia arriba y las esquinas muestran el patrón correspondiente. Compara las cuatro esquinas y sostén el cubo con la orientación que aprendiste para el caso."
+          ]
+        },
+        {
+          "heading": "Resuélvelo",
+          "items": [
+            "Confirma que las aristas superiores estén orientadas; si no, resuelve primero ese paso.",
+            "Alinea el patrón Sune con la parte frontal y lateral que requiere el algoritmo.",
+            "Aplica R U R' U R U2 R' sin cambiar la orientación del cubo."
+          ]
+        },
+        {
+          "heading": "Comprueba el resultado",
+          "paragraphs": [
+            "Las cuatro esquinas superiores deberían mostrar ahora el color de arriba, y la cara superior tendrá un solo color. Sus colores laterales aún podrían estar fuera de lugar: eso corresponde a PLL, no es motivo para repetir Sune."
+          ]
+        }
+      ],
+      "demos": {
+        "sune": "La preparación se genera invirtiendo el algoritmo Sune mostrado. Reproduce R U R' U R U2 R' y observa cómo las pegatinas de las esquinas giran hacia el color superior; es un ejemplo controlado, no sustituye reconocer el patrón en un cubo mezclado."
+      }
+    },
+    "case-study-antisune": {
+      "title": "Caso práctico: Antisune (OLL 26)",
+      "summary": "Usa el caso de orientación en la dirección opuesta cuando coincida el patrón de pegatinas.",
+      "sections": [
+        {
+          "heading": "Reconoce el caso",
+          "paragraphs": [
+            "Antisune es OLL 26 y suele enseñarse como la contraparte de Sune en la dirección opuesta. Comprueba el patrón completo de las esquinas, no solo una pegatina visible, y asegúrate de que las aristas de la última capa ya estén orientadas."
+          ]
+        },
+        {
+          "heading": "Resuélvelo",
+          "items": [
+            "Mantén la última capa arriba y gira el cubo para ver el caso desde la orientación correcta.",
+            "Usa la secuencia Antisune: R U2 R' U' R U' R'.",
+            "Comprueba la cara superior antes de continuar."
+          ]
+        },
+        {
+          "heading": "Evita confundir el espejo",
+          "paragraphs": [
+            "Antisune está relacionado con Sune, pero no lo elijas solo porque el patrón parezca invertido desde un lado. Si no orienta todas las esquinas, vuelve a revisar el patrón completo y el ángulo desde el que sostienes el cubo."
+          ]
+        }
+      ],
+      "demos": {
+        "antisune": "Este caso generado se resuelve con R U2 R' U' R U' R'. Sigue el movimiento de las pegatinas de las esquinas; en una resolución real, confirma primero el patrón Antisune y su orientación."
+      }
+    },
+    "case-study-oll33": {
+      "title": "Caso práctico: OLL en forma de T (OLL 33)",
+      "summary": "Usa F R U R' U' F' para el patrón de última capa en forma de T correspondiente.",
+      "sections": [
+        {
+          "heading": "Lee el patrón",
+          "paragraphs": [
+            "OLL 33 suele llamarse caso en forma de T por la disposición de las pegatinas del color superior. Asegúrate de que el patrón de la última capa coincida y usa las caras laterales para orientarlo correctamente antes de empezar."
+          ]
+        },
+        {
+          "heading": "Aplica la secuencia",
+          "items": [
+            "Mantén la cara objetivo arriba y comprueba qué lado del patrón en T queda al frente.",
+            "Ejecuta F R U R' U' F' en orden.",
+            "Vuelve a revisar las pegatinas superiores; todas deberían mirar hacia arriba cuando se resuelva este caso OLL."
+          ]
+        },
+        {
+          "heading": "Por qué importa la preparación",
+          "paragraphs": [
+            "Los mismos seis movimientos pueden dar otro resultado con un patrón distinto. Si la cara superior no queda orientada, no repitas el algoritmo automáticamente: confirma el caso y la orientación frontal."
+          ]
+        }
+      ],
+      "demos": {
+        "oll33": "La demostración parte de una preparación OLL 33 generada al invertir el algoritmo y aplica F R U R' U' F'. Sigue las pegatinas del color superior mientras se orienta el patrón correspondiente."
+      }
+    },
+    "case-study-tperm": {
+      "title": "Caso práctico: T-perm (PLL)",
+      "summary": "Resuelve un patrón PLL con un intercambio de esquinas adyacentes y el intercambio de aristas correspondiente.",
+      "sections": [
+        {
+          "heading": "Comprueba la condición previa",
+          "paragraphs": [
+            "T-perm es un algoritmo PLL, así que toda la cara de la última capa debe estar orientada. Intercambia dos esquinas adyacentes y dos aristas. Compara los colores laterales con sus centros para confirmar que esas son las piezas que deben moverse."
+          ]
+        },
+        {
+          "heading": "Sostén y ejecuta",
+          "items": [
+            "Mantén el color superior arriba y gira U para alinear el patrón T-perm si hace falta.",
+            "Usa la secuencia T-perm indicada sin girar el cubo a mitad del algoritmo.",
+            "Al terminar, usa un ajuste U si la capa resuelta necesita alinearse."
+          ]
+        },
+        {
+          "heading": "Verifica",
+          "paragraphs": [
+            "La cara superior debe seguir siendo de un solo color y, después del ajuste final, las pegatinas laterales deben coincidir con sus centros. Si las esquinas y aristas no corresponden al patrón T-perm, elige otro caso PLL."
+          ]
+        }
+      ],
+      "demos": {
+        "tperm": "Esta demostración invierte T-perm para crear una permutación correspondiente y luego la resuelve con T-perm. Observa que la cara superior mantiene su orientación mientras cambian las posiciones."
+      }
+    },
+    "case-study-yperm": {
+      "title": "Caso práctico: Y-perm (PLL)",
+      "summary": "Resuelve un caso PLL con esquinas intercambiadas en diagonal y el ciclo de aristas correspondiente.",
+      "sections": [
+        {
+          "heading": "Reconoce el caso",
+          "paragraphs": [
+            "Y-perm se usa cuando la última capa orientada tiene esquinas diagonales que deben intercambiarse y el patrón de aristas también coincide con esta permutación. Revisa los cuatro lados: desde un solo ángulo, las esquinas o aristas pueden parecerse engañosamente a otro caso PLL."
+          ]
+        },
+        {
+          "heading": "Resuélvelo",
+          "items": [
+            "Confirma que la cara superior ya esté orientada.",
+            "Identifica el intercambio diagonal de esquinas y compara las posiciones de las aristas con el patrón Y-perm.",
+            "Sostén el caso en la orientación correcta y ejecuta la secuencia Y-perm."
+          ]
+        },
+        {
+          "heading": "Comprueba el resultado",
+          "paragraphs": [
+            "El color superior debe mantenerse mientras las esquinas y aristas se colocan. Gira U para alinear las caras resueltas y comprueba después cada lado con su centro."
+          ]
+        }
+      ],
+      "demos": {
+        "yperm": "El inverso de Y-perm crea el caso de esta demostración. Reproduce la secuencia y observa cómo se resuelven juntos el intercambio diagonal de esquinas y el movimiento de aristas."
+      }
+    },
+    "case-study-uaperm": {
+      "title": "Caso práctico: Ua-perm (PLL)",
+      "summary": "Cicla tres aristas de la última capa en una dirección y mantiene las esquinas en su sitio.",
+      "sections": [
+        {
+          "heading": "Reconoce el ciclo de aristas",
+          "paragraphs": [
+            "Ua-perm corresponde a un caso en que las esquinas ya están en su posición correcta y las aristas restantes forman un ciclo de tres piezas en la dirección Ua. Compara cada arista con los dos centros que debería unir; no te guíes solo por la pegatina superior."
+          ]
+        },
+        {
+          "heading": "Prepara la dirección",
+          "items": [
+            "Mantén orientada la cara superior e identifica la dirección en que deben ciclar las tres aristas.",
+            "Usa U para colocar el caso como requiere el algoritmo Ua mostrado.",
+            "Ejecuta la secuencia y comprueba que las esquinas sigan resueltas."
+          ]
+        },
+        {
+          "heading": "¿Ua o el ciclo opuesto?",
+          "paragraphs": [
+            "Ua y su contraparte en dirección opuesta ciclan el mismo tipo de tres aristas, pero en sentidos distintos. Si las aristas se alejan de sus objetivos, detente, deshaz o reinicia la demostración e identifica la dirección antes de elegir de nuevo."
+          ]
+        }
+      ],
+      "demos": {
+        "uaperm": "Este caso PLL generado contiene el ciclo de aristas que resuelve la secuencia Ua mostrada. Observa cómo las esquinas permanecen en su sitio mientras ciclan las tres aristas."
+      }
+    },
+    "case-study-jbperm": {
+      "title": "Caso práctico: Jb-perm (PLL)",
+      "summary": "Confirma un intercambio de esquinas adyacentes y un ciclo de tres aristas antes de aplicar Jb-perm.",
+      "sections": [
+        {
+          "heading": "Reconoce el patrón completo",
+          "paragraphs": [
+            "Jb-perm intercambia dos esquinas adyacentes y cicla tres aristas. Primero confirma que OLL esté completo y luego revisa todos los lados para distinguir este patrón de otras variantes J-perm y otros casos PLL."
+          ]
+        },
+        {
+          "heading": "Resuélvelo",
+          "items": [
+            "Encuentra el par de esquinas adyacentes que está intercambiado.",
+            "Sigue el ciclo de tres aristas y alinea el caso con giros U si hace falta.",
+            "Aplica la secuencia Jb-perm mostrada sin cambiar la orientación del cubo."
+          ]
+        },
+        {
+          "heading": "Verifica la permutación",
+          "paragraphs": [
+            "La cara superior debe seguir orientada mientras se resuelven el intercambio de esquinas y el ciclo de aristas. Termina con el ajuste U necesario y comprueba que cada lado sea de un solo color."
+          ]
+        }
+      ],
+      "demos": {
+        "jbperm": "El caso se genera invirtiendo Jb-perm. Reproduce el algoritmo y observa cómo el intercambio de esquinas adyacentes y el ciclo de tres aristas vuelven al estado resuelto."
+      }
+    },
+    "f2l-overview": {
+      "title": "F2L: resolver juntas las dos primeras capas",
+      "summary": "Empareja una esquina con su arista correspondiente y coloca ambas en la misma ranura.",
+      "sections": [
+        {
+          "heading": "Qué significa F2L",
+          "paragraphs": [
+            "F2L significa First Two Layers, o primeras dos capas. En vez de terminar todas las esquinas de la primera capa y después insertar las aristas centrales, resuelves una esquina y su arista correspondiente como pareja. La pareja entra en el espacio, o ranura, entre la primera y la segunda capa."
+          ]
+        },
+        {
+          "heading": "Un flujo de trabajo sencillo",
+          "items": [
+            "Resuelve la cruz y mantenla abajo.",
+            "Busca una esquina de la primera capa y la arista con sus mismos dos colores laterales.",
+            "Junta las piezas, orienta la pareja para su ranura e insértala.",
+            "Repite con las otras tres ranuras sin deshacer las parejas ya resueltas."
+          ]
+        },
+        {
+          "heading": "Por qué ayuda",
+          "paragraphs": [
+            "Emparejar las piezas combina dos pasos para principiantes en una sola etapa continua. Al principio, resuelve las parejas despacio y de forma intuitiva; la velocidad viene de reconocer dónde están las piezas y cómo pueden juntarse."
+          ]
+        },
+        {
+          "heading": "Error frecuente",
+          "paragraphs": [
+            "Una esquina y una arista pueden parecer emparejadas y, aun así, pertenecer a ranuras distintas. Compara los dos colores laterales con los centros antes de insertar y comprueba que la inserción no deshaga la cruz."
+          ]
+        }
+      ]
+    },
+    "advanced-f2l-cases": {
+      "title": "F2L avanzado: distintas preparaciones de parejas",
+      "summary": "Adapta el plan cuando las piezas están separadas, ya emparejadas o bloqueadas por una ranura resuelta.",
+      "sections": [
+        {
+          "heading": "Observa las piezas antes de girar",
+          "paragraphs": [
+            "Las parejas F2L no siempre empiezan en el mismo sitio. La esquina puede estar arriba o en una ranura inferior; su arista puede estar al lado, en la capa central o ya emparejada. Identifica ambas piezas y su ranura objetivo antes de elegir los movimientos."
+          ]
+        },
+        {
+          "heading": "Familias de casos útiles",
+          "items": [
+            "Piezas separadas: llévalas a una zona de trabajo común y luego empareja.",
+            "Piezas ya emparejadas: orienta la pareja e insértala directamente si la ranura está libre.",
+            "Una pieza en la ranura equivocada: extráela o recolócala con cuidado antes de insertar la pareja objetivo.",
+            "Casos en ranuras traseras: considera resolver atrás para mantener despejada la vista frontal de la siguiente pareja."
+          ]
+        },
+        {
+          "heading": "Elige una solución segura",
+          "paragraphs": [
+            "Muchos casos F2L tienen más de una solución válida. Prefiere una que conserve la cruz y las ranuras resueltas, evite rotaciones innecesarias y deje fácil de ver la siguiente pareja. No memorices una secuencia sin aprender también qué preparación necesita."
+          ]
+        },
+        {
+          "heading": "Progresión de práctica",
+          "paragraphs": [
+            "Primero resuelve la pareja sin cronómetro. Después busca menos pausas y giros más cómodos. Si una inserción deshace una pareja resuelta, rebobina y observa qué piezas afectaron los movimientos."
+          ]
+        }
+      ]
+    },
+    "efficient-cross": {
+      "title": "Construir la cruz eficientemente",
+      "summary": "Planifica una cruz conectada usando colores de aristas y centros antes de empezar a girar.",
+      "sections": [
+        {
+          "heading": "Qué es la cruz",
+          "paragraphs": [
+            "Una cruz son cuatro aristas colocadas correctamente alrededor de un centro. Cada arista debe coincidir tanto con el centro de la cruz como con el centro de su lado. Una cruz que parece un signo más desde arriba puede tener todavía los colores laterales desalineados."
+          ]
+        },
+        {
+          "heading": "Planifica antes del primer giro",
+          "items": [
+            "Elige el color de la cruz y localiza las cuatro aristas correspondientes.",
+            "Observa dónde está cada arista y en qué dirección está orientada.",
+            "Busca un orden de movimientos que conecte aristas sin deshacer las ya colocadas.",
+            "Intenta resolver la cruz abajo para dejar la parte superior visible para F2L."
+          ]
+        },
+        {
+          "heading": "Haz eficiente el plan",
+          "paragraphs": [
+            "Durante la inspección, sigue cómo se mueve una arista y cómo afecta a las demás. Combina movimientos compatibles y evita girar todo el cubo cuando basta con girar una cara. No existe una secuencia fija para todas las cruces: el plan depende de la mezcla."
+          ]
+        },
+        {
+          "heading": "Comprueba el trabajo",
+          "paragraphs": [
+            "Después de la cruz, compara el color lateral de cada arista con su centro. Si la pegatina del color elegido mira arriba pero el color lateral no coincide, esa arista aún no está resuelta."
+          ]
+        }
+      ]
+    },
+    "lookahead-technique": {
+      "title": "Anticipación: encuentra pronto la siguiente pareja",
+      "summary": "Usa el tiempo que tardas en terminar una pareja F2L para localizar una pareja útil para después.",
+      "sections": [
+        {
+          "heading": "Qué significa anticipar",
+          "paragraphs": [
+            "Anticipar es fijarte en qué resolverás después mientras las manos terminan el paso actual. No significa mirar todas las pegatinas ni girar más rápido. El objetivo es reducir la pausa entre una pareja y la siguiente."
+          ]
+        },
+        {
+          "heading": "Un ejercicio para empezar",
+          "items": [
+            "Gira lo bastante despacio como para seguir viendo las piezas.",
+            "Mientras insertas una pareja F2L, sigue una arista o esquina para la siguiente.",
+            "Termina la inserción actual y usa lo que observaste para empezar la próxima.",
+            "Si pierdes la pista, para y vuelve a identificar la pareja en vez de adivinar."
+          ]
+        },
+        {
+          "heading": "Crea el hábito poco a poco",
+          "paragraphs": [
+            "Empieza siguiendo un único objetivo. Con práctica, observa dónde puede aparecer su pareja después de los movimientos actuales. Girar de forma fluida y controlada da tiempo a los ojos para hacerlo."
+          ]
+        }
+      ]
+    },
+    "finger-tricks": {
+      "title": "Finger tricks y giros cómodos",
+      "summary": "Usa movimientos pequeños y repetibles de los dedos para girar caras sin cambiar constantemente el agarre.",
+      "sections": [
+        {
+          "heading": "Qué son los finger tricks",
+          "paragraphs": [
+            "Los finger tricks son formas de girar una cara con un empujón o tirón de un dedo, en vez de recolocar toda la mano alrededor del cubo. Por ejemplo, muchos cuberos usan el índice para dar un impulso a U. La técnica exacta depende del giro, el agarre y las manos de cada persona."
+          ]
+        },
+        {
+          "heading": "Practica con control",
+          "items": [
+            "Empieza con movimientos conocidos como U, R y F, manteniendo el cubo relajado en las manos.",
+            "Usa un movimiento controlado que no fuerce los dedos ni la muñeca.",
+            "Practica despacio una secuencia conocida, como el Sexy Move, antes de acelerarla.",
+            "Cambia el agarre cuando lo necesites; evitar todos los reajustes no compensa perder el control."
+          ]
+        },
+        {
+          "heading": "La velocidad viene después del control",
+          "paragraphs": [
+            "Un giro rápido que no mueve una capa correctamente o provoca una pausa no es eficiente. Primero busca movimientos precisos y fluidos; luego aumenta la velocidad sin perder el control."
+          ]
+        }
+      ]
+    },
+    "petrus-method": {
+      "title": "Petrus: construir un bloque y orientar aristas",
+      "summary": "Un método establecido que amplía un bloque pequeño y trata la orientación de aristas antes de terminar.",
+      "sections": [
+        {
+          "heading": "La idea principal",
+          "paragraphs": [
+            "Petrus es un método de construcción por bloques. Un esquema habitual empieza con un bloque de 2×2×2, lo amplía a 2×2×3, orienta las aristas restantes, completa las dos primeras capas y después resuelve la última capa."
+          ]
+        },
+        {
+          "heading": "Cómo se conectan las etapas",
+          "items": [
+            "Construye intuitivamente el bloque inicial de 2×2×2.",
+            "Añade piezas para ampliarlo a 2×2×3.",
+            "Orienta las aristas restantes antes de completar el resto de F2L.",
+            "Termina la última capa con un método adecuado."
+          ]
+        },
+        {
+          "heading": "En qué centrarse",
+          "paragraphs": [
+            "Las etapas de bloques premian la planificación y la conservación de piezas resueltas. La orientación de una arista es distinta de su posición: puede estar en el lugar correcto pero volteada. Petrus es una estructura de resolución diferente, no un algoritmo único."
+          ]
+        }
+      ]
+    },
+    "other-solving-methods": {
+      "title": "Otros métodos de resolución establecidos",
+      "summary": "Compara el método por capas y los métodos de esquinas primero con CFOP, Roux, ZZ y Petrus.",
+      "sections": [
+        {
+          "heading": "Método por capas",
+          "paragraphs": [
+            "El curso para principiantes usa un método por capas: completa una capa, luego la central y después la última. Es una forma accesible de aprender el movimiento y la notación de las piezas, aunque los métodos de speedcubing suelen combinar trabajo entre capas."
+          ]
+        },
+        {
+          "heading": "Esquinas primero (CFCE)",
+          "paragraphs": [
+            "Los métodos de esquinas primero resuelven las esquinas antes de completar las aristas. CFCE es una familia de métodos de este tipo; los detalles varían, pero la idea general es resolver las esquinas como grupo y luego terminar las aristas."
+          ]
+        },
+        {
+          "heading": "Elige un método que te convenga",
+          "paragraphs": [
+            "CFOP, Roux, ZZ, Petrus, los métodos por capas y los de esquinas primero organizan las mismas piezas de distintas maneras. Prueba los estilos de planificación y los grupos de piezas que te resulten claros. Puedes aprender más de un método sin mezclar accidentalmente sus etapas."
+          ],
+          "items": [
+            "El método por capas propone objetivos claros y secuenciales.",
+            "CFOP empareja piezas y usa etapas específicas para la última capa.",
+            "Roux y Petrus se centran en construir bloques de formas distintas.",
+            "ZZ trata pronto la orientación de aristas; los métodos de esquinas primero priorizan las esquinas."
+          ]
+        }
+      ]
+    },
+    "commutators-conjugates": {
+      "title": "Conmutadores y conjugados",
+      "summary": "Comprende dos formas útiles de estructurar secuencias y razonar sobre sus efectos.",
+      "sections": [
+        {
+          "heading": "Conmutadores",
+          "paragraphs": [
+            "Un conmutador se escribe [A, B] = A B A' B'. A y B representan secuencias de movimientos, y una prima significa ejecutar esa secuencia en orden inverso con todos los giros invertidos. La secuencia hace A, luego B, deshace A y después deshace B."
+          ],
+          "items": [
+            "Un ejemplo conocido es [R, U] = R U R' U', también llamado Sexy Move.",
+            "Los conmutadores ayudan a entender cómo interactúan las secuencias y a construir ciclos de piezas controlados.",
+            "Un conmutador no resuelve automáticamente un caso concreto; su efecto depende de A, B y del estado del cubo."
+          ]
+        },
+        {
+          "heading": "Conjugados",
+          "paragraphs": [
+            "Un conjugado tiene la forma A B A'. Piensa en A como una preparación que coloca el objetivo, B como el movimiento o secuencia que quieres aplicar allí, y A' como el paso que deshace esa preparación. El efecto de B queda aplicado en una ubicación distinta."
+          ]
+        },
+        {
+          "heading": "Cómo razonarlo",
+          "paragraphs": [
+            "Sigue qué piezas mueve A, qué hace B en la posición preparada y cómo A' devuelve las demás. Prueba la secuencia completa en un estado conocido; no supongas que un patrón familiar tendrá el efecto deseado."
+          ]
+        }
+      ],
+      "demos": {
+        "commutator": "R U R' U' es el conmutador [R, U]: haz R, haz U, deshaz R y luego deshaz U. La reproducción muestra la estructura; no se presenta como solución para todos los casos.",
+        "conjugate": "R U R' es el conjugado R U R': gira R para preparar, haz U y luego deshaz R. Sigue la preparación y su inversa; el ejemplo explica la estructura, no prescribe una resolución."
+      }
+    },
+    "move-cancellation": {
+      "title": "Cancelación de movimientos",
+      "summary": "Simplifica una secuencia combinando giros consecutivos de la misma cara y eliminando pares inversos.",
+      "sections": [
+        {
+          "heading": "Reglas básicas",
+          "paragraphs": [
+            "Un giro seguido inmediatamente de su inverso se cancela: R R' deja el cubo como estaba. Dos cuartos de vuelta en la misma dirección se combinan en media vuelta, así que R R se convierte en R2. Las mismas reglas sirven para todas las caras."
+          ]
+        },
+        {
+          "heading": "Lee la secuencia en orden",
+          "paragraphs": [
+            "Por ejemplo, R U U' R' se simplifica porque U U' se cancela; queda R R', que también se cancela. La secuencia mostrada es deliberadamente redundante para explicar la cancelación: es una identidad, no un algoritmo de resolución."
+          ]
+        },
+        {
+          "heading": "Cancela con cuidado",
+          "paragraphs": [
+            "Solo se pueden combinar directamente los giros adyacentes. En general no se pueden intercambiar libremente movimientos de caras distintas, porque cambiar el orden puede cambiar el resultado. Tras simplificar una secuencia larga, verifica que tenga el mismo efecto que la original."
+          ]
+        }
+      ],
+      "demos": {
+        "cancellation": "Esta secuencia deliberadamente redundante empieza y termina resuelta: U y U' se cancelan, y después R y R' también. Avanza paso a paso para ver los giros intermedios; es un ejemplo de notación, no un algoritmo."
+      }
+    },
+    "cube-rotations": {
+      "title": "Rotaciones del cubo y orientación",
+      "summary": "Distingue girar el cubo entero de girar una cara y observa cómo cambia el marco de referencia.",
+      "sections": [
+        {
+          "heading": "Una rotación mueve todo el cubo",
+          "paragraphs": [
+            "Un giro de cara mueve una capa. Una rotación mueve el cubo entero en las manos, por lo que las seis caras cambian de posición en tu vista. En la notación estándar, x rota como un giro R, y como U y z como F; estas letras representan rotaciones de todo el cubo, no giros de capa."
+          ]
+        },
+        {
+          "heading": "Por qué importa la orientación",
+          "paragraphs": [
+            "Después de rotar el cubo, las pegatinas y piezas no han cambiado entre sí, pero las caras que ves al frente sí. Por eso, un algoritmo escrito para una orientación puede requerir reinterpretar sus giros."
+          ]
+        },
+        {
+          "heading": "Usa las rotaciones con intención",
+          "items": [
+            "Al reconocer un caso, elige una vista cómoda antes de empezar el algoritmo.",
+            "Evita rotar a mitad de un algoritmo, salvo que sepas traducir los giros restantes.",
+            "Al comparar soluciones, distingue una rotación completa de un giro que cambia el estado del rompecabezas."
+          ]
+        }
+      ]
+    },
+    "move-efficiency": {
+      "title": "Eficiencia y recuento de movimientos",
+      "summary": "Entiende los recuentos habituales y por qué menos movimientos no siempre significa resolver más rápido.",
+      "sections": [
+        {
+          "heading": "Dos sistemas de recuento comunes",
+          "paragraphs": [
+            "En la métrica de media vuelta (HTM), un giro de cara como R, R' o R2 cuenta como un movimiento. En la métrica de cuarto de vuelta (QTM), una media vuelta como R2 cuenta como dos cuartos de vuelta. Un recuento solo es útil si se indica la métrica."
+          ]
+        },
+        {
+          "heading": "La eficiencia no es solo el recuento",
+          "paragraphs": [
+            "Una secuencia corta puede ser incómoda, exigir rotaciones adicionales o dificultar anticipar el siguiente caso. Una algo más larga puede fluir mejor para una persona. Resolver eficientemente equilibra recuento, reconocimiento, comodidad al girar y menos pausas."
+          ]
+        },
+        {
+          "heading": "Compara de forma justa",
+          "items": [
+            "Usa la misma métrica al comparar algoritmos.",
+            "Cuenta las preparaciones de forma consistente.",
+            "Practica ambas secuencias a velocidad controlada antes de decidir cuál es más rápida."
+          ]
+        }
+      ]
+    },
+    "algorithm-optimization": {
+      "title": "Optimización de algoritmos",
+      "summary": "Mejora un algoritmo solo si conserva exactamente el efecto para el caso previsto.",
+      "sections": [
+        {
+          "heading": "Qué significa optimizar",
+          "paragraphs": [
+            "Optimizar un algoritmo es encontrar una versión más sencilla o eficiente para el caso previsto. Se puede mejorar cancelando movimientos consecutivos, reduciendo cambios de agarre innecesarios o eligiendo una secuencia que resulte más fluida para tus manos."
+          ]
+        },
+        {
+          "heading": "Un proceso seguro",
+          "items": [
+            "Anota el algoritmo original y el caso que resuelve.",
+            "Cambia una sola cosa cada vez y usa cancelaciones válidas o una secuencia equivalente verificada.",
+            "Aplica ambas versiones a la misma preparación y confirma que producen el mismo resultado.",
+            "Practica lentamente la candidata y luego compara ejecución y reconocimiento."
+          ]
+        },
+        {
+          "heading": "No optimices a ciegas",
+          "paragraphs": [
+            "Reordenar giros puede cambiar el estado del cubo. Una secuencia que parece más corta no es equivalente si su efecto no se ha demostrado o comprobado. Conserva la versión fiable hasta verificar la alternativa."
+          ]
+        }
+      ]
+    },
+    "recognition-techniques": {
+      "title": "Reconocer casos de forma fiable",
+      "summary": "Usa señales visuales estables y los centros para identificar un caso antes de elegir un algoritmo.",
+      "sections": [
+        {
+          "heading": "Sigue una exploración repetible",
+          "paragraphs": [
+            "Empieza decidiendo si la última capa está orientada. Después revisa las pegatinas laterales alrededor de la capa superior y compáralas con los centros. Mira tanto las esquinas como las aristas, no solo la cara superior o un único lado."
+          ]
+        },
+        {
+          "heading": "Usa señales útiles",
+          "items": [
+            "Para OLL, céntrate en la disposición de las pegatinas del color superior.",
+            "Para PLL, observa qué esquinas y aristas están en posiciones incorrectas.",
+            "Usa un patrón lateral distintivo como pista rápida y luego confirma el resto del caso.",
+            "Usa giros U para alinear un caso conocido y ten en cuenta el AUF final."
+          ]
+        },
+        {
+          "heading": "Evita coincidencias falsas",
+          "paragraphs": [
+            "Dos casos pueden parecer iguales desde un solo ángulo. Gira la vista o el cubo y confirma los demás lados antes de empezar. Si el resultado te sorprende, detente y vuelve a identificar el caso en vez de repetir algoritmos al azar."
+          ]
+        }
+      ]
+    }
+  }
+}

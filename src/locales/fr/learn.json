@@ -1,0 +1,1664 @@
+{
+  "ui": {
+    "title": "Apprendre",
+    "intro": "Un cours structuré qui va des bases du cube et d'une méthode pour débutants aux algorithmes de dernière couche et aux approches avancées comme CFOP, Roux et ZZ. Suivez les leçons dans l'ordre ou explorez la méthode qui vous intéresse.",
+    "moduleLabel": "Module {{number}}",
+    "modules": {
+      "1": "Premiers pas",
+      "2": "Notation du cube",
+      "3": "Concepts de base",
+      "4": "Méthode de résolution pour débutants",
+      "5": "Méthodes de dernière couche : OLL et PLL",
+      "6": "Techniques de speedcubing",
+      "7": "Méthodes de résolution alternatives",
+      "8": "Concepts avancés",
+      "9": "Études de cas guidées"
+    },
+    "moduleDescriptions": {
+      "5": "Découvrez comment l'OLL oriente la dernière couche et comment la PLL place ses pièces dans leur position finale.",
+      "6": "Apprenez progressivement le CFOP, le F2L, la planification de la croix, l'anticipation et les finger tricks.",
+      "7": "Comparez des méthodes reconnues qui résolvent le cube de différentes façons, notamment Roux, ZZ et Petrus.",
+      "8": "Comprenez la notation et les principes des commutateurs, conjugués, simplifications de mouvements, rotations et optimisations.",
+      "9": "Mettez en pratique les leçons précédentes grâce à des études de cas guidées sur le F2L, l'OLL et la PLL."
+    },
+    "lessonCount": "Leçon {{current}} sur {{total}}",
+    "progressLabel": "Progression des leçons",
+    "previous": "Leçon précédente",
+    "next": "Leçon suivante",
+    "backToLearn": "Retour à l'aperçu des leçons",
+    "backToDashboard": "Retour au tableau de bord",
+    "startCourse": "Commencer le cours",
+    "demonstration": "Démonstration",
+    "demoVisual": "Démonstration visuelle",
+    "demoText": "Explication textuelle",
+    "demoViewLabel": "Choisir le mode d'affichage de cette démonstration",
+    "demoIntro": "La démonstration commence avec un cube résolu. Lancez ou mettez en pause la lecture, avancez mouvement par mouvement ou faites pivoter la vue.",
+    "demoCaseIntro": "Ce cas a été créé en inversant la séquence affichée. Lancez les mouvements pour retrouver le cube résolu.",
+    "demoMoves": "Les mouvements : <notation>{{moves}}</notation>",
+    "staticDemo": "Observez le cube. Faites pivoter la vue pour voir toutes les faces.",
+    "steps": "Étapes",
+    "noSteps": "Cette démonstration ne contient aucun mouvement. Utilisez les commandes de vue pour observer le cube.",
+    "highlightNote": "Les autocollants mis en évidence brillent afin de vous aider à suivre ces pièces.",
+    "describe": {
+      "clockwise": "Tournez la face {{face}} dans le sens horaire.",
+      "counterClockwise": "Tournez la face {{face}} dans le sens antihoraire.",
+      "half": "Tournez la face {{face}} d'un demi-tour."
+    },
+    "faceNames": {
+      "U": "Haut",
+      "D": "Bas",
+      "L": "Gauche",
+      "R": "Droite",
+      "F": "Avant",
+      "B": "Arrière"
+    },
+    "notFound": "Cette leçon n'existe pas. Choisissez-en une dans l'aperçu des leçons."
+  },
+  "lessons": {
+    "introduction": {
+      "title": "Introduction au Rubik's Cube",
+      "summary": "Découvrez le puzzle et l'apparence du cube standard 3×3×3.",
+      "sections": [
+        {
+          "heading": "De quoi s'agit-il ?",
+          "paragraphs": [
+            "Le Rubik's Cube est un puzzle composé de petits cubes qui tournent autour d'un noyau central. Chaque face est une grille de 3 par 3 autocollants colorés. Sur un cube mélangé, les couleurs sont dispersées ; le but est de ramener chaque face à une seule couleur."
+          ]
+        },
+        {
+          "heading": "Le cube standard 3×3×3",
+          "paragraphs": [
+            "Le cube standard comporte 26 pièces visibles et un noyau caché. Les 26 pièces visibles se répartissent en 6 centres, 12 arêtes et 8 coins. Le noyau maintient les centres ensemble : ils ne bougent donc jamais les uns par rapport aux autres."
+          ]
+        },
+        {
+          "heading": "À vous d'essayer",
+          "paragraphs": [
+            "Le cube ci-dessous est résolu. Faites pivoter la vue pour examiner les six faces, puis passez à la leçon suivante."
+          ]
+        }
+      ]
+    },
+    "faces-colours": {
+      "title": "Les six faces et leurs couleurs",
+      "summary": "Chaque face a une couleur fixe. Les connaître est la première étape pour lire un cube.",
+      "sections": [
+        {
+          "heading": "Six faces",
+          "paragraphs": [
+            "Le cube possède six faces : Haut, Bas, Gauche, Droite, Avant et Arrière. Lorsque le cube est résolu, seul l'autocollant central de chaque face indique sa couleur."
+          ]
+        },
+        {
+          "heading": "Couleurs standard dans cette application",
+          "paragraphs": [
+            "Dans cette application, la face Haut est blanche, Droite est rouge, Avant est verte, Bas est jaune, Gauche est orange et Arrière est bleue. Les faces opposées sont blanc et jaune, rouge et orange, vert et bleu."
+          ],
+          "items": [
+            "Le blanc est opposé au jaune",
+            "Le rouge est opposé à l'orange",
+            "Le vert est opposé au bleu"
+          ]
+        },
+        {
+          "heading": "Observez la face blanche",
+          "paragraphs": [
+            "La démonstration ci-dessous met en évidence les autocollants blancs. Remarquez qu'ils forment la face Haut ainsi que les arêtes et les coins qui l'entourent."
+          ]
+        }
+      ]
+    },
+    "pieces": {
+      "title": "Centres, arêtes et coins",
+      "summary": "Le cube comporte trois types de pièces visibles, et chacune se déplace différemment.",
+      "sections": [
+        {
+          "heading": "Centres",
+          "paragraphs": [
+            "Chaque face possède une pièce centrale d'une seule couleur. Les centres sont fixés au noyau et restent donc à la même place les uns par rapport aux autres. Leur couleur donne son nom à la face."
+          ]
+        },
+        {
+          "heading": "Arêtes",
+          "paragraphs": [
+            "Une arête porte deux autocollants colorés et se trouve entre deux centres. Le cube comporte 12 pièces d'arête."
+          ]
+        },
+        {
+          "heading": "Coins",
+          "paragraphs": [
+            "Un coin porte trois autocollants colorés et se trouve à un angle du cube. Il y a 8 coins. Les autocollants mis en évidence ci-dessous sont blancs : ils appartiennent aux arêtes et aux coins de la face blanche, ainsi qu'à son centre."
+          ]
+        }
+      ]
+    },
+    "piece-movement": {
+      "title": "Déplacement des pièces du cube",
+      "summary": "Une rotation déplace une couche entière. Observez le trajet des pièces autour du cube.",
+      "sections": [
+        {
+          "heading": "Une rotation déplace une couche",
+          "paragraphs": [
+            "Lorsque vous tournez une face, les quatre pièces de cette couche se déplacent ensemble autour de la face. Le reste du cube ne bouge pas. Le centre de la face tournée reste en place."
+          ]
+        },
+        {
+          "heading": "Observez une rotation",
+          "paragraphs": [
+            "La première démonstration tourne une fois la face Haut. La deuxième tourne une fois la face Droite. Observez quelles pièces quittent la face et lesquelles y arrivent."
+          ]
+        }
+      ]
+    },
+    "orientation": {
+      "title": "Comprendre l'orientation du cube",
+      "summary": "L'orientation indique dans quel sens une pièce est tournée et comment tenir le cube pour lire les instructions.",
+      "sections": [
+        {
+          "heading": "Tenir le cube",
+          "paragraphs": [
+            "Le mot orientation a deux sens. Le premier concerne la façon dont vous tenez le cube. Tenez-le de sorte que la face sur laquelle vous travaillez soit en haut ou devant vous. Gardez cette position pendant toute une méthode afin que les instructions restent valables."
+          ]
+        },
+        {
+          "heading": "Orientation des pièces",
+          "paragraphs": [
+            "Le deuxième sens désigne la direction dans laquelle chaque pièce est tournée. Un coin peut se trouver à la bonne place tout en étant vrillé. Pour résoudre le cube, chaque pièce doit être à la bonne place et orientée correctement."
+          ]
+        },
+        {
+          "heading": "Tournez la face avant",
+          "paragraphs": [
+            "La démonstration ci-dessous tourne la face Avant. Observez comment les pièces qui l'entourent changent de position avec la rotation."
+          ]
+        }
+      ]
+    },
+    "handling": {
+      "title": "Prise en main et rotations de base",
+      "summary": "Une bonne prise et des rotations fluides accélèrent l'apprentissage et limitent les erreurs.",
+      "sections": [
+        {
+          "heading": "Prise en main",
+          "paragraphs": [
+            "Tenez le cube du bout des doigts sur les pièces extérieures afin que le noyau puisse tourner librement. Évitez d'appuyer fort sur les centres, qui peuvent se détacher sur un cube de mauvaise qualité."
+          ]
+        },
+        {
+          "heading": "Rotation",
+          "paragraphs": [
+            "Effectuez un mouvement court et fluide avec le pouce ou l'index. Privilégiez la régularité à la vitesse : celle-ci viendra avec l'entraînement."
+          ]
+        },
+        {
+          "heading": "Lire une séquence",
+          "paragraphs": [
+            "La démonstration ci-dessous exécute une courte séquence. Mettez-la en pause après chaque mouvement et vérifiez où sont allées les pièces. Cette habitude aide la méthode à s'ancrer."
+          ]
+        }
+      ]
+    },
+    "notation-letters": {
+      "title": "Notation Singmaster : U, D, L, R, F, B",
+      "summary": "Des lettres standard désignent chaque face et permettent d'écrire un algorithme entier.",
+      "sections": [
+        {
+          "heading": "Les six lettres",
+          "paragraphs": [
+            "U signifie Up (Haut), D Down (Bas), L Left (Gauche), R Right (Droite), F Front (Avant) et B Back (Arrière). Une lettre seule indique un quart de tour horaire de la face, vu depuis cette face."
+          ],
+          "items": [
+            "U : face Haut",
+            "D : face Bas",
+            "L : face Gauche",
+            "R : face Droite",
+            "F : face Avant",
+            "B : face Arrière"
+          ]
+        },
+        {
+          "heading": "Voir chaque lettre",
+          "paragraphs": [
+            "Chaque démonstration ci-dessous tourne une face. Avancez pas à pas et vérifiez que chaque lettre déplace la face attendue."
+          ]
+        }
+      ]
+    },
+    "notation-modifiers": {
+      "title": "Mouvements primés et doubles rotations",
+      "summary": "Un petit signe après une lettre change le sens ou l'amplitude de la rotation.",
+      "sections": [
+        {
+          "heading": "Prime",
+          "paragraphs": [
+            "Une apostrophe, comme dans R', indique un quart de tour antihoraire. C'est l'inverse de la lettre seule : effectuer R puis R' ramène la face à sa position de départ."
+          ]
+        },
+        {
+          "heading": "Double",
+          "paragraphs": [
+            "Le chiffre 2 après une lettre, comme dans R2, indique un demi-tour. Le sens n'a pas d'importance pour un demi-tour, car deux rotations dans l'un ou l'autre sens produisent le même résultat."
+          ]
+        },
+        {
+          "heading": "Comparez-les",
+          "paragraphs": [
+            "Exécutez R', puis R2 ci-dessous. Comparez leur effet à celui du mouvement R seul de la leçon précédente."
+          ]
+        }
+      ]
+    },
+    "notation-sequences": {
+      "title": "Séquences de mouvements et algorithmes",
+      "summary": "Les algorithmes sont de courtes séquences mémorisées qui déplacent quelques pièces sans toucher aux autres.",
+      "sections": [
+        {
+          "heading": "Séquences",
+          "paragraphs": [
+            "Les mouvements s'écrivent de gauche à droite et s'exécutent dans cet ordre. Les espaces les séparent. Une séquence entre parenthèses ou accompagnée d'un nombre de répétitions est une notation abrégée de plusieurs mouvements."
+          ]
+        },
+        {
+          "heading": "Lire un algorithme",
+          "paragraphs": [
+            "Lisez un mouvement à la fois. Exécutez-le, vérifiez le cube, puis passez au suivant. Un algorithme n'est utile que si vous comprenez le rôle de ses mouvements ; ne mémorisez pas les lettres sans en observer l'effet."
+          ]
+        },
+        {
+          "heading": "Inverse d'un algorithme",
+          "paragraphs": [
+            "L'inverse d'une séquence l'annule. Inversez l'ordre des mouvements et inversez chacun d'eux. Par exemple, l'inverse de R U est U' R'."
+          ]
+        },
+        {
+          "heading": "Démonstrations",
+          "paragraphs": [
+            "La première démonstration exécute une séquence souvent appelée Sexy Move. La deuxième montre une insertion courante de coin dans la première couche, utilisée plus loin dans le cours."
+          ]
+        }
+      ]
+    },
+    "turn-types": {
+      "title": "Rotations de face, de couche et du cube entier",
+      "summary": "Les différents types de rotation ne déplacent pas la même partie du cube.",
+      "sections": [
+        {
+          "heading": "Rotations de face",
+          "paragraphs": [
+            "Une rotation de face déplace la couche extérieure d'un côté du cube. Toutes les notations de ce cours désignent une rotation de face, le type de mouvement que le moteur de l'application peut exécuter. Elles constituent la base des séquences et algorithmes étudiés."
+          ]
+        },
+        {
+          "heading": "Rotations de couche",
+          "paragraphs": [
+            "Une rotation de couche déplace deux couches à la fois, par exemple la couche extérieure et celle du milieu. Certains livres les notent avec des minuscules ou avec M, E et S. Elles ne sont pas animées dans cette application : lisez-les comme la description d'un mouvement plus large."
+          ]
+        },
+        {
+          "heading": "Rotations du cube entier",
+          "paragraphs": [
+            "Une rotation du cube entier fait pivoter tout le cube sans modifier la position relative de ses pièces. Elle se note x, y ou z. Pour voir le cube sous un autre angle, utilisez les commandes de vue plutôt que de le faire tourner dans la démonstration."
+          ]
+        },
+        {
+          "heading": "Essayez les rotations",
+          "paragraphs": [
+            "La première démonstration effectue un quart de tour de la face Droite. La deuxième fait un demi-tour de la face Haut. La troisième montre un quart de tour de la face Avant et la quatrième, un demi-tour de la face Arrière."
+          ]
+        }
+      ]
+    },
+    "orientation-permutation": {
+      "title": "Orientation des arêtes et des coins, et permutation",
+      "summary": "Chaque pièce a une place et une orientation. Résoudre le cube consiste à corriger les deux.",
+      "sections": [
+        {
+          "heading": "Permutation",
+          "paragraphs": [
+            "La permutation indique quelle pièce occupe quelle place. Déplacer deux coins l'un autour de l'autre constitue une permutation de coins."
+          ]
+        },
+        {
+          "heading": "Orientation",
+          "paragraphs": [
+            "L'orientation indique dans quel sens une pièce est tournée à sa place. Une arête peut être à la bonne place mais retournée ; un coin peut être bien placé mais vrillé. Chaque séquence de rotations peut modifier l'orientation d'une manière précise."
+          ]
+        },
+        {
+          "heading": "Observez le cycle",
+          "paragraphs": [
+            "La démonstration ci-dessous exécute une séquence qui déplace plusieurs pièces. Mettez-la en pause et suivez une pièce déplacée pour trouver sa nouvelle place."
+          ]
+        }
+      ]
+    },
+    "centres-and-states": {
+      "title": "Couleurs des centres et états du cube",
+      "summary": "Les centres indiquent la couleur de chaque face ; l'état décrit à quel point le cube est éloigné de la résolution.",
+      "sections": [
+        {
+          "heading": "Faire correspondre les centres",
+          "paragraphs": [
+            "Comme les centres ne se déplacent jamais les uns par rapport aux autres, la couleur du centre désigne la face. Sur un cube résolu, chaque centre correspond à sa face. Utilisez les centres comme repères pour examiner un cube mélangé."
+          ]
+        },
+        {
+          "heading": "Reconnaître un état",
+          "paragraphs": [
+            "Un état correspond à la disposition complète du cube. Plusieurs états paraissent différents tout en ayant la même structure. Par exemple, un cube dont un seul coin est vrillé ne peut pas être obtenu par une rotation."
+          ]
+        },
+        {
+          "heading": "Observez les centres",
+          "paragraphs": [
+            "La démonstration ci-dessous met en évidence le centre vert de la face Avant. Servez-vous-en pour vérifier que le centre correspond bien à la face qu'il désigne."
+          ]
+        }
+      ]
+    },
+    "layer-concept": {
+      "title": "Le principe des couches",
+      "summary": "La méthode pour débutants résout le cube couche par couche, en commençant par la face blanche.",
+      "sections": [
+        {
+          "heading": "Objectif",
+          "paragraphs": [
+            "Apprenez à voir le cube comme trois couches : la première, celle du milieu et la dernière. Résolvez entièrement une couche avant de passer à la suivante."
+          ]
+        },
+        {
+          "heading": "Pourquoi résoudre par couches ?",
+          "paragraphs": [
+            "Une couche est un groupe de neuf autocollants sur un côté du cube, ainsi que les pièces qui y sont reliées. Une fois la couche résolue, les étapes suivantes peuvent utiliser des algorithmes qui la préservent."
+          ]
+        },
+        {
+          "heading": "Plan de résolution",
+          "paragraphs": [
+            "Ce cours résout d'abord la face blanche, puis la couche du milieu, puis la face jaune. Les autocollants blancs mis en évidence ci-dessous montrent la première couche."
+          ]
+        }
+      ]
+    },
+    "white-cross": {
+          "title": "Former la croix blanche",
+          "summary": "Placez les quatre arêtes blanches autour du centre blanc en les faisant correspondre aux couleurs latérales.",
+          "sections": [
+            {
+              "heading": "Objectif",
+              "paragraphs": [
+                "Formez un signe plus blanc sur la face blanche. Chaque arête blanche doit être adjacente au centre qui correspond à son autre couleur."
+              ]
+            },
+            {
+              "heading": "Que rechercher ?",
+              "paragraphs": [
+                "Repérez les arêtes blanches. Chacune porte un autocollant blanc et un second autocollant de couleur latérale. Cette deuxième couleur doit correspondre au centre du côté concerné."
+              ]
+            },
+            {
+              "heading": "Comment la reconnaître ?",
+              "paragraphs": [
+                "Une arête blanche de la couche inférieure est bien placée si son autocollant blanc regarde vers le bas et si son autocollant latéral correspond au centre situé en dessous. Une arête mal placée doit être déplacée."
+              ]
+            },
+            {
+              "heading": "Pièces à déplacer",
+              "paragraphs": [
+                "Seules les arêtes blanches sont déplacées à cette étape. Prenez chaque arête où qu'elle se trouve et amenez-la sur la face blanche, à côté du centre correspondant. Utilisez des rotations simples plutôt que des algorithmes et ne déplacez pas une arête blanche déjà placée."
+              ]
+            },
+            {
+              "heading": "Algorithme",
+              "paragraphs": [
+                "Cette étape ne repose sur aucun algorithme fixe. Tournez les faces et la couche du haut pour placer chaque arête."
+              ]
+            },
+            {
+              "heading": "Pourquoi ça marche",
+              "paragraphs": [
+                "La croix est la base de toute la méthode. Toutes les étapes suivantes supposent que les arêtes blanches sont bien placées ; la construire d'abord évite d'avoir à les corriger ensuite."
+              ]
+            },
+            {
+              "heading": "Erreurs fréquentes",
+              "paragraphs": [
+                "Placer une arête blanche avec l'autocollant blanc sur le côté : la croix semble terminée, mais elle est incorrecte. On peut aussi déplacer une arête déjà placée en amenant la suivante."
+              ]
+            },
+            {
+              "heading": "Comment savoir si l'étape est terminée ?",
+              "paragraphs": [
+                "La face blanche montre un signe plus et chaque arête blanche correspond au centre adjacent. Les autocollants mis en évidence ci-dessous montrent la croix terminée."
+              ]
+            }
+          ]
+        },
+        "first-layer-corners": {
+          "title": "Terminer les coins de la première couche",
+          "summary": "Insérez chaque coin blanc dans la première couche à l'aide d'un algorithme répété.",
+          "sections": [
+            {
+              "heading": "Objectif",
+              "paragraphs": [
+                "Terminez la face blanche en plaçant les quatre coins blancs à côté de leurs centres correspondants. La première couche sera alors complète."
+              ]
+            },
+            {
+              "heading": "Que rechercher ?",
+              "paragraphs": [
+                "Repérez les coins blancs dans la couche inférieure. Chacun porte un autocollant blanc et deux autocollants latéraux qui doivent correspondre à deux centres."
+              ]
+            },
+            {
+              "heading": "Comment le reconnaître ?",
+              "paragraphs": [
+                "Un coin est à la bonne place si ses couleurs correspondent aux centres qui l'entourent. Un coin situé dans la couche inférieure mais mal placé doit être déplacé avec l'algorithme ci-dessous."
+              ]
+            },
+            {
+              "heading": "Pièces à déplacer",
+              "paragraphs": [
+                "Tenez le cube de sorte que le coin visé soit en bas, à l'arrière-droite, avec son autocollant blanc tourné vers la droite. Exécutez ensuite l'algorithme. Il amène ce coin dans la couche supérieure."
+              ]
+            },
+            {
+              "heading": "Algorithme",
+              "paragraphs": [
+                "Exécutez R' U' R U. Entre les répétitions, ne tournez que la couche supérieure. Répétez jusqu'à ce que chaque coin soit en place."
+              ]
+            },
+            {
+              "heading": "Pourquoi ça marche",
+              "paragraphs": [
+                "L'algorithme fait sortir un coin de la couche inférieure pour l'amener dans la couche supérieure, tout en préservant la croix au sommet. En tournant la couche supérieure entre les répétitions, vous pouvez remplir chaque emplacement successivement."
+              ]
+            },
+            {
+              "heading": "Erreurs fréquentes",
+              "paragraphs": [
+                "Oublier que l'autocollant blanc du coin doit être tourné vers la droite avant de commencer. Une autre erreur consiste à tourner la couche supérieure plus que prévu par l'algorithme, ce qui défait la croix."
+              ]
+            },
+            {
+              "heading": "Comment savoir si l'étape est terminée ?",
+              "paragraphs": [
+                "La face blanche est entièrement blanche et les deux autocollants du bas de chaque côté correspondent à son centre. Les autocollants mis en évidence ci-dessous montrent la première couche terminée."
+              ]
+            }
+          ]
+        },
+        "middle-layer-edges": {
+          "title": "Résoudre les arêtes de la couche du milieu",
+          "summary": "Placez les quatre arêtes de la couche du milieu avec un algorithme pour chaque direction.",
+          "sections": [
+            {
+              "heading": "Objectif",
+              "paragraphs": [
+                "Terminez la couche du milieu en plaçant les quatre arêtes sans autocollant jaune. Chacune doit se trouver entre les deux centres auxquels elle correspond."
+              ]
+            },
+            {
+              "heading": "Que rechercher ?",
+              "paragraphs": [
+                "Repérez dans la couche inférieure les arêtes sans autocollant jaune. Ce sont des arêtes du milieu qui ne sont pas encore placées."
+              ]
+            },
+            {
+              "heading": "Comment le reconnaître ?",
+              "paragraphs": [
+                "Une arête du milieu est dans le bon emplacement si ses deux couleurs correspondent aux centres situés de part et d'autre. La face jaune étant en bas, les arêtes du milieu ne doivent pas porter de jaune."
+              ]
+            },
+            {
+              "heading": "Pièces à déplacer",
+              "paragraphs": [
+                "Amenez l'arête dans la couche inférieure, à l'arrière, en tournant sa couleur vers le côté auquel elle appartient. Exécutez ensuite l'algorithme correspondant à ce côté. La démonstration montre la variante pour la droite."
+              ]
+            },
+            {
+              "heading": "Algorithme",
+              "paragraphs": [
+                "Pour une arête destinée au côté droit, exécutez D R D' R' D' B' D B. Pour le côté gauche, utilisez l'image miroir de cet algorithme, en remplaçant R par L et le côté droit par le gauche."
+              ]
+            },
+            {
+              "heading": "Pourquoi ça marche",
+              "paragraphs": [
+                "L'algorithme fait monter l'arête dans la couche du milieu tout en préservant la première couche et le reste de la couche du milieu. Les mouvements de la couche inférieure sont annulés par les mouvements correspondants qui suivent."
+              ]
+            },
+            {
+              "heading": "Erreurs fréquentes",
+              "paragraphs": [
+                "Utiliser l'algorithme de droite pour une arête destinée à gauche, ce qui la place au mauvais endroit. Autre erreur : commencer avec une arête portant du jaune, que cet algorithme ne peut pas placer."
+              ]
+            },
+            {
+              "heading": "Comment savoir si l'étape est terminée ?",
+              "paragraphs": [
+                "La couche du milieu est terminée lorsque chaque arête correspond aux centres de ses deux côtés et qu'aucune arête du milieu ne reste dans la couche inférieure. Les autocollants mis en évidence ci-dessous montrent l'arête déplacée dans la démonstration."
+              ]
+            }
+          ]
+        },
+        "yellow-cross": {
+          "title": "Former la croix jaune",
+          "summary": "Créez un signe plus jaune sur la dernière couche pour préparer les étapes finales.",
+          "sections": [
+            {
+              "heading": "Objectif",
+              "paragraphs": [
+                "Formez un signe plus jaune sur la face jaune. Les arêtes n'ont pas encore besoin de correspondre aux centres latéraux : il s'agit seulement de leur orientation."
+              ]
+            },
+            {
+              "heading": "Que rechercher ?",
+              "paragraphs": [
+                "Observez les autocollants jaunes sur la face jaune. Leur forme indique l'algorithme à utiliser. Il existe trois motifs : un point, un L et une ligne."
+              ]
+            },
+            {
+              "heading": "Comment le reconnaître ?",
+              "paragraphs": [
+                "Avec un point, aucune arête jaune n'apparaît sur la face. Un L comporte deux arêtes jaunes voisines. Une ligne en comporte deux opposées."
+              ]
+            },
+            {
+              "heading": "Pièces à déplacer",
+              "paragraphs": [
+                "Seules les arêtes jaunes sont déplacées. Tenez le cube de sorte que le motif corresponde à la position requise par l'algorithme. Pour un point, exécutez-le une fois. Pour un L, tournez la face jusqu'à ce que le L soit à l'arrière-gauche, puis exécutez-le. Pour une ligne, orientez-la de gauche à droite."
+              ]
+            },
+            {
+              "heading": "Algorithme",
+              "paragraphs": [
+                "Exécutez B R D R' D' B'. Répétez jusqu'à ce que la face jaune montre un signe plus."
+              ]
+            },
+            {
+              "heading": "Pourquoi ça marche",
+              "paragraphs": [
+                "L'algorithme retourne les arêtes de la face jaune selon un schéma fixe et laisse les deux premières couches intactes. Chaque répétition ne change que les autocollants jaunes."
+              ]
+            },
+            {
+              "heading": "Erreurs fréquentes",
+              "paragraphs": [
+                "Tourner la couche inférieure trop ou pas assez avant l'algorithme, ce qui déplace la première couche. Autre erreur : regarder la mauvaise face ; la face jaune se trouve en bas."
+              ]
+            },
+            {
+              "heading": "Comment savoir si l'étape est terminée ?",
+              "paragraphs": [
+                "La face jaune montre un signe plus. Les autocollants mis en évidence ci-dessous montrent la croix jaune terminée."
+              ]
+            }
+          ]
+        },
+    "last-layer-corner-orientation": {
+              "title": "Orienter les coins de la dernière couche",
+              "summary": "Vrillez les coins jaunes pour que leurs autocollants jaunes soient tournés vers le bas.",
+              "sections": [
+                {
+                  "heading": "Objectif",
+                  "paragraphs": [
+                    "Faites en sorte que les quatre coins jaunes présentent leur jaune vers le bas afin que la face jaune soit entièrement jaune. Il n'est pas encore nécessaire que les coins soient à la bonne place."
+                  ]
+                },
+                {
+                  "heading": "Que rechercher ?",
+                  "paragraphs": [
+                    "Observez les quatre coins de la face jaune. Certains montreront le jaune sur cette face et d'autres sur un côté."
+                  ]
+                },
+                {
+                  "heading": "Comment le reconnaître ?",
+                  "paragraphs": [
+                    "Un coin est correctement orienté lorsque son autocollant jaune est tourné vers le bas. Il est mal orienté si cet autocollant se trouve sur un côté."
+                  ]
+                },
+                {
+                  "heading": "Pièces à déplacer",
+                  "paragraphs": [
+                    "Seuls les quatre coins jaunes changent. Si un coin est déjà orienté, tenez le cube avec celui-ci à l'avant-droite de la face jaune ; sinon, placez n'importe quel coin à cet endroit, puis exécutez l'algorithme."
+                  ]
+                },
+                {
+                  "heading": "Algorithme",
+                  "paragraphs": [
+                    "Exécutez R D R' D R D2 R'. Entre les répétitions, tournez la face jaune, puis recommencez jusqu'à ce que tous les coins soient orientés."
+                  ]
+                },
+                {
+                  "heading": "Pourquoi ça marche",
+                  "paragraphs": [
+                    "L'algorithme vrille le coin avant-droit de la face jaune et laisse les arêtes et les autres coins intacts. En tournant la face jaune, le coin suivant arrive à l'avant-droite."
+                  ]
+                },
+                {
+                  "heading": "Erreurs fréquentes",
+                  "paragraphs": [
+                    "Exécuter l'algorithme alors qu'aucun coin jaune n'est correct peut aggraver l'orientation. Une autre erreur consiste à tourner la couche supérieure par inadvertance, ce qui défait la première couche."
+                  ]
+                },
+                {
+                  "heading": "Comment savoir si l'étape est terminée ?",
+                  "paragraphs": [
+                    "Tous les autocollants de la face jaune sont jaunes. Les coins peuvent encore être mal placés : leur position sera corrigée à l'étape suivante."
+                  ]
+                }
+              ]
+            },
+            "last-layer-corner-positions": {
+              "title": "Placer les coins de la dernière couche",
+              "summary": "Déplacez les coins jaunes à leur place sans modifier leur orientation.",
+              "sections": [
+                {
+                  "heading": "Objectif",
+                  "paragraphs": [
+                    "Placez chaque coin jaune au bon endroit. Ses couleurs doivent correspondre aux deux centres qui l'entourent."
+                  ]
+                },
+                {
+                  "heading": "Que rechercher ?",
+                  "paragraphs": [
+                    "Observez les coins de la face jaune. Trouvez-en un qui est déjà bien placé ou repérez les coins qui sont échangés."
+                  ]
+                },
+                {
+                  "heading": "Comment le reconnaître ?",
+                  "paragraphs": [
+                    "Un coin est bien placé si ses couleurs correspondent aux centres voisins. Certains cubes ont un coin correct ; d'autres n'en ont aucun. Dans ce dernier cas, exécutez l'algorithme une fois pour en créer un."
+                  ]
+                },
+                {
+                  "heading": "Pièces à déplacer",
+                  "paragraphs": [
+                    "Tenez le cube avec un coin correct à l'arrière-gauche de la face jaune. Ce coin restera en place. Exécutez l'algorithme pour déplacer les trois autres."
+                  ]
+                },
+                {
+                  "heading": "Algorithme",
+                  "paragraphs": [
+                    "Exécutez R' B R' F2 R B' R' F2 R2. Si les coins sont encore mal placés, tournez la face jaune et recommencez."
+                  ]
+                },
+                {
+                  "heading": "Pourquoi ça marche",
+                  "paragraphs": [
+                    "L'algorithme fait cycler trois coins de la face jaune sans modifier les arêtes ni l'orientation des coins. Le coin arrière-gauche reste en place et sert de repère."
+                  ]
+                },
+                {
+                  "heading": "Erreurs fréquentes",
+                  "paragraphs": [
+                    "Tenir le cube avec le mauvais coin à l'arrière-gauche et déplacer ainsi un coin correct. Une autre erreur consiste à omettre l'étape d'orientation, sans laquelle le cycle ne peut pas aboutir."
+                  ]
+                },
+                {
+                  "heading": "Comment savoir si l'étape est terminée ?",
+                  "paragraphs": [
+                    "Chaque coin correspond aux centres qui l'entourent. Le cube est résolu, à l'exception des arêtes de la dernière couche qui peuvent encore devoir être placées."
+                  ]
+                }
+              ]
+            },
+            "last-layer-edge-positions": {
+              "title": "Placer les arêtes de la dernière couche",
+              "summary": "Terminez le cube en plaçant correctement les quatre dernières arêtes.",
+              "sections": [
+                {
+                  "heading": "Objectif",
+                  "paragraphs": [
+                    "Placez correctement les quatre arêtes de la face jaune pour résoudre le cube."
+                  ]
+                },
+                {
+                  "heading": "Que rechercher ?",
+                  "paragraphs": [
+                    "Observez les arêtes de la face jaune. Certaines peuvent être déjà bien placées ; d'autres peuvent être échangées."
+                  ]
+                },
+                {
+                  "heading": "Comment le reconnaître ?",
+                  "paragraphs": [
+                    "Une arête est correcte si ses couleurs correspondent au centre voisin. Si aucune ne l'est, exécutez une fois l'algorithme pour en placer une correctement."
+                  ]
+                },
+                {
+                  "heading": "Pièces à déplacer",
+                  "paragraphs": [
+                    "Tenez le cube avec une arête correcte à l'avant de la face jaune. Elle restera en place. Exécutez l'algorithme pour faire cycler les trois autres arêtes."
+                  ]
+                },
+                {
+                  "heading": "Algorithme",
+                  "paragraphs": [
+                    "Exécutez R D' R D R D R D' R' D' R2. Entre les répétitions, tournez la face jaune et recommencez jusqu'à ce que le cube soit résolu."
+                  ]
+                },
+                {
+                  "heading": "Pourquoi ça marche",
+                  "paragraphs": [
+                    "L'algorithme fait cycler trois arêtes de la face jaune et laisse intactes la couche supérieure et les arêtes du milieu. L'arête avant reste en place et sert de repère."
+                  ]
+                },
+                {
+                  "heading": "Erreurs fréquentes",
+                  "paragraphs": [
+                    "Tenir le cube avec la mauvaise arête à l'avant, ce qui déplace une arête déjà correcte. Autre erreur : oublier que l'algorithme peut devoir être exécuté plusieurs fois."
+                  ]
+                },
+                {
+                  "heading": "Comment savoir si l'étape est terminée ?",
+                  "paragraphs": [
+                    "Chaque face est d'une seule couleur et chaque arête et chaque coin correspond aux centres qui l'entourent. Le cube est résolu."
+                  ]
+                }
+              ]
+            },
+            "oll-overview": {
+              "title": "OLL : orienter la dernière couche",
+              "summary": "Unifiez la couleur de la face supérieure avant de placer les pièces dans leur position finale.",
+              "sections": [
+                {
+                  "heading": "Rôle de l'OLL",
+                  "paragraphs": [
+                    "OLL signifie Orientation of the Last Layer (orientation de la dernière couche). Son objectif est de tourner tous les autocollants de cette couche vers le haut afin d'obtenir une face supérieure d'une seule couleur. Les pièces peuvent encore être mal placées : leurs couleurs latérales n'ont donc pas encore à correspondre aux centres.",
+                    "L'orientation décrit comment une pièce est vrillée ou retournée ; elle diffère de la permutation, qui indique où se trouve cette pièce."
+                  ]
+                },
+                {
+                  "heading": "Sa place dans la méthode",
+                  "paragraphs": [
+                    "En CFOP, l'OLL suit la croix et le F2L, qui résolvent les deux premières couches. La PLL vient ensuite pour placer correctement les pièces de la dernière couche. Les méthodes pour débutants atteignent souvent le même objectif en plusieurs petites étapes."
+                  ]
+                },
+                {
+                  "heading": "Apprendre l'OLL",
+                  "paragraphs": [
+                    "L'OLL complet comporte 57 cas. Pour commencer, la méthode en deux temps (2-look OLL) oriente d'abord les arêtes, puis les coins. Sune et Antisune sont des exemples familiers d'orientation des coins dans cette bibliothèque."
+                  ],
+                  "items": [
+                    "Reconnaissez le motif des autocollants avant de choisir un algorithme.",
+                    "Gardez la même face en haut pendant l'apprentissage et vérifiez ensuite que tous les autocollants du haut sont tournés vers le haut.",
+                    "Apprenez correctement un petit ensemble de cas avant d'en ajouter d'autres."
+                  ]
+                },
+                {
+                  "heading": "Attention",
+                  "paragraphs": [
+                    "Une face supérieure unicolore ne signifie pas que le cube est résolu : les couleurs latérales peuvent encore être mal placées. De plus, un motif ressemblant peut nécessiter un autre algorithme ou une orientation différente du cube."
+                  ]
+                }
+              ]
+            },
+            "pll-overview": {
+              "title": "PLL : permuter la dernière couche",
+              "summary": "Après l'OLL, placez les pièces orientées de la dernière couche à leur emplacement correspondant.",
+              "sections": [
+                {
+                  "heading": "Rôle de la PLL",
+                  "paragraphs": [
+                    "PLL signifie Permutation of the Last Layer (permutation de la dernière couche). Elle réorganise les coins et les arêtes de cette couche sans modifier leur orientation. Lorsque les pièces correspondent aux centres qui les entourent, le cube est résolu."
+                  ]
+                }
+              ]
+            },
+            "oll-two-look": {
+              "title": "OLL en deux temps : orienter en deux étapes",
+              "summary": "Décomposez l'orientation de la dernière couche en une étape pour les arêtes, puis une pour les coins.",
+              "sections": [
+                {
+                  "heading": "Pourquoi deux étapes ?",
+                  "paragraphs": [
+                    "L'OLL complet demande de reconnaître et mémoriser 57 motifs. L'OLL en deux temps atteint le même objectif en deux étapes plus accessibles, ce qui permet d'apprendre le principe avant de mémoriser un grand ensemble d'algorithmes."
+                  ]
+                },
+                {
+                  "heading": "Première étape : orienter les arêtes",
+                  "paragraphs": [
+                    "Ne vous préoccupez pas encore de l'orientation des coins. Observez uniquement les quatre autocollants d'arête de la couche supérieure et choisissez une séquence adaptée pour les tourner tous vers le haut. Le motif visible est souvent décrit comme un point, un L, une ligne ou une croix."
+                  ],
+                  "items": [
+                    "Tenez le cube de sorte que le point, le L ou la ligne corresponde à la position requise par l'algorithme choisi.",
+                    "Après la séquence, vérifiez les quatre autocollants d'arête au lieu de supposer que le motif était bien orienté."
+                  ]
+                },
+                {
+                  "heading": "Deuxième étape : orienter les coins",
+                  "paragraphs": [
+                    "Une fois les arêtes tournées vers le haut, examinez les autocollants supérieurs des quatre coins. Choisissez un algorithme d'orientation des coins adapté au motif. Sune et Antisune sont deux exemples courants ; le bon choix dépend de la disposition des autocollants."
+                  ]
+                },
+                {
+                  "heading": "Vérifiez le résultat",
+                  "paragraphs": [
+                    "Lorsque l'OLL est terminée, toute la face supérieure est d'une seule couleur. Les côtés peuvent encore être mélangés, car l'OLL modifie l'orientation et non la position finale. C'est normal : la PLL s'occupera ensuite de ces positions."
+                  ]
+                }
+              ]
+            },
+            "pll-two-look": {
+              "title": "PLL en deux temps : placer les coins, puis les arêtes",
+              "summary": "Résolvez les positions de la dernière couche en deux étapes, une fois la face supérieure orientée.",
+              "sections": [
+                {
+                  "heading": "Commencez par une OLL terminée",
+                  "paragraphs": [
+                    "Avant la PLL, tous les autocollants de la face supérieure doivent déjà montrer sa couleur. Sinon, terminez d'abord l'OLL. Pendant la PLL, déplacez les pièces sans les vriller ni les retourner."
+                  ]
+                },
+                {
+                  "heading": "Première étape : placer les coins",
+                  "paragraphs": [
+                    "Comparez les couleurs latérales de chaque coin aux deux centres voisins de son emplacement cible. Utilisez une séquence de permutation des coins pour les placer, même s'ils doivent cycler sur la face supérieure."
+                  ],
+                  "items": [
+                    "Un coin n'est bien placé que si ses deux couleurs latérales correspondent aux centres adjacents.",
+                    "Tournez U pour aligner le cas au besoin, tout en gardant la face supérieure orientée."
+                  ]
+                },
+                {
+                  "heading": "Deuxième étape : placer les arêtes",
+                  "paragraphs": [
+                    "Une fois les coins placés, examinez les quatre arêtes de la dernière couche et choisissez un cycle ou un échange qui leur correspond. Ce cours présente notamment Ua-perm et T-perm."
+                  ]
+                },
+                {
+                  "heading": "Savoir quand s'arrêter",
+                  "paragraphs": [
+                    "Vérifiez chaque côté par rapport à son centre. Un dernier mouvement U peut être nécessaire pour aligner la couche résolue. Si un côté ne correspond toujours pas, réexaminez le cas plutôt que de répéter un algorithme au hasard."
+                  ]
+                }
+              ]
+            },
+            "last-layer-recognition": {
+              "title": "Reconnaître et aligner les cas de dernière couche",
+              "summary": "Utilisez les autocollants du haut et les couleurs latérales pour déterminer s'il faut une OLL, une PLL ou une simple rotation d'alignement.",
+              "sections": [
+                {
+                  "heading": "Première question : orientation ou position ?",
+                  "paragraphs": [
+                    "Observez la face supérieure. Si ses autocollants ne sont pas tous de la même couleur, la dernière couche n'est pas encore orientée : utilisez l'OLL. Si le haut est unicolore mais que les couleurs latérales ne correspondent pas aux centres, l'orientation est terminée et les pièces doivent être permutées avec la PLL."
+                  ]
+                },
+                {
+                  "heading": "Examinez plusieurs angles",
+                  "paragraphs": [
+                    "Tournez le cube entier dans vos mains pour inspecter les autocollants latéraux autour de la couche supérieure. Les centres ne se déplacent jamais les uns par rapport aux autres : ce sont des repères fiables. Vérifiez aussi bien les coins que les arêtes ; ne regarder qu'un seul côté peut masquer un autre cas."
+                  ]
+                },
+                {
+                  "heading": "Alignez avant et après",
+                  "paragraphs": [
+                    "Un mouvement U, U' ou U2 peut faire pivoter le motif de dernière couche pour l'aligner sur l'orientation requise par un algorithme. Après celui-ci, le même type de mouvement peut aligner les pièces sur les centres. Ces ajustements sont souvent appelés AUF."
+                  ],
+                  "items": [
+                    "Ne comptez pas un mouvement U dans l'algorithme si la notation ne l'inclut pas.",
+                    "Après la séquence, vérifiez d'abord la couleur du haut, puis comparez les quatre côtés à leurs centres.",
+                    "Si le résultat semble incorrect, arrêtez-vous et identifiez à nouveau le cas avant d'essayer une autre séquence."
+                  ]
+                }
+              ]
+            },
+    "cfop-method": {
+                  "title": "CFOP : croix, F2L, OLL, PLL",
+                  "summary": "Une méthode de speedcubing très répandue qui construit les deux premières couches, puis résout la dernière.",
+                  "sections": [
+                    {
+                      "heading": "Les quatre étapes",
+                      "paragraphs": [
+                        "CFOP tire son nom de ses étapes : Cross (croix), First Two Layers (deux premières couches, F2L), Orientation of the Last Layer (orientation de la dernière couche, OLL) et Permutation of the Last Layer (permutation de la dernière couche, PLL). Cette méthode prolonge les principes de résolution par couches du cours pour débutants."
+                      ],
+                      "items": [
+                        "Croix : résoudre quatre arêtes autour d'un centre.",
+                        "F2L : associer chaque coin de la première couche à l'arête correspondante de la couche du milieu, puis insérer la paire dans un emplacement.",
+                        "OLL : orienter toutes les pièces de la dernière couche.",
+                        "PLL : placer ces pièces orientées dans leur position finale."
+                      ]
+                    },
+                    {
+                      "heading": "En termes simples",
+                      "paragraphs": [
+                        "Voyez le CFOP comme quatre étapes repères : former un signe plus, remplir les deux premières couches, tourner les autocollants du haut dans le bon sens, puis placer les pièces du haut. Vous pouvez apprendre et pratiquer chaque étape séparément."
+                      ]
+                    },
+                    {
+                      "heading": "Comment s'y prendre",
+                      "paragraphs": [
+                        "Commencez par une croix en bas, puis résolvez des paires coin-arête au lieu de terminer séparément la première couche et celle du milieu. Une fois le F2L régulier, apprenez l'OLL et la PLL en deux temps avant de décider si vous souhaitez mémoriser les ensembles complets."
+                      ]
+                    },
+                    {
+                      "heading": "Conseil d'entraînement",
+                      "paragraphs": [
+                        "Planifiez la croix avant de tourner et cherchez la paire suivante pendant l'insertion de la paire actuelle. Des résolutions précises avec peu de pauses constituent une meilleure base que de tourner aussi vite que possible."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "f2lPair": "Cette courte séquence R/U illustre isolément les petits motifs de rotation utilisés avec une paire coin-arête du F2L. Ce n'est pas un cas complet de F2L : une vraie résolution exige aussi de repérer et d'aligner les bonnes pièces.",
+                    "sune": "Sune est un algorithme OLL. Cette lecture part d'une mise en place correspondant à la séquence et revient à l'état résolu ; elle illustre comment l'OLL unifie la couleur du haut avant que la PLL ne place les pièces."
+                  }
+                },
+                "roux-method": {
+                  "title": "Roux : construire des blocs et résoudre les six dernières arêtes",
+                  "summary": "Une méthode fondée sur deux blocs latéraux, la résolution des coins et des rotations efficaces de la tranche du milieu.",
+                  "sections": [
+                    {
+                      "heading": "Les principales étapes",
+                      "paragraphs": [
+                        "Roux commence par construire un bloc 1×2×3 sur un côté, puis un bloc identique sur le côté opposé. Les pièces restantes du milieu et de la dernière couche sont ensuite résolues par étapes."
+                      ],
+                      "items": [
+                        "Construire le premier bloc 1×2×3, puis le second bloc opposé.",
+                        "Résoudre les coins de la dernière couche avec CMLL (Corners of the Last Layer).",
+                        "Terminer les six dernières arêtes avec LSE (Last Six Edges), en utilisant des mouvements U et de la tranche du milieu."
+                      ]
+                    },
+                    {
+                      "heading": "Ce qui distingue Roux",
+                      "paragraphs": [
+                        "Roux met l'accent sur la construction de blocs et peut réduire les rotations du cube entier. Les étapes suivantes utilisent volontairement la tranche M ; il est donc utile de savoir la tourner confortablement et de suivre les arêtes restantes."
+                      ]
+                    },
+                    {
+                      "heading": "En termes simples",
+                      "paragraphs": [
+                        "Imaginez que vous construisez deux petits murs 2×3 sur des côtés opposés du cube, puis que vous résolvez les pièces dans l'espace qui les sépare. Ces murs sont des blocs assemblés à partir de pièces individuelles, pas des couches complètes."
+                      ]
+                    },
+                    {
+                      "heading": "Conseil d'entraînement",
+                      "paragraphs": [
+                        "Apprenez à construire les blocs en associant et en reliant des pièces, plutôt qu'en mémorisant une séquence fixe. Au début, veillez surtout à préserver les blocs déjà résolus pendant que vous travaillez sur l'étape suivante."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "blockBuilding": "Cette courte séquence permet d'observer une série de rotations. Elle ne constitue pas une mise en place complète d'un bloc Roux : lors d'une vraie résolution, choisissez des mouvements qui relient des coins et des arêtes précis tout en préservant le bloc construit."
+                  }
+                },
+                "zz-method": {
+                  "title": "ZZ : orientation des arêtes et EOline",
+                  "summary": "Orientez les arêtes tôt, formez une ligne, puis poursuivez avec la construction de blocs et les étapes de dernière couche.",
+                  "sections": [
+                    {
+                      "heading": "Débuter par EOline",
+                      "paragraphs": [
+                        "ZZ commence par EOline : orientez les douze arêtes et résolvez les deux arêtes opposées de la croix pour former une ligne. L'orientation des arêtes consiste à leur donner le bon sens, afin de ne pas devoir les retourner plus tard."
+                      ]
+                    },
+                    {
+                      "heading": "Poursuivre la résolution",
+                      "paragraphs": [
+                        "Après EOline, construisez les blocs restants des deux premières couches, puis résolvez la dernière couche. Comme les arêtes ont été orientées au début, de nombreuses solutions évitent ensuite de les retourner et utilisent un ensemble restreint de mouvements pendant la construction des blocs."
+                      ]
+                    },
+                    {
+                      "heading": "En termes simples",
+                      "paragraphs": [
+                        "ZZ vérifie dès le début le sens des arêtes, au lieu de le corriger plus tard. Après avoir formé une ligne, remplissez le reste des deux premières couches et terminez le haut."
+                      ]
+                    },
+                    {
+                      "heading": "Compromis",
+                      "paragraphs": [
+                        "ZZ peut permettre des rotations efficaces une fois EOline terminée, mais planifier l'orientation des arêtes demande de l'entraînement. C'est une autre voie, pas un raccourci automatiquement plus rapide pour tout le monde."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "edgeOrientation": "Observez une courte séquence modifier le motif de la couche supérieure, puis rétablir le cube. Elle illustre des mouvements d'orientation des arêtes, pas une solution EOline complète : EOline résout aussi deux arêtes opposées de la croix."
+                  }
+                },
+                "advanced-practice": {
+                  "title": "Techniques d'entraînement : anticipation et rotations",
+                  "summary": "Améliorez la fluidité de vos résolutions en combinant reconnaissance des cas, planification et finger tricks maîtrisés.",
+                  "sections": [
+                    {
+                      "heading": "Anticipation",
+                      "paragraphs": [
+                        "L'anticipation consiste à chercher les prochaines pièces utiles pendant que vous terminez l'étape en cours. Commencez lentement : suivez la prochaine paire ou cible, plutôt que d'essayer d'examiner tout le cube à la fois."
+                      ]
+                    },
+                    {
+                      "heading": "Rotations efficaces",
+                      "paragraphs": [
+                        "Les finger tricks utilisent les doigts et de petits mouvements du poignet pour exécuter des rotations sans reprendre constamment la prise. Des mouvements fluides et précis préservent votre visibilité sur les pièces et facilitent l'anticipation."
+                      ],
+                      "items": [
+                        "Apprenez des finger tricks confortables pour les mouvements U, R et F courants.",
+                        "Réduisez les rotations du cube et les pauses inutiles.",
+                        "Choisissez un algorithme facile à reconnaître et à exécuter de façon fiable, pas seulement celui qui comporte le moins de mouvements."
+                      ]
+                    },
+                    {
+                      "heading": "En termes simples",
+                      "paragraphs": [
+                        "Anticiper, c'est regarder ce dont vous aurez besoin ensuite pendant que vous terminez la tâche en cours. Les finger tricks sont des façons confortables de tourner avec les doigts au lieu de reprendre toute la prise. Cherchez d'abord le contrôle et la fluidité ; la vitesse viendra ensuite."
+                      ]
+                    },
+                    {
+                      "heading": "Établir une routine d'entraînement",
+                      "paragraphs": [
+                        "Entraînez une seule compétence à la fois : planification de la croix, association des paires F2L, reconnaissance de la dernière couche ou algorithme précis. Revoyez vos résolutions lentes pour repérer les pauses, puis accélérez tout en gardant des rotations maîtrisées."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "sexyMove": "Utilisez le Sexy Move reconnu, R U R' U', comme exercice de finger tricks. Concentrez-vous sur des rotations fluides et une prise détendue : il s'agit d'un exercice de rotation, pas d'une résolution complète."
+                  }
+                },
+                "case-study-sledgehammer": {
+                  "title": "Étude de cas : Sledgehammer pour une paire F2L",
+                  "summary": "Étudiez le déclencheur R' F R F' et voyez pourquoi son effet dépend de la paire et de l'emplacement préparés.",
+                  "sections": [
+                    {
+                      "heading": "Comprendre son rôle",
+                      "paragraphs": [
+                        "Sledgehammer est une courte séquence : R' F R F'. Au F2L, un tel déclencheur peut aider à insérer ou ajuster une paire coin-arête, mais il ne repère pas la paire à votre place. Trouvez d'abord le coin et l'arête associés, ainsi que l'emplacement qui leur correspond."
+                      ]
+                    },
+                    {
+                      "heading": "Préparer et exécuter",
+                      "items": [
+                        "Préservez la croix et tous les emplacements F2L déjà terminés.",
+                        "Placez la paire visée au-dessus de son emplacement, dans l'orientation adaptée au déclencheur.",
+                        "Exécutez R' F R F' en contrôlant les rotations avant, puis examinez la paire et son emplacement."
+                      ]
+                    },
+                    {
+                      "heading": "Tirer parti du résultat",
+                      "paragraphs": [
+                        "La démonstration montre la séquence résolvant une mise en place générée ; ce n'est pas une recette universelle pour le F2L. Si la paire ne s'insère pas comme prévu, vérifiez l'orientation du cube et la mise en place au lieu de répéter le déclencheur à l'aveugle."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "sledgehammer": "Cette lecture inverse la séquence Sledgehammer pour créer un petit cas d'entraînement, puis exécute R' F R F' pour revenir à l'état résolu. Suivez les rotations ; une vraie insertion F2L dépend aussi de la paire et de l'emplacement préparés."
+                  }
+                },
+                "case-study-sune": {
+                  "title": "Étude de cas : Sune (OLL 27)",
+                  "summary": "Reconnaissez et orientez le motif de coins de Sune après avoir orienté les arêtes de la dernière couche.",
+                  "sections": [
+                    {
+                      "heading": "Reconnaître le cas",
+                      "paragraphs": [
+                        "Sune est le cas OLL 27 d'orientation des coins. Il s'applique lorsque les autocollants des arêtes de la dernière couche sont déjà tournés vers le haut et que les autocollants des coins présentent le motif Sune correspondant. Comparez les quatre coins et tenez le cube dans l'orientation apprise."
+                      ]
+                    },
+                    {
+                      "heading": "Procéder",
+                      "items": [
+                        "Vérifiez que les arêtes de la couche supérieure sont orientées ; sinon, résolvez d'abord leur orientation.",
+                        "Alignez le motif Sune avec l'avant et le côté requis par l'algorithme.",
+                        "Exécutez R U R' U R U2 R' sans changer l'orientation du cube."
+                      ]
+                    },
+                    {
+                      "heading": "Vérifier le résultat",
+                      "paragraphs": [
+                        "Les quatre coins du haut doivent maintenant montrer la couleur supérieure : toute la face est unicolore. Leurs couleurs latérales peuvent encore être mal placées ; c'est une étape PLL, pas une raison de répéter Sune."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "sune": "La mise en place est créée en inversant l'algorithme Sune affiché. Exécutez R U R' U R U2 R' et observez les autocollants des coins se tourner vers la couleur supérieure. Il s'agit d'un cas contrôlé, pas d'un substitut à la reconnaissance du motif sur un cube mélangé."
+                  }
+                },
+                "case-study-antisune": {
+                  "title": "Étude de cas : Antisune (OLL 26)",
+                  "summary": "Utilisez le cas d'orientation des coins en sens opposé lorsque son motif d'autocollants correspond.",
+                  "sections": [
+                    {
+                      "heading": "Reconnaître le cas",
+                      "paragraphs": [
+                        "Antisune est le cas OLL 26, généralement présenté comme le pendant de Sune dans le sens opposé. Examinez le motif complet des autocollants des coins, pas seulement un autocollant visible, et vérifiez que les arêtes de la dernière couche sont déjà orientées."
+                      ]
+                    },
+                    {
+                      "heading": "Procéder",
+                      "items": [
+                        "Gardez la dernière couche en haut et tournez le cube pour obtenir l'orientation de vue requise par le cas.",
+                        "Utilisez la séquence Antisune R U2 R' U' R U' R'.",
+                        "Vérifiez la face supérieure après la séquence avant de continuer."
+                      ]
+                    },
+                    {
+                      "heading": "Éviter un faux miroir",
+                      "paragraphs": [
+                        "Antisune est lié à Sune, mais ne le choisissez pas simplement parce que le motif semble inversé d'un côté. Si tous les coins ne sont pas orientés après l'algorithme, vérifiez de nouveau le motif complet et votre angle de prise."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "antisune": "Ce cas généré se résout avec R U2 R' U' R U' R'. Suivez le déplacement des autocollants des coins ; lors d'une vraie résolution, confirmez d'abord le motif Antisune et son orientation."
+                  }
+                },
+                "case-study-oll33": {
+                  "title": "Étude de cas : OLL en T (OLL 33)",
+                  "summary": "Utilisez la séquence de six mouvements F R U R' U' F' pour le motif de dernière couche en T correspondant.",
+                  "sections": [
+                    {
+                      "heading": "Lire le motif",
+                      "paragraphs": [
+                        "OLL 33 est souvent appelé le cas en T en raison de la disposition des autocollants de la couleur supérieure. Vérifiez que le motif de la couche supérieure correspond et utilisez les faces latérales pour l'orienter avant de commencer."
+                      ]
+                    },
+                    {
+                      "heading": "Exécuter la séquence",
+                      "items": [
+                        "Gardez la face cible en haut et vérifiez quel côté du motif en T regarde l'avant.",
+                        "Exécutez F R U R' U' F' dans l'ordre.",
+                        "Vérifiez de nouveau les autocollants du haut : ils doivent tous être orientés vers le haut lorsque ce cas OLL est résolu."
+                      ]
+                    },
+                    {
+                      "heading": "L'importance de la mise en place",
+                      "paragraphs": [
+                        "Les mêmes six mouvements peuvent produire un résultat différent sur un autre motif. Si le haut n'est pas entièrement orienté, ne répétez pas automatiquement l'algorithme : vérifiez d'abord le cas et l'alignement de la face avant."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "oll33": "La lecture part de la mise en place du cas OLL 33 générée par l'inverse, puis exécute F R U R' U' F'. Suivez les autocollants de la couleur supérieure pendant l'orientation du motif correspondant."
+                  }
+                },
+                "case-study-tperm": {
+                  "title": "Étude de cas : T-perm (PLL)",
+                  "summary": "Résolvez un motif PLL comprenant l'échange de coins adjacents et l'échange correspondant d'arêtes.",
+                  "sections": [
+                    {
+                      "heading": "Vérifier la condition préalable",
+                      "paragraphs": [
+                        "T-perm est un algorithme PLL : toute la dernière face doit donc déjà être orientée. Il échange deux coins adjacents et deux arêtes. Comparez les couleurs latérales à leurs centres pour confirmer que ce sont les pièces à déplacer."
+                      ]
+                    },
+                    {
+                      "heading": "Tenir le cube et exécuter",
+                      "items": [
+                        "Gardez la couleur supérieure vers le haut et tournez U pour aligner le motif T-perm si nécessaire.",
+                        "Utilisez la séquence T-perm affichée sans faire pivoter le cube en cours d'algorithme.",
+                        "Après la séquence, effectuez un dernier ajustement U si la couche résolue doit être alignée."
+                      ]
+                    },
+                    {
+                      "heading": "Vérifier",
+                      "paragraphs": [
+                        "Le haut doit rester unicolore et, après le dernier ajustement, les autocollants latéraux doivent correspondre à leurs centres. Si les coins et les arêtes ne correspondent pas au motif T-perm, choisissez un autre cas PLL."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "tperm": "Cette démonstration inverse la séquence T-perm affichée pour créer une permutation correspondante, puis la résout avec T-perm. Remarquez que la face du haut reste orientée pendant que les pièces changent de place."
+                  }
+                },
+                "case-study-yperm": {
+                  "title": "Étude de cas : Y-perm (PLL)",
+                  "summary": "Résolvez un cas PLL avec échange de coins diagonaux et cycle d'arêtes correspondant.",
+                  "sections": [
+                    {
+                      "heading": "Reconnaître le cas",
+                      "paragraphs": [
+                        "Y-perm s'utilise lorsque la dernière couche orientée présente des coins diagonaux à échanger et que le motif des arêtes correspond également à cette permutation. Examinez les quatre côtés : une seule vue peut faire ressembler les coins ou les arêtes à ceux d'un autre cas PLL."
+                      ]
+                    },
+                    {
+                      "heading": "Procéder",
+                      "items": [
+                        "Vérifiez que la face supérieure est déjà orientée.",
+                        "Repérez l'échange diagonal des coins et comparez la position des arêtes au motif Y-perm.",
+                        "Placez le cas dans la bonne orientation et exécutez la séquence Y-perm affichée."
+                      ]
+                    },
+                    {
+                      "heading": "Vérifier le résultat",
+                      "paragraphs": [
+                        "La couleur du haut doit rester inchangée tandis que les coins et les arêtes se mettent en place. Faites un mouvement U pour aligner les faces résolues, puis vérifiez chaque côté par rapport à son centre."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "yperm": "L'inverse de la séquence Y-perm affichée crée le cas présenté. Exécutez-la et observez l'échange diagonal des coins et le déplacement des arêtes se résoudre ensemble."
+                  }
+                },
+                "case-study-uaperm": {
+                  "title": "Étude de cas : Ua-perm (PLL)",
+                  "summary": "Faites cycler trois arêtes de la dernière couche dans un sens tout en gardant les coins en place.",
+                  "sections": [
+                    {
+                      "heading": "Reconnaître le cycle d'arêtes",
+                      "paragraphs": [
+                        "Ua-perm convient lorsque les coins sont déjà à leur place et que le problème restant est un cycle de trois arêtes dans le sens Ua. Comparez chaque arête aux deux centres qu'elle doit relier ; ne vous fiez pas uniquement à l'autocollant du haut."
+                      ]
+                    },
+                    {
+                      "heading": "Préparer le sens",
+                      "items": [
+                        "Gardez la face supérieure orientée et déterminez dans quel sens les trois arêtes doivent cycler.",
+                        "Utilisez U pour placer le cas dans la position requise par l'algorithme Ua affiché.",
+                        "Exécutez la séquence et vérifiez que les coins sont restés résolus."
+                      ]
+                    },
+                    {
+                      "heading": "Ua ou le cycle opposé ?",
+                      "paragraphs": [
+                        "Ua et son pendant de sens opposé font cycler les mêmes trois arêtes dans des directions différentes. Si les arêtes s'éloignent de leur cible, arrêtez-vous, annulez ou réinitialisez la démonstration, puis repérez le sens du cycle avant de choisir à nouveau."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "uaperm": "Dans ce cas PLL généré, l'algorithme Ua affiché résout le cycle d'arêtes. Observez les coins rester en place pendant que les trois arêtes cyclent."
+                  }
+                },
+                "case-study-jbperm": {
+                  "title": "Étude de cas : Jb-perm (PLL)",
+                  "summary": "Repérez un échange de coins adjacents et un cycle de trois arêtes avant d'exécuter Jb-perm.",
+                  "sections": [
+                    {
+                      "heading": "Reconnaître le motif complet",
+                      "paragraphs": [
+                        "Jb-perm échange deux coins adjacents et fait cycler trois arêtes. Vérifiez d'abord que l'OLL est terminée, puis examinez tous les côtés pour distinguer ce motif des autres cas J-perm et PLL."
+                      ]
+                    },
+                    {
+                      "heading": "Procéder",
+                      "items": [
+                        "Repérez la paire de coins adjacents qui est échangée.",
+                        "Suivez le cycle des trois arêtes et alignez le cas avec des mouvements U si nécessaire.",
+                        "Exécutez la séquence Jb-perm affichée en gardant l'orientation du cube fixe."
+                      ]
+                    },
+                    {
+                      "heading": "Vérifier la permutation",
+                      "paragraphs": [
+                        "La face supérieure doit rester orientée pendant que l'échange des coins et le cycle d'arêtes sont résolus. Terminez par un éventuel ajustement U, puis vérifiez que chaque côté est unicolore."
+                      ]
+                    }
+                  ],
+                  "demos": {
+                    "jbperm": "Le cas est créé en inversant la séquence Jb-perm affichée. Exécutez l'algorithme pour voir l'échange de coins adjacents et le cycle de trois arêtes revenir à l'état résolu."
+                  }
+                },
+                "f2l-overview": {
+                  "title": "F2L : résoudre ensemble les deux premières couches",
+                  "summary": "Associez un coin à l'arête correspondante, puis insérez-les ensemble dans le même emplacement.",
+                  "sections": [
+                    {
+                      "heading": "Signification de F2L",
+                      "paragraphs": [
+                        "F2L signifie First Two Layers (deux premières couches). Au lieu de terminer tous les coins de la première couche puis d'insérer les arêtes du milieu, vous résolvez un coin et son arête correspondante comme une paire. Celle-ci s'insère dans l'espace, ou emplacement, entre la première et la deuxième couche."
+                      ]
+                    },
+                    {
+                      "heading": "Déroulement simple",
+                      "items": [
+                        "Résolvez la croix et gardez-la en bas.",
+                        "Trouvez un coin de la première couche et l'arête portant les mêmes deux couleurs latérales.",
+                        "Rapprochez les deux pièces, orientez la paire pour son emplacement, puis insérez-la.",
+                        "Répétez l'opération pour les trois autres emplacements en protégeant les paires déjà résolues."
+                      ]
+                    },
+                    {
+                      "heading": "Pourquoi cette méthode aide",
+                      "paragraphs": [
+                        "L'association des pièces réunit deux étapes de la méthode pour débutants en une seule phase continue. Au début, résolvez les paires lentement et intuitivement ; la vitesse vient en reconnaissant où sont les pièces et comment les rapprocher."
+                      ]
+                    },
+                    {
+                      "heading": "Piège fréquent",
+                      "paragraphs": [
+                        "Un coin et une arête peuvent sembler associés tout en appartenant à des emplacements différents. Vérifiez que leurs deux couleurs latérales correspondent aux centres avant l'insertion et que celle-ci ne défait pas la croix."
+                      ]
+                    }
+                  ]
+                },
+                "advanced-f2l-cases": {
+                  "title": "F2L avancé : différentes mises en place des paires",
+                  "summary": "Adaptez votre plan lorsque les pièces sont séparées, déjà associées ou bloquées par un emplacement résolu.",
+                  "sections": [
+                    {
+                      "heading": "Examinez les pièces avant de tourner",
+                      "paragraphs": [
+                        "Les paires F2L ne commencent pas toujours au même endroit. Le coin peut se trouver dans la couche supérieure ou dans un emplacement inférieur ; son arête peut être à côté, dans la couche du milieu ou déjà associée. Repérez les deux pièces et leur emplacement cible avant de choisir vos mouvements."
+                      ]
+                    },
+                    {
+                      "heading": "Familles de cas utiles",
+                      "items": [
+                        "Pièces séparées : amenez le coin et l'arête dans la même zone de travail, puis associez-les.",
+                        "Pièces déjà associées : orientez la paire et insérez-la directement si l'emplacement est libre.",
+                        "Pièce dans le mauvais emplacement : retirez-la ou repositionnez-la avec précaution avant d'insérer la paire cible.",
+                        "Cas d'emplacement arrière : envisagez d'insérer la paire à l'arrière pour garder la vue avant libre et repérer la suivante."
+                      ]
+                    },
+                    {
+                      "heading": "Choisir une solution sûre",
+                      "paragraphs": [
+                        "De nombreux cas F2L admettent plusieurs solutions valides. Préférez une séquence qui préserve la croix et les emplacements résolus, évite les rotations inutiles du cube et laisse la paire suivante facile à repérer. Ne mémorisez pas une séquence sans apprendre aussi la mise en place qu'elle exige."
+                      ]
+                    },
+                    {
+                      "heading": "Progression de l'entraînement",
+                      "paragraphs": [
+                        "Commencez par résoudre la paire sans chronomètre. Cherchez ensuite à réduire les pauses et à tourner plus facilement. Si une insertion défait une paire résolue, revenez en arrière et examinez les pièces affectées par les mouvements."
+                      ]
+                    }
+                  ]
+                },
+                "efficient-cross": {
+                  "title": "Construire efficacement la croix",
+                  "summary": "Planifiez une croix cohérente en vous appuyant sur les couleurs des arêtes, les centres et la face cible avant de tourner.",
+                  "sections": [
+                    {
+                      "heading": "Comprendre la croix",
+                      "paragraphs": [
+                        "Une croix est formée de quatre arêtes correctement placées autour d'un centre. Chaque arête doit correspondre au centre de la face de la croix et au centre de son côté. Vue de dessus, une croix en forme de plus peut encore être incorrecte si les couleurs latérales ne sont pas alignées."
+                      ]
+                    },
+                    {
+                      "heading": "Planifier avant le premier mouvement",
+                      "items": [
+                        "Choisissez la couleur de la croix et repérez ses quatre arêtes.",
+                        "Examinez la position et l'orientation de chaque arête.",
+                        "Cherchez un ordre de mouvements qui rassemble les arêtes sans défaire celles déjà placées.",
+                        "Essayez de former la croix en bas afin de garder le haut visible pour le F2L."
+                      ]
+                    },
+                    {
+                      "heading": "Optimiser le plan",
+                      "paragraphs": [
+                        "Pendant l'inspection, suivez le déplacement d'une arête et son effet sur les autres. Combinez les mouvements compatibles et évitez de tourner tout le cube lorsqu'une rotation de face suffit. Il n'existe pas de séquence fixe pour la croix : le plan dépend du mélange."
+                      ]
+                    },
+                    {
+                      "heading": "Vérifier le résultat",
+                      "paragraphs": [
+                        "Après avoir formé la croix, comparez la couleur latérale de chaque arête à son centre. Si l'autocollant blanc (ou la couleur choisie pour la croix) est tourné vers le haut mais que sa couleur latérale ne correspond pas, l'arête n'est pas encore résolue."
+                      ]
+                    }
+                  ]
+                },
+                "lookahead-technique": {
+                  "title": "Anticipation : repérer la paire suivante à l'avance",
+                  "summary": "Profitez du temps consacré à terminer une paire F2L pour repérer la suivante.",
+                  "sections": [
+                    {
+                      "heading": "En quoi consiste l'anticipation ?",
+                      "paragraphs": [
+                        "Anticiper, c'est repérer ce que vous allez résoudre ensuite pendant que vos mains terminent l'étape en cours. Cela ne signifie ni fixer tous les autocollants ni tourner plus vite. Le but est de réduire la pause entre deux paires."
+                      ]
+                    },
+                    {
+                      "heading": "Exercice accessible aux débutants",
+                      "items": [
+                        "Tournez assez lentement pour bien voir les pièces.",
+                        "Pendant l'insertion d'une paire F2L, suivez une arête ou un coin pour la paire suivante.",
+                        "Terminez l'insertion en cours, puis servez-vous de ce que vous avez repéré pour commencer la suivante.",
+                        "Si vous perdez la pièce de vue, faites une pause et repérez-la de nouveau au lieu de deviner."
+                      ]
+                    },
+                    {
+                      "heading": "Installer progressivement l'habitude",
+                      "paragraphs": [
+                        "Commencez par suivre une seule pièce cible. Avec l'entraînement, observez où son partenaire risque d'apparaître après les mouvements en cours. Des rotations fluides et maîtrisées laissent à vos yeux le temps de faire ce travail."
+                      ]
+                    }
+                  ]
+                },
+                "finger-tricks": {
+                  "title": "Finger tricks et rotations confortables",
+                  "summary": "Utilisez de petits mouvements de doigts répétables pour tourner les faces sans reprendre constamment votre prise.",
+                  "sections": [
+                    {
+                      "heading": "Qu'est-ce qu'un finger trick ?",
+                      "paragraphs": [
+                        "Les finger tricks consistent à tourner une face avec une poussée ou une traction d'un doigt, plutôt qu'en déplaçant toute la main autour du cube. Par exemple, de nombreux cubers donnent une impulsion à U avec l'index. La technique exacte dépend du mouvement, de la prise et des mains du cuber."
+                      ]
+                    },
+                    {
+                      "heading": "S'entraîner avec précision et sans forcer",
+                      "items": [
+                        "Commencez par des mouvements familiers comme U, R et F, en tenant le cube sans le crisper.",
+                        "Choisissez un geste maîtrisé qui ne sollicite pas excessivement les doigts ni le poignet.",
+                        "Entraînez lentement une séquence connue, comme le Sexy Move, avant d'accélérer.",
+                        "Reprenez votre prise au besoin : éviter toute reprise ne vaut pas une perte de contrôle."
+                      ]
+                    },
+                    {
+                      "heading": "La vitesse vient après la maîtrise",
+                      "paragraphs": [
+                        "Une rotation rapide qui manque une couche ou provoque une pause n'est pas efficace. Privilégiez d'abord des gestes précis et fluides, puis accélérez tout en gardant la même maîtrise."
+                      ]
+                    }
+                  ]
+                },
+                "petrus-method": {
+                  "title": "Petrus : construire un bloc, puis orienter les arêtes",
+                  "summary": "Une approche reconnue qui agrandit un petit bloc et traite l'orientation des arêtes avant de terminer la résolution.",
+                  "sections": [
+                    {
+                      "heading": "Principe général",
+                      "paragraphs": [
+                        "Petrus est une méthode de construction de blocs. Un déroulement courant commence par un bloc 2×2×2, l'étend en bloc 2×2×3, oriente les arêtes restantes, termine les deux premières couches, puis résout la dernière couche."
+                      ]
+                    },
+                    {
+                      "heading": "Enchaînement des étapes",
+                      "items": [
+                        "Construisez intuitivement le bloc initial 2×2×2.",
+                        "Ajoutez des pièces pour l'étendre en bloc 2×2×3.",
+                        "Orientez les arêtes restantes avant de terminer le reste du F2L.",
+                        "Terminez la dernière couche avec une méthode adaptée."
+                      ]
+                    },
+                    {
+                      "heading": "Points à travailler",
+                      "paragraphs": [
+                        "Les étapes de construction de blocs récompensent la planification et la préservation des pièces déjà résolues. L'orientation d'une arête est distincte de sa position : elle peut être au bon endroit tout en étant retournée. Petrus est une approche de résolution, pas un algorithme unique."
+                      ]
+                    }
+                  ]
+                },
+                "other-solving-methods": {
+                  "title": "Autres méthodes de résolution reconnues",
+                  "summary": "Comparez les approches par couches et par coins avec CFOP, Roux, ZZ et Petrus.",
+                  "sections": [
+                    {
+                      "heading": "Résolution couche par couche",
+                      "paragraphs": [
+                        "Le cours pour débutants suit une méthode couche par couche : terminez une couche, puis celle du milieu, puis la dernière. C'est une façon accessible d'apprendre le déplacement des pièces et la notation, même si les méthodes de speedcubing combinent souvent des étapes de plusieurs couches."
+                      ]
+                    },
+                    {
+                      "heading": "Méthodes par les coins (CFCE)",
+                      "paragraphs": [
+                        "Les méthodes par les coins les résolvent avant de terminer les arêtes. CFCE désigne une famille d'approches de ce type ; les détails varient, mais le principe général consiste à résoudre les coins ensemble, puis à terminer les arêtes."
+                      ]
+                    },
+                    {
+                      "heading": "Choisir une méthode adaptée",
+                      "paragraphs": [
+                        "CFOP, Roux, ZZ, Petrus, les méthodes couche par couche et celles qui commencent par les coins organisent différemment les mêmes pièces. Essayez les styles de planification et les groupes de pièces qui vous conviennent. Vous pouvez apprendre plusieurs méthodes sans confondre leurs étapes."
+                      ],
+                      "items": [
+                        "La résolution couche par couche privilégie des objectifs clairs et successifs.",
+                        "CFOP associe les pièces et utilise des étapes dédiées pour la dernière couche.",
+                        "Roux et Petrus mettent tous deux l'accent sur la construction de blocs, de façons différentes.",
+                        "ZZ traite tôt l'orientation des arêtes ; les méthodes par les coins les privilégient."
+                      ]
+                    }
+                  ]
+                },
+    "commutators-conjugates": {
+                      "title": "Commutateurs et conjugués",
+                      "summary": "Découvrez deux façons utiles de structurer les séquences et de raisonner sur leurs effets.",
+                      "sections": [
+                        {
+                          "heading": "Commutateurs",
+                          "paragraphs": [
+                            "Un commutateur s'écrit [A, B] = A B A' B'. A et B désignent des séquences de mouvements, et une apostrophe indique que la séquence est exécutée en ordre inverse avec chaque rotation inversée. La séquence exécute A, puis B, puis annule A et B."
+                          ],
+                          "items": [
+                            "Un exemple familier est [R, U] = R U R' U', également appelé Sexy Move.",
+                            "Les commutateurs aident à comprendre les interactions entre séquences et à construire des cycles contrôlés de pièces.",
+                            "Un commutateur ne résout pas automatiquement un cas donné : son effet dépend de A, de B et de l'état du cube."
+                          ]
+                        },
+                        {
+                          "heading": "Conjugués",
+                          "paragraphs": [
+                            "Un conjugué est de la forme A B A'. Voyez A comme une mise en place qui amène une cible à la bonne position, B comme le mouvement ou la séquence à appliquer sur place, et A' comme l'annulation de la mise en place. L'effet global est celui de B dans un autre emplacement."
+                          ]
+                        },
+                        {
+                          "heading": "Raisonner sur leur effet",
+                          "paragraphs": [
+                            "Suivez les pièces déplacées par A, l'effet de B dans la position préparée et la manière dont A' remet les autres pièces en place. Testez la séquence complète sur un état connu ; ne supposez pas qu'un motif familier aura l'effet voulu."
+                          ]
+                        }
+                      ],
+                      "demos": {
+                        "commutator": "R U R' U' est le commutateur [R, U] : exécutez R, puis U, annulez R, puis annulez U. Cette lecture illustre la structure ; elle n'est pas présentée comme une solution pour tous les cas.",
+                        "conjugate": "R U R' est le conjugué R U R' : tournez R pour préparer, exécutez U, puis annulez R. Suivez la mise en place et son annulation ; l'exemple illustre la structure sans prescrire une résolution."
+                      }
+                    },
+                    "move-cancellation": {
+                      "title": "Simplifier les mouvements",
+                      "summary": "Simplifiez une séquence en combinant les rotations consécutives d'une même face et en supprimant les paires inverses.",
+                      "sections": [
+                        {
+                          "heading": "Règles de base",
+                          "paragraphs": [
+                            "Un mouvement suivi immédiatement de son inverse s'annule : R R' laisse le cube dans son état initial. Deux quarts de tour dans le même sens forment un demi-tour : R R devient R2. Les mêmes règles s'appliquent à toutes les faces."
+                          ]
+                        },
+                        {
+                          "heading": "Lire la séquence dans l'ordre",
+                          "paragraphs": [
+                            "Par exemple, R U U' R' se simplifie car U U' s'annule ; il reste R R', qui s'annule également. La séquence affichée est volontairement redondante pour illustrer cette simplification : c'est une identité, pas un algorithme de résolution."
+                          ]
+                        },
+                        {
+                          "heading": "Simplifier avec précaution",
+                          "paragraphs": [
+                            "Seuls des mouvements consécutifs peuvent être directement combinés. En général, on ne peut pas permuter librement des mouvements de faces différentes, car l'ordre peut changer le résultat. Après avoir simplifié une longue séquence, vérifiez qu'elle produit le même effet que l'originale."
+                          ]
+                        }
+                      ],
+                      "demos": {
+                        "cancellation": "Cette séquence volontairement redondante commence et se termine avec le cube résolu : U et U' s'annulent, puis R et R' s'annulent. Avancez pas à pas pour voir les mouvements intermédiaires ; c'est un exemple de notation, pas un algorithme de résolution."
+                      }
+                    },
+                    "cube-rotations": {
+                      "title": "Rotations du cube et maintien de l'orientation",
+                      "summary": "Distinguez la rotation du cube entier de celle d'une seule face et suivez le changement de repère.",
+                      "sections": [
+                        {
+                          "heading": "Une rotation déplace tout le puzzle",
+                          "paragraphs": [
+                            "Une rotation de face déplace une couche. Une rotation du cube fait pivoter tout le puzzle dans vos mains : les six faces changent donc de position dans votre champ de vision. En notation standard, x est analogue à R, y à U et z à F ; ces lettres désignent des rotations du cube entier, pas des rotations de couche."
+                          ]
+                        },
+                        {
+                          "heading": "Pourquoi l'orientation compte",
+                          "paragraphs": [
+                            "Après avoir tourné le cube, les autocollants et les pièces n'ont pas bougé les uns par rapport aux autres, mais les noms des faces vues de devant ont changé. Il peut donc être nécessaire de réinterpréter les rotations d'un algorithme prévu pour une autre orientation."
+                          ]
+                        },
+                        {
+                          "heading": "Utiliser les rotations à bon escient",
+                          "items": [
+                            "Avant de commencer un algorithme, choisissez une vue confortable pour reconnaître le cas.",
+                            "Évitez de tourner le cube au milieu d'un algorithme, sauf si vous savez traduire les mouvements restants.",
+                            "Pour comparer des solutions, distinguez une rotation du cube entier d'un mouvement qui change l'état du puzzle."
+                          ]
+                        }
+                      ]
+                    },
+                    "move-efficiency": {
+                      "title": "Efficacité et décompte des mouvements",
+                      "summary": "Comprenez les règles courantes de décompte et pourquoi une résolution avec moins de mouvements n'est pas toujours plus rapide.",
+                      "sections": [
+                        {
+                          "heading": "Deux systèmes de décompte courants",
+                          "paragraphs": [
+                            "Dans la métrique des demi-tours (HTM), une rotation de face comme R, R' ou R2 compte pour un mouvement. Dans la métrique des quarts de tour (QTM), un demi-tour comme R2 compte pour deux quarts de tour. Un décompte n'a de sens que si sa métrique est précisée."
+                          ]
+                        },
+                        {
+                          "heading": "L'efficacité ne se résume pas au nombre de mouvements",
+                          "paragraphs": [
+                            "Une séquence plus courte peut être difficile à exécuter, demander des rotations supplémentaires du cube ou masquer le cas suivant. Une séquence légèrement plus longue peut être plus fluide pour une personne donnée. Une résolution efficace équilibre le nombre de mouvements, la reconnaissance, le confort de rotation et la réduction des pauses."
+                          ]
+                        },
+                        {
+                          "heading": "Comparer équitablement",
+                          "items": [
+                            "Utilisez la même métrique pour comparer des algorithmes.",
+                            "Comptez les mouvements de mise en place de manière cohérente.",
+                            "Entraînez les deux séquences à vitesse contrôlée avant de décider laquelle est la plus rapide."
+                          ]
+                        }
+                      ]
+                    },
+                    "algorithm-optimization": {
+                      "title": "Optimiser un algorithme",
+                      "summary": "N'améliorez un algorithme que si son effet exact sur le cas visé est préservé.",
+                      "sections": [
+                        {
+                          "heading": "En quoi consiste l'optimisation ?",
+                          "paragraphs": [
+                            "Optimiser un algorithme consiste à en trouver une version plus simple ou plus efficace pour le cas auquel il est destiné. On peut notamment annuler des mouvements adjacents, réduire les changements de prise inutiles ou choisir une séquence plus fluide pour ses mains."
+                          ]
+                        },
+                        {
+                          "heading": "Procédure sûre",
+                          "items": [
+                            "Notez l'algorithme d'origine et le cas qu'il résout.",
+                            "Ne modifiez qu'un élément à la fois, au moyen de simplifications valides ou d'une séquence équivalente vérifiée.",
+                            "Appliquez les deux versions à la même mise en place et vérifiez qu'elles donnent le même résultat.",
+                            "Entraînez lentement la variante, puis comparez son exécution et sa reconnaissance."
+                          ]
+                        },
+                        {
+                          "heading": "Ne pas optimiser au hasard",
+                          "paragraphs": [
+                            "Réordonner des mouvements peut changer l'état du cube. Une séquence qui semble plus courte n'est pas équivalente tant que son effet n'a pas été démontré ou testé. Gardez une version fiable jusqu'à ce que son remplacement ait été vérifié."
+                          ]
+                        }
+                      ]
+                    },
+                    "recognition-techniques": {
+                      "title": "Reconnaître les cas de manière fiable",
+                      "summary": "Appuyez-vous sur des repères visuels stables et les centres pour identifier un cas avant de choisir un algorithme.",
+                      "sections": [
+                        {
+                          "heading": "Adopter un examen reproductible",
+                          "paragraphs": [
+                            "Commencez par déterminer si la dernière couche est orientée. Examinez ensuite les autocollants latéraux qui l'entourent et comparez-les aux centres fixes. Vérifiez à la fois les coins et les arêtes, pas seulement la face supérieure ou un seul côté."
+                          ]
+                        },
+                        {
+                          "heading": "Repères utiles",
+                          "items": [
+                            "Pour l'OLL, concentrez-vous sur la disposition des autocollants de la couleur supérieure.",
+                            "Pour la PLL, observez quels coins et quelles arêtes sont mal placés.",
+                            "Utilisez un motif latéral distinctif comme indice rapide, puis confirmez le reste du cas.",
+                            "Utilisez U pour aligner un cas reconnu et tenez compte de l'éventuel AUF final."
+                          ]
+                        },
+                        {
+                          "heading": "Éviter les fausses correspondances",
+                          "paragraphs": [
+                            "Deux cas peuvent se ressembler sous un seul angle. Tournez la vue ou le cube et vérifiez les autres côtés avant de commencer. Si le résultat est inattendu, faites une pause et identifiez à nouveau le cas plutôt que d'essayer des algorithmes au hasard."
+                          ]
+                        }
+                      ]
+                    }
+  }
+}

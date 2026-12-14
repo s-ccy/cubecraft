@@ -1,0 +1,74 @@
+name: Build Linux packages
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      source_ref:
+        type: string
+        default: ''
+      web_artifact:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: inputs.web_artifact == ''
+    uses: ./.github/workflows/ci.yml
+    with:
+      source_ref: ${{ inputs.source_ref || github.ref }}
+      base_path: './'
+      artifact_name: web-linux
+
+  build:
+    needs: prepare
+    if: ${{ !cancelled() && (needs.prepare.result == 'success' || needs.prepare.result == 'skipped') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_ref || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Install WebKitGTK and packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf libfuse2
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri -> target
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ inputs.web_artifact || 'web-linux' }}
+          path: dist/
+      - name: Build AppImage and Debian package
+        run: npm run desktop:build -- --bundles appimage,deb --config '{"build":{"beforeBuildCommand":null}}'
+      - name: Collect Linux release files
+        run: |
+          version=$(node -p "require('./package.json').version")
+          mkdir -p release-files
+          mapfile -t images < <(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage')
+          mapfile -t packages < <(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb')
+          test "${#images[@]}" -eq 1
+          test "${#packages[@]}" -eq 1
+          cp "${images[0]}" "release-files/CubeCraft_${version}_linux_x64.AppImage"
+          cp "${packages[0]}" "release-files/CubeCraft_${version}_linux_amd64.deb"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-linux-x64
+          path: release-files/
+          if-no-files-found: error
+          retention-days: 14

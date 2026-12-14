@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      source_ref:
+        type: string
+        default: ''
+      base_path:
+        type: string
+        default: '/'
+      artifact_name:
+        type: string
+        default: web-dist
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ inputs.artifact_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_ref || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Check release metadata
+        run: npm run release:check
+      - run: npm run lint
+      - name: Run automated tests
+        run: npm test -- --maxWorkers=2 --testTimeout=30000
+      - name: Build shared React application
+        env:
+          VITE_BASE_PATH: ${{ inputs.base_path || '/' }}
+        run: npm run build
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ inputs.artifact_name || 'web-dist' }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,146 @@
+name: Build Windows installers
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      source_ref:
+        type: string
+        default: ''
+      web_artifact:
+        type: string
+        default: ''
+    secrets:
+      WINDOWS_CERTIFICATE:
+        required: false
+      WINDOWS_CERTIFICATE_PASSWORD:
+        required: false
+    outputs:
+      signed:
+        value: ${{ jobs.build.outputs.signed }}
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: inputs.web_artifact == ''
+    uses: ./.github/workflows/ci.yml
+    with:
+      source_ref: ${{ inputs.source_ref || github.ref }}
+      base_path: './'
+      artifact_name: web-windows
+
+  build:
+    needs: prepare
+    if: ${{ !cancelled() && (needs.prepare.result == 'success' || needs.prepare.result == 'skipped') }}
+    runs-on: windows-latest
+    environment: native-release
+    timeout-minutes: 60
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_ref || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri -> target
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ inputs.web_artifact || 'web-windows' }}
+          path: dist/
+      - name: Configure optional Authenticode signing
+        id: signing
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          WINDOWS_TIMESTAMP_URL: ${{ vars.WINDOWS_TIMESTAMP_URL }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $configured = [bool]$env:WINDOWS_CERTIFICATE -or [bool]$env:WINDOWS_CERTIFICATE_PASSWORD
+          $config = @{ build = @{ beforeBuildCommand = $null } }
+          if ($configured) {
+            if (!$env:WINDOWS_CERTIFICATE -or !$env:WINDOWS_CERTIFICATE_PASSWORD) {
+              throw 'Both Windows certificate secrets are required together.'
+            }
+            if ($env:WINDOWS_TIMESTAMP_URL -notmatch '^https?://') {
+              throw 'Set WINDOWS_TIMESTAMP_URL to your RFC 3161 timestamp service.'
+            }
+            $pfx = Join-Path $env:RUNNER_TEMP 'cubecraft-signing.pfx'
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+            $password = ConvertTo-SecureString $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+            $certificates = @(Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+              Where-Object { $_.HasPrivateKey })
+            if ($certificates.Count -ne 1) { throw 'Expected exactly one signing certificate with a private key.' }
+            $thumbprint = $certificates[0].Thumbprint
+            "thumbprint=$thumbprint" >> $env:GITHUB_OUTPUT
+            $config.bundle = @{ windows = @{
+              certificateThumbprint = $thumbprint
+              digestAlgorithm = 'sha256'
+              timestampUrl = $env:WINDOWS_TIMESTAMP_URL
+              tsp = $true
+            } }
+            'signed=true' >> $env:GITHUB_OUTPUT
+          } else {
+            'signed=false' >> $env:GITHUB_OUTPUT
+            Write-Warning 'Building unsigned installers for testing; SmartScreen or Smart App Control may block them.'
+          }
+          $configPath = Join-Path $env:RUNNER_TEMP 'cubecraft-tauri-build.json'
+          [IO.File]::WriteAllText($configPath, ($config | ConvertTo-Json -Depth 10), [Text.UTF8Encoding]::new($false))
+          "config=$configPath" >> $env:GITHUB_OUTPUT
+      - name: Build MSI and NSIS installers
+        env:
+          SIGNING_CONFIG: ${{ steps.signing.outputs.config }}
+        run: npm run desktop:build -- --target x86_64-pc-windows-msvc --bundles msi,nsis --config "$env:SIGNING_CONFIG"
+      - name: Verify and collect Windows installers
+        env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $label = if ($env:SIGNED -eq 'true') { 'signed' } else { 'unsigned' }
+          $bundle = 'src-tauri\target\x86_64-pc-windows-msvc\release\bundle'
+          $msi = @(Get-ChildItem -LiteralPath "$bundle\msi" -Filter '*.msi')
+          $nsis = @(Get-ChildItem -LiteralPath "$bundle\nsis" -Filter '*.exe')
+          if ($msi.Count -ne 1 -or $nsis.Count -ne 1) { throw 'Expected one MSI and one NSIS installer.' }
+          if ($env:SIGNED -eq 'true') {
+            foreach ($installer in @($msi[0], $nsis[0])) {
+              if ((Get-AuthenticodeSignature -FilePath $installer.FullName).Status -ne 'Valid') {
+                throw "Invalid installer signature: $($installer.Name)"
+              }
+            }
+          }
+          New-Item -ItemType Directory -Path release-files | Out-Null
+          Copy-Item -LiteralPath $msi[0].FullName -Destination "release-files\CubeCraft_${version}_windows_x64_${label}.msi"
+          Copy-Item -LiteralPath $nsis[0].FullName -Destination "release-files\CubeCraft_${version}_windows_x64_${label}_setup.exe"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-windows-x64
+          path: release-files/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove temporary signing credentials
+        if: always()
+        shell: pwsh
+        env:
+          CERTIFICATE_THUMBPRINT: ${{ steps.signing.outputs.thumbprint }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pfx = Join-Path $env:RUNNER_TEMP 'cubecraft-signing.pfx'
+          if (Test-Path -LiteralPath $pfx) { Remove-Item -LiteralPath $pfx -Force }
+          if ($env:CERTIFICATE_THUMBPRINT) {
+            Remove-Item -LiteralPath "Cert:\CurrentUser\My\$env:CERTIFICATE_THUMBPRINT" -Force
+          }
