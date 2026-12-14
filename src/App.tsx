@@ -36,7 +36,7 @@ function Layout() {
     { to: '/solver', label: t('nav.solver.title'), description: t('nav.solver.description') },
     { to: '/settings', label: t('nav.settings.title'), description: t('nav.settings.description') },
     // { to: '/about', label: t('nav.about.title'), description: t('nav.about.description') },
-    { to: 'https://github.com/s-ccy/cubecraft', label: <img src="/github-icon.svg" alt={t('nav.github.title')} style={{ height: '1.5em', verticalAlign: 'middle' }} />, description: t('nav.github.description'), linkType: "external" },
+    { to: 'https://github.com/s-ccy/cubecraft', label: <img src={`${import.meta.env.BASE_URL}github-icon.svg`} alt={t('nav.github.title')} style={{ height: '1.5em', verticalAlign: 'middle' }} />, description: t('nav.github.description'), linkType: "external" },
   ]
   return (
     <div className="app">
