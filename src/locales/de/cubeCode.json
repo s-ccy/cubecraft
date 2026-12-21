@@ -1,0 +1,20 @@
+{
+  "pageTitle": "Würfelcode",
+  "pageIntro": "Entwicklerwerkzeug: Bemale einen Zustand, prüfe ihn bei Bedarf und übertrage ihn in die 3D-Ansicht. Züge ändern nur die Ansicht und ihren Code. Auch ungültige Zustände können übertragen werden. Nichts wird gespeichert.",
+  "painterTitle": "Eingabeeditor",
+  "rendererTitle": "Zustand der 3D-Ansicht",
+  "validate": "Bemalten Zustand prüfen",
+  "mapToRenderer": "Editor in die 3D-Ansicht übertragen",
+  "moveError": "Die Zuganimation ist fehlgeschlagen. Der vorherige Zustand wurde wiederhergestellt: {{message}}",
+  "current": "Aktueller Würfelcode",
+  "copy": "Würfelcode kopieren",
+  "copied": "Würfelcode kopiert.",
+  "copyError": "Kopieren fehlgeschlagen. Markiere und kopiere das Feld manuell: {{message}}",
+  "valid": "Gültiger Würfelzustand",
+  "invalid": "Ungültiger Würfelzustand",
+  "enter": "Würfelcode eingeben",
+  "import": "Code in den Editor laden",
+  "imported": "Würfelcode in den Startzustandseditor geladen.",
+  "invalidFormat": "Ungültiges Format. Verwende CC1 gefolgt von 54 Flächenbuchstaben (U, R, F, D, L, B; X bedeutet unbekannt).",
+  "invalidState": "Dieser Code beschreibt keinen vollständigen, physikalisch möglichen Würfel. Korrigiere den Zustand vor dem Import."
+}

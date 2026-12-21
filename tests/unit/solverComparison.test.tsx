@@ -8,6 +8,8 @@ import { solveMethodInWorker } from '../../src/core/solver/comparisonClient'
 import type { ComparisonResult } from '../../src/core/solver/compareMethods'
 import type { ReportProgress, SolverMethod } from '../../src/core/solver/methodTypes'
 import { SolverPage } from '../../src/features/solver/SolverPage'
+import { encodeCubeCode } from '../../src/core/cube/code'
+import { useSettings } from '../../src/app/settingsStore'
 
 const { load } = vi.hoisted(() => ({ load: vi.fn() }))
 
@@ -44,6 +46,7 @@ const searches = new Map<SolverMethod, {
 }>()
 
 beforeEach(() => {
+  useSettings.getState().setCodeFeatureEnabled(true)
   searches.clear()
   load.mockClear()
   vi.mocked(solveMethodInWorker).mockReset()
@@ -59,6 +62,36 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('solver comparison UI', () => {
+  it('hides code display and import controls while the code feature is disabled', () => {
+    useSettings.getState().setCodeFeatureEnabled(false)
+    render(<SolverPage />)
+    expect(screen.queryByRole('textbox', { name: 'cubeCode.current' })).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'cubeCode.enter' })).toBeNull()
+
+    act(() => useSettings.getState().setCodeFeatureEnabled(true))
+    expect(screen.getByRole('textbox', { name: 'cubeCode.current' })).toBeTruthy()
+    expect(screen.getByRole('textbox', { name: 'cubeCode.enter' })).toBeTruthy()
+  })
+
+  it('imports codes into the exact starting painter, cancels searches and rejects invalid imports without changing paint', () => {
+    render(<SolverPage />)
+    const state = applyAlgorithm(SOLVED_FACELETS, parseAlgorithm('R'))
+    fireEvent.click(screen.getByText('solver.solve'))
+    fireEvent.change(screen.getByRole('textbox', { name: 'cubeCode.enter' }), { target: { value: encodeCubeCode(state) } })
+    fireEvent.click(screen.getByText('cubeCode.import'))
+    for (const search of searches.values()) expect(search.cancel).toHaveBeenCalledOnce()
+    expect(screen.getByTestId('start-painter').dataset.input).toBe(state)
+    const currentCode = screen.getByRole<HTMLInputElement>('textbox', { name: 'cubeCode.current' })
+    expect(currentCode.readOnly).toBe(true)
+    expect(currentCode.value).toBe(encodeCubeCode(state))
+    fireEvent.change(screen.getByRole('textbox', { name: 'cubeCode.enter' }), { target: { value: 'invalid' } })
+    fireEvent.click(screen.getByText('cubeCode.import'))
+    expect(screen.getByRole('alert').textContent).toBe('cubeCode.invalidFormat')
+    expect(screen.getByTestId('start-painter').dataset.input).toBe(state)
+    fireEvent.click(screen.getByText('solver.clear'))
+    expect(currentCode.value).toBe(encodeCubeCode(SOLVED_FACELETS))
+  })
+
   it('places solving below the optional target and passes the desired state to all searches', () => {
     render(<SolverPage />)
     expect(screen.queryByTestId('end-painter')).toBeNull()
@@ -119,6 +152,8 @@ describe('solver comparison UI', () => {
     expect(screen.getByTestId('start-painter').dataset.input).toBe('?' + SOLVED_FACELETS.slice(1))
     expect(screen.getByTestId('end-painter').dataset.input).toBe(SOLVED_FACELETS)
     expect(screen.getByText('solver.endState.incompleteStart')).toBeTruthy()
+    expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'cubeCode.current' }).value).toBe('CC1X' + SOLVED_FACELETS.slice(1))
+    expect(screen.getByText('cubeCode.invalid')).toBeTruthy()
     fireEvent.click(screen.getByText('solver.solve'))
     expect(screen.getByText('solver.invalid')).toBeTruthy()
     expect(solveMethodInWorker).not.toHaveBeenCalled()

@@ -1,0 +1,20 @@
+{
+  "pageTitle": "Code du cube",
+  "pageIntro": "Outil de développement : peignez un état, validez-le si souhaité, puis transférez-le à la vue 3D. Les mouvements ne changent que la vue et son code. Les états invalides peuvent aussi être transférés. Rien n'est enregistré.",
+  "painterTitle": "Éditeur d'entrée",
+  "rendererTitle": "État de la vue 3D",
+  "validate": "Valider l'état peint",
+  "mapToRenderer": "Transférer l'éditeur à la vue 3D",
+  "moveError": "L'animation a échoué. L'état précédent de la vue a été restauré : {{message}}",
+  "current": "Code actuel du cube",
+  "copy": "Copier le code du cube",
+  "copied": "Code du cube copié.",
+  "copyError": "Impossible de copier. Sélectionnez et copiez le champ manuellement : {{message}}",
+  "valid": "État du cube valide",
+  "invalid": "État du cube invalide",
+  "enter": "Saisir un code de cube",
+  "import": "Charger le code dans l'éditeur",
+  "imported": "Code chargé dans l'éditeur de l'état initial.",
+  "invalidFormat": "Format invalide. Utilisez CC1 suivi de 54 lettres de face (U, R, F, D, L, B ; X signifie inconnu).",
+  "invalidState": "Ce code ne décrit pas un cube complet et physiquement possible. Corrigez l'état avant de l'importer."
+}

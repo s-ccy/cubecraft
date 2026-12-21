@@ -1,4 +1,4 @@
-# Adding lessons, techniques, languages and appearance options
+# Adding lessons, techniques, challenges, languages and appearance options
 
 [Documentation home](README.md) · [Developer guide](developer-guide.md) · [Algorithm reference](notation-and-algorithms.md)
 
@@ -182,6 +182,37 @@ Extend the transforms and their tests explicitly before using other move kinds.
 [techniques.test.ts](../tests/unit/techniques.test.ts) covers stored references and variants.
 Round-trip tests alone cannot establish the named algorithm's recognition case; add focused
 piece-effect/case tests when behaviour requires them.
+
+## Add built-in challenges
+
+Each file in [src/data/challenges](../src/data/challenges) defines one built-in case.
+The eager JSON glob automatically includes new files at build time; no registry, worker
+or application code change is needed. The initial cases retain their original
+numeric IDs, starting states and two-phase PAR solutions so existing personal records
+continue to work.
+
+The schema is `{ "id": number, "code": string, "solution": string }`:
+
+- `id`: a unique positive safe integer. Never change an existing ID's starting state,
+  or reuse a deleted ID for another case, because local records are keyed by this ID.
+- `code`: a complete, physically valid **CC1 cube code** with standard centre identities.
+  Solved states are not challenges. See [cube codes](cube-engine.md#cube-codes).
+- `solution`: a non-empty space-separated face-turn algorithm, using U/R/F/D/L/B
+  with optional prime or `2`. Applying it to the code's state must yield solved.
+  The number of parsed moves is PAR; no separate difficulty or PAR field is needed.
+
+To author a case, paint a valid unsolved state in Solver and copy its current code.
+Use standard centre identities. Solve with the two-phase method (or supply another
+verified solution), then save the code and chosen algorithm under a new ID in a JSON
+file. The solution need not be optimal. Keep states near solved for the built-in
+practice collection. Files are loaded and verified at startup, then sorted by PAR
+and ID; filenames and file order do not determine display order.
+
+Run `npm test -- tests/unit/challenges.test.ts tests/unit/cubeCode.test.ts`.
+The tests verify at least 100 distinct cases, valid solutions and PAR order without
+requiring changes when additional files are added. Update documented counts when the
+shipped collection grows. User-created cases are separate persistent records and
+do not modify these bundled files.
 
 ## Add or update a language
 

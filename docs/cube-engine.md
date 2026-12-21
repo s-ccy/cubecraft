@@ -46,6 +46,31 @@ This convention is shared with the renderer and is why a face's apparent
 left-to-right order can differ from another face's in world coordinates.
 Definitions live in [`facelets.ts`](../src/core/cube/facelets.ts).
 
+## Cube codes
+
+[`code.ts`](../src/core/cube/code.ts) defines the versioned interchange format:
+
+```text
+CC1 + 54 characters from URFDLBX
+```
+
+The result is exactly 57 alphanumeric characters. The payload retains the facelet
+order above and the painted sticker identities, including centre assignments.
+`X` encodes a `?` sticker so even an incomplete starting painter has a shareable
+representation, although incomplete codes cannot be imported. For example, solved is:
+
+```text
+CC1UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB
+```
+
+Encoding checks the representation, not physical solvability. Decoding trims surrounding
+whitespace, accepts lowercase, checks the version/alphabet/length, and reuses exact-target
+validation for physical legality (including corner chirality). Success returns both the
+exact painted state and its centre-normalized equivalent. Solver and custom challenges
+preserve the exact state; a challenge's solved goal follows its own centre identities.
+Bundled challenge data requires standard centre identities. Invalid codes report format versus state errors.
+No solver search, checksum, compression, encryption or appearance metadata is involved.
+
 ## How moves change a state
 
 The engine builds a permutation of the 54 sticker positions for each move.

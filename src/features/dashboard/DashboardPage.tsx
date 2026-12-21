@@ -16,6 +16,10 @@ export function DashboardPage() {
           <h2>{t('nav.techniques.title')}</h2>
           <p>{t('dashboard.cards.techniques')}</p>
         </Link>
+        <Link className="card link-card" to="/challenges">
+          <h2>{t('challenges.title')}</h2>
+          <p>{t('challenges.description')}</p>
+        </Link>
         <Link className="card link-card" to="/solver">
           <h2>{t('nav.solver.title')}</h2>
           <p>{t('dashboard.cards.solver')}</p>

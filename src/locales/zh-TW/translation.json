@@ -357,6 +357,11 @@
     },
     "language": "語言",
     "languageAuto": "跟隨瀏覽器語言",
+    "advanced": {
+      "title": "進階功能",
+      "description": "這些選項適合有經驗的使用者。",
+      "codeFeature": "啟用魔術方塊代碼與自訂挑戰"
+    },
     "cubeDisplay": {
       "title": "魔術方塊顯示與無障礙設定",
       "description": "選擇 3D 檢視中的貼紙呈現方式。設定會儲存在此瀏覽器，並套用至整個應用程式。",

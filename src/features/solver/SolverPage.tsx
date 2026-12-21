@@ -13,6 +13,8 @@ import { CameraScanner } from './camera/CameraScanner'
 import { FaceletPainter } from './FaceletPainter'
 import { useSettings } from '../../app/settingsStore'
 import { displayName } from '../../shared/displayNames'
+import { CubeCodeField } from '../../shared/CubeCodeField'
+import { decodeCubeCode } from '../../core/cube/code'
 import type { FaceLetter } from '../../core/cube/facelets'
 
 const METHODS: SolverMethod[] = ['two-phase', 'beginner', 'cfop', 'roux', 'optimal']
@@ -41,7 +43,10 @@ function randomScramble(length: number): Move[] {
 export function SolverPage() {
   const { t, i18n } = useTranslation()
   const appearance = useSettings((state) => state.cubeAppearance)
+  const codeFeatureEnabled = useSettings((state) => state.codeFeatureEnabled)
   const [input, setInput] = useState(SOLVED_FACELETS)
+  const [inputCode, setInputCode] = useState('')
+  const [codeStatus, setCodeStatus] = useState<'format' | 'state' | 'imported'>()
   const [issues, setIssues] = useState<ValidationIssue[] | null>(null)
   const [checked, setChecked] = useState(false)
   const [endEnabled, setEndEnabled] = useState(false)
@@ -82,6 +87,7 @@ export function SolverPage() {
     cancelAll()
     setEntries([])
     setInput(next)
+    setCodeStatus(undefined)
     playback.load(next)
     setIssues(null)
     setChecked(false)
@@ -133,6 +139,16 @@ export function SolverPage() {
   function check() {
     setIssues(validateFacelets(input).issues)
     setChecked(true)
+  }
+
+  function importCode() {
+    const result = decodeCubeCode(inputCode)
+    if (!result.ok) {
+      setCodeStatus(result.reason)
+      return
+    }
+    updateInput(result.facelets)
+    setCodeStatus('imported')
   }
 
   function checkEnd() {
@@ -244,6 +260,21 @@ export function SolverPage() {
           )}
           <section aria-label={t('solver.endState.startLabel')}>
             <FaceletPainter input={input} onChange={updateInput} />
+            {codeFeatureEnabled && <>
+              <CubeCodeField facelets={input} />
+              <form className="cube-code-import" onSubmit={(event) => { event.preventDefault(); importCode() }}>
+                <label>{t('cubeCode.enter')}
+                  <input type="text" value={inputCode} dir="ltr" spellCheck={false}
+                    onChange={(event) => { setInputCode(event.target.value); setCodeStatus(undefined) }} />
+                </label>
+                <div className="button-row">
+                  <button type="submit" disabled={!inputCode.trim()}>{t('cubeCode.import')}</button>
+                </div>
+                {codeStatus && <p role={codeStatus === 'imported' ? 'status' : 'alert'}>
+                  {t(`cubeCode.${codeStatus === 'imported' ? 'imported' : codeStatus === 'format' ? 'invalidFormat' : 'invalidState'}`)}
+                </p>}
+              </form>
+            </>}
           </section>
 
           <div className="button-row">

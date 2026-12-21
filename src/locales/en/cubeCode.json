@@ -1,0 +1,20 @@
+{
+  "pageTitle": "Cube Code",
+  "pageIntro": "Developer utility: paint a state, optionally validate it, then map it to the renderer. Moves change only the renderer and its code. Invalid painted states can also be mapped. Nothing here is saved.",
+  "painterTitle": "Input painter",
+  "rendererTitle": "Renderer state",
+  "validate": "Validate painted state",
+  "mapToRenderer": "Map painter to renderer",
+  "moveError": "The move animation failed. The previous renderer state was restored: {{message}}",
+  "current": "Current cube code",
+  "copy": "Copy cube code",
+  "copied": "Cube code copied.",
+  "copyError": "Could not copy the code. Select and copy the field manually: {{message}}",
+  "valid": "Valid cube state",
+  "invalid": "Invalid cube state",
+  "enter": "Enter a cube code",
+  "import": "Load code into painter",
+  "imported": "Cube code loaded into the starting-state painter.",
+  "invalidFormat": "Invalid code format. Use CC1 followed by 54 face letters (U, R, F, D, L, B; X means unknown).",
+  "invalidState": "This code does not describe a complete, physically possible cube. Correct the state before importing it."
+}

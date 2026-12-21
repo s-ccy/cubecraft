@@ -1,0 +1,20 @@
+{
+  "pageTitle": "魔方代码",
+  "pageIntro": "开发者工具：涂色后可选择验证，再映射到三维视图。转动只改变三维视图及其代码。无效的涂色状态也可映射。此页面不会保存任何内容。",
+  "painterTitle": "输入涂色编辑器",
+  "rendererTitle": "三维视图状态",
+  "validate": "验证涂色状态",
+  "mapToRenderer": "将涂色映射到三维视图",
+  "moveError": "转动动画失败，已恢复三维视图的先前状态：{{message}}",
+  "current": "当前魔方代码",
+  "copy": "复制魔方代码",
+  "copied": "已复制魔方代码。",
+  "copyError": "无法复制，请手动选择并复制此字段：{{message}}",
+  "valid": "魔方状态有效",
+  "invalid": "魔方状态无效",
+  "enter": "输入魔方代码",
+  "import": "将代码载入涂色编辑器",
+  "imported": "已将魔方代码载入起始状态涂色编辑器。",
+  "invalidFormat": "代码格式无效。请使用 CC1 加上 54 个面字母（U、R、F、D、L、B；X 表示未知）。",
+  "invalidState": "此代码未描述完整且物理上可行的魔方。请修正状态后再导入。"
+}

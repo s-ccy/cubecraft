@@ -357,6 +357,11 @@
     },
     "language": "Sprache",
     "languageAuto": "Browsersprache übernehmen",
+    "advanced": {
+      "title": "Erweiterte Funktionen",
+      "description": "Diese Optionen sind für erfahrene Nutzer gedacht.",
+      "codeFeature": "Würfelcodes und benutzerdefinierte Herausforderungen aktivieren"
+    },
     "cubeDisplay": {
       "title": "Würfelanzeige und Barrierefreiheit",
       "description": "Lege fest, wie Aufkleber in 3D-Ansichten dargestellt werden. Diese Einstellungen werden in diesem Browser gespeichert und gelten für die gesamte App.",

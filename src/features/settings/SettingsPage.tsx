@@ -148,6 +148,8 @@ export function SettingsPage() {
   const setSpeed = useSettings((s) => s.setAnimationSpeed)
   const language = useSettings((s) => s.language)
   const setLanguage = useSettings((s) => s.setLanguage)
+  const codeFeatureEnabled = useSettings((s) => s.codeFeatureEnabled)
+  const setCodeFeatureEnabled = useSettings((s) => s.setCodeFeatureEnabled)
   const appearance = useSettings((s) => s.cubeAppearance)
   const setCubeAppearance = useSettings((s) => s.setCubeAppearance)
   const [selectedFace, setSelectedFace] = useState<FaceLetter>('U')
@@ -243,6 +245,19 @@ export function SettingsPage() {
               <bdi>{option.name}</bdi>
             </label>
           ))}
+        </fieldset>
+
+        <fieldset>
+          <legend>{t('settings.advanced.title')}</legend>
+          <p className="muted">{t('settings.advanced.description')}</p>
+          <label className="option">
+            <input
+              type="checkbox"
+              checked={codeFeatureEnabled}
+              onChange={(event) => setCodeFeatureEnabled(event.target.checked)}
+            />
+            {t('settings.advanced.codeFeature')}
+          </label>
         </fieldset>
 
         <fieldset>

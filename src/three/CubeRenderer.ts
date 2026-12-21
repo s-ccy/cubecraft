@@ -103,6 +103,10 @@ export class CubeRenderer {
     this.loop()
   }
 
+  setControlsEnabled(enabled: boolean): void {
+    this.controls.enabled = enabled
+  }
+
   /** Colours every sticker from a 54-character facelet string. */
   setState(facelets: string): void {
     if (facelets.length !== FACELET_COUNT) return

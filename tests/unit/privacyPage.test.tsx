@@ -31,7 +31,8 @@ describe('Privacy policy page', () => {
     renderPrivacy()
 
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy policy' })).toBeTruthy()
-    expect(screen.getByText('Last updated: December 13, 2026')).toBeTruthy()
+    expect(screen.getByText('Last updated: December 15, 2026')).toBeTruthy()
+    expect(screen.getByText(/Challenges also saves each challenge's best time/)).toBeTruthy()
     expect(screen.getByText('CubeCraft does not collect, sell or share personal information.')).toBeTruthy()
 
     const camera = screen.getByRole('region', { name: 'Camera use' })

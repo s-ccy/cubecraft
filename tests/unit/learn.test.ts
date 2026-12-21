@@ -50,6 +50,19 @@ describe('learn course data', () => {
     }
   })
 
+  it('explains both middle-edge insertions and recovery cases', () => {
+    const lesson = resources.en.translation.learn as {
+      lessons: Record<string, { sections: { heading: string; paragraphs?: string[] }[] }>
+    }
+    const sections = lesson.lessons['middle-layer-edges'].sections
+    const algorithm = sections.find((section) => section.heading === 'Algorithm')?.paragraphs?.join(' ')
+    const mistakes = sections.find((section) => section.heading === 'Common mistakes')?.paragraphs?.join(' ')
+    expect(algorithm).toContain("D R D' R' D' B' D B")
+    expect(algorithm).toContain("D' L' D L D B D' B'")
+    expect(mistakes).toContain('eject it into the yellow layer')
+    expect(mistakes).toContain('Do not insert a yellow edge')
+  })
+
   it('includes OLL, PLL, and alternative advanced methods in the later modules', () => {
     expect(MODULE_IDS).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
     expect(LESSONS.filter((lesson) => lesson.module === 5).map((lesson) => lesson.id)).toEqual([

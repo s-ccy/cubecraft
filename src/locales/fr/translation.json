@@ -357,6 +357,11 @@
     },
     "language": "Langue",
     "languageAuto": "Selon la langue du navigateur",
+    "advanced": {
+      "title": "Fonctionnalités avancées",
+      "description": "Ces options sont destinées aux utilisateurs expérimentés.",
+      "codeFeature": "Activer les codes du cube et les défis personnalisés"
+    },
     "cubeDisplay": {
       "title": "Affichage du cube et accessibilité",
       "description": "Choisissez l'apparence des autocollants dans les vues 3D. Ces paramètres sont enregistrés dans ce navigateur et appliqués dans toute l'application.",

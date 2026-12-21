@@ -10,7 +10,7 @@ interface PrivacySection {
 }
 
 /** Date the policy text last changed; update it whenever the policy wording changes. */
-export const PRIVACY_POLICY_UPDATED = '2026-12-13'
+export const PRIVACY_POLICY_UPDATED = '2026-12-15'
 
 const repositoryUrl = 'https://github.com/s-ccy/cubecraft'
 
@@ -54,6 +54,8 @@ export function PrivacyPage() {
               {section.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           )}
+          {section.id === 'storage' && <p>{t('challenges.privacyStorage')}</p>}
+          {section.id === 'storage' && <p>{t('challenges.customPrivacy')}</p>}
         </section>
       ))}
 

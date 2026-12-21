@@ -14,10 +14,12 @@ interface CubeViewProps {
   facelets: string
   className?: string
   highlight?: CubeHighlight
+  controlsDisabled?: boolean
+  masked?: boolean
 }
 
 export const CubeView = forwardRef<CubeViewHandle, CubeViewProps>(function CubeView(
-  { facelets, className = 'cube-view', highlight },
+  { facelets, className = 'cube-view', highlight, controlsDisabled = false, masked = false },
   ref,
 ) {
   const { t } = useTranslation()
@@ -53,6 +55,10 @@ export const CubeView = forwardRef<CubeViewHandle, CubeViewProps>(function CubeV
     rendererRef.current?.setHighlight(highlight ?? null)
   }, [highlight])
 
+  useEffect(() => {
+    rendererRef.current?.setControlsEnabled(!controlsDisabled && !masked)
+  }, [controlsDisabled, masked])
+
   useImperativeHandle(
     ref,
     () => ({
@@ -72,6 +78,7 @@ export const CubeView = forwardRef<CubeViewHandle, CubeViewProps>(function CubeV
   ]
 
   function runViewAction(action: ViewAction) {
+    if (controlsDisabled || masked) return
     const renderer = rendererRef.current
     if (!renderer) return
     switch (action) {
@@ -101,8 +108,12 @@ export const CubeView = forwardRef<CubeViewHandle, CubeViewProps>(function CubeV
 
   return (
     <div className="cube-view-wrap">
-      <div ref={containerRef} className={className} role="img" aria-label={t('common.cubeLabel')}>
-        {failed && <p className="notice">{t('common.webglUnavailable')}</p>}
+      <div className="cube-view-stage">
+        <div ref={containerRef} className={className} role="img" aria-label={t('common.cubeLabel')}
+          style={{ visibility: masked ? 'hidden' : undefined }} aria-hidden={masked}>
+          {failed && <p className="notice">{t('common.webglUnavailable')}</p>}
+        </div>
+        {masked && <div className="cube-pause-mask" role="status">{t('challenges.paused')}</div>}
       </div>
       {!failed && (
         <div className="view-controls" role="group" aria-label={t('common.view.controls')}>
@@ -110,6 +121,7 @@ export const CubeView = forwardRef<CubeViewHandle, CubeViewProps>(function CubeV
             <button
               key={button.key}
               type="button"
+              disabled={controlsDisabled || masked}
               aria-label={button.label}
               title={button.label}
               onClick={() => runViewAction(button.key)}

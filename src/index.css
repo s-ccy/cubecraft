@@ -214,6 +214,86 @@ a {
   color: var(--muted);
 }
 
+.cube-view-stage {
+  position: relative;
+}
+
+.cube-pause-mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.challenge-table-wrap {
+  overflow-x: auto;
+}
+
+.challenge-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.challenge-table th,
+.challenge-table td {
+  padding: 0.75rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+}
+
+.challenge-stats,
+.challenge-play {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.challenge-stats {
+  font-variant-numeric: tabular-nums;
+  margin: 1rem 0;
+}
+
+.challenge-play > * {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.challenge-move-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.challenge-pagination {
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.cube-code-field,
+.cube-code-import {
+  margin-block: 1rem;
+}
+
+.cube-code-field input,
+.cube-code-import input,
+.custom-challenges input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  font: inherit;
+  font-family: monospace;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
 .small {
   font-size: 0.85rem;
 }

@@ -519,7 +519,7 @@
         {
           "heading": "Algoritmo",
           "paragraphs": [
-            "Para una arista que pertenece al lado derecho, aplica D R D' R' D' B' D B. Para el lado izquierdo, usa la imagen especular de este algoritmo, con L en lugar de R y el lado izquierdo en lugar del derecho."
+            "Para una ranura derecha, aplica D R D' R' D' B' D B. Para una ranura izquierda, usa su espejo: D' L' D L D B D' B'. Mantén el color que mira hacia atrás alineado con su centro al elegir el algoritmo."
           ]
         },
         {
@@ -531,7 +531,7 @@
         {
           "heading": "Errores comunes",
           "paragraphs": [
-            "Usar el algoritmo del lado derecho para una arista del lado izquierdo, lo que la pone en la ranura equivocada. Otro error es empezar con una arista que tiene amarillo, que el algoritmo no puede colocar."
+            "Deja quietas las aristas centrales que ya estén bien colocadas. Si una arista está en la capa central, pero en la ranura equivocada o volteada, usa el algoritmo de inserción de esa ranura para sacarla a la capa amarilla y luego vuelve a alinearla e insertarla. Si no hay ninguna arista disponible, expulsa primero una arista central mal colocada de esta forma. No insertes aristas amarillas: pertenecen a la última capa."
           ]
         },
         {

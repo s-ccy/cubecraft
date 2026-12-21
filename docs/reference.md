@@ -77,6 +77,7 @@ Source: [settingsStore.ts](../src/app/settingsStore.ts).
 | `animationSpeed` | `slow`, `normal`, `fast`; default `normal`. |
 | Quarter-turn animation | 800 / 400 / 150 ms; half-turns take twice these durations. |
 | `language` | `auto` or a supported code; default `auto`, fallback English. |
+| `codeFeatureEnabled` | Boolean; default `false`. Controls visibility of custom challenges and cube-code tools. |
 | `cubeAppearance.mode` | `colors`, `patterns`, `numbers`, `words`, `drawings`, `images`; default `colors`. |
 | `faceColors` | Six `#RRGGBB` strings. |
 | `faceColorNames` | Six nullable custom names; null uses a localised generated name. |
@@ -101,7 +102,12 @@ All appearance records are keyed by U/R/F/D/L/B:
 
 Drawings/images and custom names default to null. Hydration fills missing name fields in
 older stored appearances while retaining existing choices. There is no import/export,
-named preset collection or quota UI. Solves, scans and completed lessons are not stored.
+named preset collection or quota UI. General Solver solves, scans and completed lessons
+are not stored. Challenges separately saves each case's best time and shortest move
+sequence under `cubecraft-challenge-v1-<id>`; clear those from the challenge detail.
+Custom states, saved PAR solutions and their user-selected order are stored separately
+in `cubecraft-custom-challenges-v1`. Delete individual custom challenges from their list.
+Cube codes use the [57-character CC1 format](cube-engine.md#cube-codes).
 
 ### Localisation codes
 

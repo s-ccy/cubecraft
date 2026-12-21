@@ -519,7 +519,7 @@
             {
               "heading": "Algorithme",
               "paragraphs": [
-                "Pour une arête destinée au côté droit, exécutez D R D' R' D' B' D B. Pour le côté gauche, utilisez l'image miroir de cet algorithme, en remplaçant R par L et le côté droit par le gauche."
+                "Pour un emplacement à droite, exécutez D R D' R' D' B' D B. Pour un emplacement à gauche, utilisez son miroir : D' L' D L D B D' B'. Alignez la couleur orientée vers l'arrière avec son centre pour choisir l'algorithme."
               ]
             },
             {
@@ -531,7 +531,7 @@
             {
               "heading": "Erreurs fréquentes",
               "paragraphs": [
-                "Utiliser l'algorithme de droite pour une arête destinée à gauche, ce qui la place au mauvais endroit. Autre erreur : commencer avec une arête portant du jaune, que cet algorithme ne peut pas placer."
+                "Laissez en place les arêtes du milieu correctement positionnées. Si une arête se trouve au mauvais emplacement ou est retournée dans la couche du milieu, utilisez l'algorithme d'insertion de cet emplacement pour la faire sortir dans la couche jaune, puis alignez-la et insérez-la correctement. Si aucune arête ne peut être insérée, éjectez d'abord une arête mal placée de cette manière. N'insérez pas d'arête jaune : elle appartient à la dernière couche."
               ]
             },
             {

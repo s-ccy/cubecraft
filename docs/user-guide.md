@@ -2,15 +2,15 @@
 
 [Documentation home](README.md) · [Getting started](getting-started.md) · [Notation reference](notation-and-algorithms.md)
 
-The navigation bar opens Dashboard, Learn, Techniques, Solver, Settings and About.
+The navigation bar opens Dashboard, Learn, Techniques, Challenges, Solver and Settings.
 A footer on every page links to the **Privacy policy** and About.
 Examples below use the English interface labels; other languages have equivalent controls.
 There is no sign-in, cloud account or saved library of solves.
 
 ## Main dashboard
 
-The dashboard introduces the application and links to the four main working areas:
-Learn, Techniques, Solver and Settings. The top navigation remains available on every page.
+The dashboard introduces the application and links to Learn, Techniques, Challenges,
+Solver, Settings and About. The top navigation remains available on every page.
 Unknown application routes return to the dashboard.
 
 Bookmarks use hash routes, for example `#/learn`, `#/techniques` and `#/solver`.
@@ -87,6 +87,78 @@ That does **not** mean the sequence solves any arbitrary physical scramble.
 Match the described case, centres and viewing orientation before applying an algorithm.
 See [Notation and algorithms](notation-and-algorithms.md) for the actual library reference.
 
+## Challenges section
+
+Open **Challenges** (`#/challenges`) between Techniques and Solver. There are many
+near-solved cases, constructed using one to six face turns. The app loads their
+starting states and precomputed, verified solutions from bundled data files at startup;
+it does not generate or solve this catalogue at runtime. Each solution's move count is
+that case's **PAR**; it is not guaranteed to be the shortest possible solution.
+The paginated table is sorted by increasing PAR (easiest first), with 12 challenges per
+page, and shows the challenge number, PAR, your fewest moves and your best time.
+A dash means no saved record.
+
+1. Open a challenge to see its starting cube, PAR and personal records. Before starting,
+   the cube is visible from a fixed angle; rotating, zooming and face moves are disabled.
+2. Select **Start** to begin the timer and unlock the view controls and move grid.
+   Each row offers a face's clockwise, inverse and half-turn moves. Moves use the
+   cube's original U/R/F/D/L/B reference, regardless of camera angle.
+3. Move buttons are disabled until the current animation finishes. Each button press
+   counts as one move, including a half-turn (`2`); redundant moves are not removed.
+4. **Pause** stops the timer and hides the cube behind **Paused**, disabling camera,
+   zoom and move controls. **Unpause** resumes. If paused during a turn, that animation
+   can finish behind the mask; a final solving turn is recognised on unpause.
+5. **Give up** ends the attempt and resets the cube, time and move count without saving
+   a result. Finish or give up before returning to the list to select another challenge.
+6. Completing the cube stops the timer when the final animation finishes. Time and move
+   records are compared **independently**: a faster solve can keep an older shorter
+   solution, and a shorter solve can keep an older faster time. Equal records are retained.
+
+**Reveal my shortest solution** and **Reveal PAR solution** independently show/hide their
+move sequences at any time, including before or during attempts. Revealing a solution
+does not invalidate a result. The personal sequence is the saved shortest completion,
+not necessarily the fastest attempt. **Clear this challenge's records** asks for
+confirmation, then deletes both personal records for only that challenge.
+
+Navigating to another app page keeps the selected challenge and attempt alive in the
+background. A running timer continues; a paused timer stays paused. Reloading or closing
+the app discards the active attempt, but saved records remain in this device's local
+storage. There is no cloud sync. Clearing site/app data removes the records; resetting
+the cube display does not. Storage errors are shown explicitly; a failed completion
+save can be retried before starting another attempt or leaving the challenge detail.
+
+### Sharing and custom challenges
+
+Each challenge detail shows its starting **Current cube code**, even while the attempt
+is in progress. Choose **Copy cube code**, or select the read-only field and copy
+manually if clipboard access is blocked.
+
+Under **Custom challenges**, paste a valid code and choose **Add custom challenge**.
+The cube must be complete, physically possible and not already solved. A local
+two-phase worker calculates its PAR once; the state, solution and list position are
+then saved. Reloading uses the stored solution without solving it again. Custom
+challenges use the same timed-attempt controls and independent personal records.
+Codes with reassigned centre identities retain their exact painted identities in both
+custom challenges and Solver. Completing a custom challenge means matching its own
+six centre colours, not replacing them with the default scheme.
+
+Custom challenges have their own paginated list. Use the up/down arrows to move an
+entry one position, including across page boundaries. Its records follow its stable
+identity, not its displayed position. **Delete custom challenge** asks for confirmation
+and removes that entry and its personal records; it does not affect built-in cases.
+The built-in list always stays sorted by PAR. Custom challenges and their order remain
+local to this browser/app profile; clearing site/app data removes them.
+
+### Cube code format
+
+Codes contain only letters and digits: `CC1` followed by 54 sticker letters in the
+standard URFDLB, row-major facelet order. `X` represents an unknown `?` sticker.
+They encode state, not a solution, camera angle, display colours/artwork, time or record.
+Case-insensitive input and surrounding whitespace are accepted. Unknown versions,
+wrong lengths and impossible/incomplete states are rejected on import. The code is
+plain state data, not encryption or a checksum. See [Cube engine](cube-engine.md#cube-codes)
+for the exact format.
+
 ## Cube Solver
 
 The Solver has a starting-state editor, optional desired end-state editor, Solve/Cancel
@@ -126,6 +198,15 @@ table below gives all four neighbouring edges for every face.
 4. Use **Check** to see whether the state is physically legal.
 5. Correct any reported issues before solving.
 
+The read-only **Current cube code** always follows the starting painter, including
+clear, scramble, camera input and invalid/incomplete painting. Its validity indicator
+does not hide the code when the state is invalid. To load a shared state, paste into
+**Enter a cube code** and select **Load code into painter** (or press Enter).
+A valid import replaces the starting painter exactly and clears existing solve results,
+playback and validation, cancelling active searches just like a manual edit. It does
+not modify an explicitly painted desired end state. Invalid imports report an error
+and leave the starting paint untouched. Only complete, physically valid states can be imported.
+
 The painter follows the appearance chosen in Settings: Numbers paints number identities,
 Patterns paints pattern identities, and so on. Changing display mode does not change cube
 mathematics. Colours are just one way of showing the six persistent sticker identities.
@@ -148,7 +229,8 @@ Starting controls:
 - **Check** reports validation issues. Solve also validates automatically.
 
 Changing either input cancels active searches, clears previous results and resets playback.
-Input states/results are not persisted when leaving the Solver.
+Input states/results stay active while navigating between app pages, but are not saved
+across reloading or closing the app.
 
 ### Desired end state
 
@@ -307,6 +389,13 @@ saved locally in this browser/WebView. No Save button or cloud synchronisation i
 There is no dedicated automatic reduced-motion preference setting. Use Pause, single-step
 controls and a comfortable speed. This is not a claim of audited WCAG conformance.
 
+### Advanced features
+
+**Enable cube codes and custom challenges** is off by default. Turn it on to show the
+custom-challenge tools, state-code display/copy controls in challenge details, and
+state-code display/copy/import controls in Solver. Disabling it hides these tools but
+does not delete saved custom challenges or their records.
+
 ### Cube appearance customisation
 
 Choose a mode and then the face to edit.
@@ -383,8 +472,9 @@ interface language:
 - The camera is optional and video-only. Each capture keeps nine average colours and a
   brightness value; frames are never saved to disk, kept in storage or sent anywhere, and the
   camera stops when you confirm, close or leave.
-- What is stored locally (theme, animation speed, language, appearance, drawings and
-  re-encoded 256 × 256 face images) and how to delete it.
+- What is stored locally (theme, animation speed, language, appearance, drawings,
+  re-encoded 256 × 256 face images, custom challenges/order, and challenge time/shortest-solution records) and
+  how to delete it.
 - Network facts: GitHub Pages/GitHub downloads, the Windows WebView2 bootstrapper, the
   Android framework's Internet permission and external links.
 - Device permissions, children's privacy, security, policy changes and contact via GitHub Issues.
@@ -417,8 +507,9 @@ review action, not physical proof. Recheck orientation and recognition errors.
 **Can I stop optimal search without losing another result?** Yes. Cancel that method or
 the remaining searches; finished cards remain selectable.
 
-**Are my lessons and previous solves saved?** No. Only settings/appearance are persisted.
-The course bar is position, not stored completion.
+**Are my lessons and previous solves saved?** Settings/appearance and each challenge's
+best time/shortest solution are saved locally. Solver history and lesson completion
+are not saved. The course bar is position, not stored completion.
 
 **Is there an offline PWA or automatic update service?** No. Native shells bundle assets,
 but there is no implemented service-worker installation/offline PWA or updater.

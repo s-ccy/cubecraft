@@ -1,0 +1,20 @@
+{
+  "pageTitle": "Código del cubo",
+  "pageIntro": "Herramienta para desarrolladores: pinta un estado, valídalo si quieres y pásalo al visor. Los movimientos solo cambian el visor y su código. También se permiten estados no válidos. No se guarda nada.",
+  "painterTitle": "Editor de entrada",
+  "rendererTitle": "Estado del visor",
+  "validate": "Validar estado pintado",
+  "mapToRenderer": "Pasar el editor al visor",
+  "moveError": "Falló la animación. Se restauró el estado anterior del visor: {{message}}",
+  "current": "Código actual del cubo",
+  "copy": "Copiar código del cubo",
+  "copied": "Código del cubo copiado.",
+  "copyError": "No se pudo copiar. Selecciona y copia el campo manualmente: {{message}}",
+  "valid": "Estado del cubo válido",
+  "invalid": "Estado del cubo no válido",
+  "enter": "Introduce un código de cubo",
+  "import": "Cargar código en el editor",
+  "imported": "Código cargado en el editor del estado inicial.",
+  "invalidFormat": "Formato no válido. Usa CC1 seguido de 54 letras de cara (U, R, F, D, L, B; X indica desconocido).",
+  "invalidState": "El código no describe un cubo completo y físicamente posible. Corrige el estado antes de importarlo."
+}

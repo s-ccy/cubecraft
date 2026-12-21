@@ -146,10 +146,12 @@ interface SettingsState {
   animationSpeed: AnimationSpeed
   /** A language code from LANGUAGES, or AUTO_LANGUAGE to follow the browser. */
   language: string
+  codeFeatureEnabled: boolean
   cubeAppearance: CubeAppearance
   setTheme: (theme: Theme) => void
   setAnimationSpeed: (speed: AnimationSpeed) => void
   setLanguage: (language: string) => void
+  setCodeFeatureEnabled: (enabled: boolean) => void
   setCubeAppearance: (appearance: CubeAppearance) => void
   /** Restores the default cube display and removes it from persisted storage. */
   resetCubeAppearance: () => void
@@ -161,10 +163,12 @@ export const useSettings = create<SettingsState>()(
       theme: 'system',
       animationSpeed: 'normal',
       language: AUTO_LANGUAGE,
+      codeFeatureEnabled: false,
       cubeAppearance: createDefaultCubeAppearance(),
       setTheme: (theme) => set({ theme }),
       setAnimationSpeed: (animationSpeed) => set({ animationSpeed }),
       setLanguage: (language) => set({ language }),
+      setCodeFeatureEnabled: (codeFeatureEnabled) => set({ codeFeatureEnabled }),
       setCubeAppearance: (cubeAppearance) => set({ cubeAppearance }),
       resetCubeAppearance: () => set({ cubeAppearance: createDefaultCubeAppearance() }),
     }),

@@ -1,0 +1,20 @@
+{
+  "pageTitle": "方塊代碼",
+  "pageIntro": "開發者工具：塗色後可選擇驗證，再對應到三維檢視。轉動只改變三維檢視及其代碼。無效的塗色狀態也可對應。此頁面不會儲存任何內容。",
+  "painterTitle": "輸入塗色編輯器",
+  "rendererTitle": "三維檢視狀態",
+  "validate": "驗證塗色狀態",
+  "mapToRenderer": "將塗色對應到三維檢視",
+  "moveError": "轉動動畫失敗，已還原三維檢視的先前狀態：{{message}}",
+  "current": "目前方塊代碼",
+  "copy": "複製方塊代碼",
+  "copied": "已複製方塊代碼。",
+  "copyError": "無法複製，請手動選取並複製此欄位：{{message}}",
+  "valid": "方塊狀態有效",
+  "invalid": "方塊狀態無效",
+  "enter": "輸入方塊代碼",
+  "import": "將代碼載入塗色編輯器",
+  "imported": "已將方塊代碼載入起始狀態塗色編輯器。",
+  "invalidFormat": "代碼格式無效。請使用 CC1 加上 54 個面字母（U、R、F、D、L、B；X 表示未知）。",
+  "invalidState": "此代碼未描述完整且物理上可行的方塊。請修正狀態後再匯入。"
+}

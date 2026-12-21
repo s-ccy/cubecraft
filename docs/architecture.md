@@ -38,6 +38,7 @@ flowchart TD
     Layout --> Learn["LearnPage"]
     Layout --> Lesson["LessonPage"]
     Layout --> Techniques["TechniquesPage"]
+    Layout --> Challenges["ChallengesPage (kept mounted)"]
     Layout --> Solver["SolverPage"]
     Layout --> Settings["SettingsPage"]
     Layout --> About["AboutPage"]
@@ -55,8 +56,11 @@ flowchart TD
     Playback --> Renderer["CubeRenderer"]
 ```
 
-The shared Layout does not own a global cube session. Each solver/demo screen owns its
-current inputs/playback. Navigation can discard that local state.
+The shared Layout keeps SolverPage and ChallengesPage mounted, hiding their containers
+on other routes. Their local state therefore survives in-app navigation; running
+challenge timers continue. Other routed demo screens can lose local state on navigation.
+Challenges loads the bundled JSON catalogue and persisted custom list at app startup;
+the built-in catalogue requires no solving worker.
 The About page imports raw legal notices at build time; it is not fetching licences from
 external services while a user reads them.
 
@@ -223,8 +227,10 @@ flowchart LR
     Session["Inputs, search jobs, scans and lesson position"] --> ReactState["Local React state / refs"]
 ```
 
-Only preferences/appearance are persistent. There is no completion tracker, saved solve
-history, cloud synchronisation or backup/export interface. Hydration fills missing name
+Preferences (including the default-off code-feature toggle)/appearance, custom
+challenges/order and per-challenge best records are persistent. There is no lesson
+completion tracker, general solve history, cloud synchronisation or backup/export interface.
+Hydration fills missing name
 records in older saved appearances without overwriting existing choices.
 Data is origin-scoped rather than URL-path-scoped: multiple CubeCraft sites on the same
 origin share the key. Native WebView storage belongs to the relevant app/profile.
@@ -235,6 +241,23 @@ Settings **Reset cube display** action removes custom appearance data (including
 from storage without touching theme, speed or language.
 The UI caps image file bytes, not every possible decoded dimension. Storage quotas,
 blocked storage or older/tampered state are not covered by a robust migration/quota UI.
+
+Challenges uses separate versioned `cubecraft-challenge-v1-<id>` keys. Each record stores
+`bestTimeMs` and `bestMoves`, independently improved on a completed solve. Reads validate
+the record and verify that the move sequence solves the associated starting state.
+Read/write/delete errors are reported in the UI, and failed completion saves can be retried.
+Stable authored IDs are independent of the PAR-sorted display numbers. Existing IDs and
+states are preserved from the original catalogue; never reuse an ID for a different state.
+The built-in JSON files are bundled eagerly, then checked for valid starting codes,
+unique IDs and solutions that actually solve their cases.
+
+`cubecraft-custom-challenges-v1` stores an ordered array of custom IDs, codes and PAR
+solutions. Custom IDs use `custom-<UUID>` so records do not collide with built-in IDs.
+Only importing a new custom case invokes the two-phase worker; subsequent app starts
+load its saved solution. Updates write storage before committing the visible list,
+and storage errors are surfaced without overwriting an unreadable saved list.
+Deleting removes the custom entry and its record key; a record-cleanup failure is
+reported with a retry control. Active attempts remain memory-only.
 
 ## Deployment architecture
 

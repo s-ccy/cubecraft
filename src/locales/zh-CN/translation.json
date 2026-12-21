@@ -357,6 +357,11 @@
     },
     "language": "语言",
     "languageAuto": "跟随浏览器语言",
+    "advanced": {
+      "title": "高级功能",
+      "description": "这些选项面向有经验的用户。",
+      "codeFeature": "启用魔方代码和自定义挑战"
+    },
     "cubeDisplay": {
       "title": "魔方显示与无障碍设置",
       "description": "选择 3D 视图中贴纸的显示方式。设置会保存在此浏览器中，并应用于整个应用。",

@@ -13,9 +13,14 @@ Capacitor Android packaging.
   PLL, CFOP/F2L, alternative methods, advanced concepts and guided case studies.
 - **Techniques:** nine reference algorithms with explanations, uses, tips, watch-outs
   and standard, inverse, mirrored and upside-down case demonstrations.
+- **Challenges:** Data-file-backed near-solved cubes with precomputed solutions,
+  pagination, animated moves, pause/resume and independent time/move records.
+  Import shareable cube codes as persistent custom challenges and arrange or delete them.
 - **Solver:** drag-paint input with editable centres, optional camera capture and review,
   physical state validation and five independently cancellable method comparisons.
 - **Custom goals:** optional desired end states, including `?` stickers that may be any colour.
+- **Cube codes:** copy challenge starting states, import codes into the Solver painter,
+  and view a live read-only code and validity indicator for the current painted state.
 - **Playback:** play, pause, reverse, single-step and inspect the cube from different viewpoints.
 - **Accessibility/customisation:** themes, animation speed and colours, patterns, numbers,
   custom words, bitmap drawings or uploaded images for the six sticker identities.

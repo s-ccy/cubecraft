@@ -357,6 +357,11 @@
     },
     "language": "Idioma",
     "languageAuto": "Seguir el idioma del navegador",
+    "advanced": {
+      "title": "Funciones avanzadas",
+      "description": "Estas opciones están pensadas para usuarios avanzados.",
+      "codeFeature": "Activar códigos del cubo y desafíos personalizados"
+    },
     "cubeDisplay": {
       "title": "Visualización y accesibilidad del cubo",
       "description": "Elige cómo se muestran las pegatinas en las vistas 3D. La configuración se guarda en este navegador y se aplica en toda la aplicación.",

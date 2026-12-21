@@ -388,6 +388,11 @@
     },
     "language": "Language",
     "languageAuto": "Follow browser language",
+    "advanced": {
+      "title": "Advanced features",
+      "description": "These options are intended for experienced users.",
+      "codeFeature": "Enable cube codes and custom challenges"
+    },
     "cubeDisplay": {
       "title": "Cube display and accessibility",
       "description": "Choose how cube stickers are shown in 3D views. These settings are saved in this browser and apply across the app.",

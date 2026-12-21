@@ -513,13 +513,13 @@
         {
           "heading": "Pieces to move",
           "paragraphs": [
-            "Move the edge into the bottom layer at the back position, with its colour facing the side it belongs to. Then apply the algorithm for that side. The demonstration shows the right-side version."
+            "Keep the solved first layer on top and yellow on the bottom. Bring a non-yellow edge to the back position in the yellow layer and align its back-facing colour with the matching centre. The edge's other colour tells you whether it belongs on the left or right."
           ]
         },
         {
           "heading": "Algorithm",
           "paragraphs": [
-            "For an edge that belongs on the right side, apply D R D' R' D' B' D B. For the left side, use the mirror image of this algorithm with L in place of R and the left side in place of the right."
+            "For a right-side slot, apply D R D' R' D' B' D B. For a left-side slot, apply its mirror: D' L' D L D B D' B'. Keep the back-facing colour aligned with its centre as you choose the algorithm."
           ]
         },
         {
@@ -531,7 +531,7 @@
         {
           "heading": "Common mistakes",
           "paragraphs": [
-            "Using the right-side algorithm for a left-side edge, which puts the edge in the wrong slot. Another mistake is starting with an edge that has yellow on it, which the algorithm cannot place."
+            "Leave correctly placed middle edges alone. If an edge is in the middle layer but in the wrong slot or flipped, use the insertion algorithm for that slot to eject it into the yellow layer, then align and insert it correctly. If no usable edge is available, first eject a misplaced middle edge this way. Do not insert a yellow edge; it belongs in the last layer."
           ]
         },
         {

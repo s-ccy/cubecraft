@@ -190,7 +190,8 @@ not a second frontend source tree. The `config` folder currently contains no con
 ## Routing and page ownership
 
 [App.tsx](../src/App.tsx) uses `HashRouter`, a shared Layout and an Outlet.
-Routes are `/`, `/learn`, `/learn/:lessonId`, `/techniques`, `/solver`, `/settings`, `/about`, `/privacy`.
+Routes are `/`, `/learn`, `/learn/:lessonId`, `/techniques`, `/challenges`, `/solver`,
+`/code`, `/settings`, `/about`, `/privacy`.
 Unknown routes redirect home; unknown lesson IDs redirect to `/learn`.
 Use `Link`/`NavLink` for internal navigation so subpath/native hosting keeps working.
 
@@ -203,11 +204,49 @@ Feature state is generally local:
 
 For state and component diagrams, see [Architecture](architecture.md).
 
+### Hidden Cube Code utility
+
+Open the internal `/code` route directly: `http://localhost:5173/#/code` during
+development, or `<deployment-base>/#/code` on a hosted/native build. It is intentionally
+absent from navigation, dashboard cards and links on other application pages.
+The route is available only when **Settings → Advanced features → Enable cube codes and
+custom challenges** is on (off by default). This is a visibility control, not an
+authentication or access-control boundary; the utility remains unlisted.
+
+[CubeCodePage](../src/features/code/CubeCodePage.tsx) provides two independent states:
+
+1. **Input painter** starts solved and uses the same palette, editable centres,
+   click/drag painting and appearance settings as Solver. **Clear** resets only this input.
+2. **Validate painted state** optionally checks physical legality, including corner
+   chirality, and displays a valid/invalid result. Editing clears the old result.
+   Validation does not modify the input and is not required for mapping.
+3. **Map painter to renderer** copies the exact painted state to the 3D cube, preserving
+   centre identities. Painting alone does not update the renderer. Invalid states are
+   deliberately allowed for development; their generated codes are marked invalid.
+4. The renderer has orbit/zoom controls and the same 18-button face-turn grid as
+   Challenges. A move changes only the renderer state, not the painter. Move buttons
+   and mapping are disabled during an animation to prevent overlapping updates.
+   Animation speed follows Settings; a failed move restores the previous state and
+   reports the error.
+5. **Current cube code** is a read-only, live representation of the renderer, not the
+   painter. **Copy cube code** copies it; select the field and copy manually if browser
+   clipboard access is blocked.
+
+Use the resulting [CC1 code](cube-engine.md#cube-codes) when
+[authoring challenge data](content-authoring.md#add-built-in-challenges) or loading a
+state into Solver. A code can represent invalid painting, but importing into Solver
+or custom challenges still requires a physically valid state.
+
+The utility does not create challenge records, run a solver or persist either state.
+Leaving its route (or reloading) discards the working states and returns to solved on
+the next visit; Solver and Challenges retain their separate background sessions.
+
 ## Local persistence and appearance
 
 [settingsStore.ts](../src/app/settingsStore.ts) uses Zustand's `persist` middleware with
-key `cubecraft-settings`. It stores theme, animation speed, language preference and one
-`CubeAppearance` record. A `partialize` option omits `cubeAppearance` from storage
+key `cubecraft-settings`. It stores theme, animation speed, language preference, the
+`codeFeatureEnabled` preference (default `false`) and one `CubeAppearance` record.
+A `partialize` option omits `cubeAppearance` from storage
 whenever it equals `DEFAULT_CUBE_APPEARANCE` (checked by `isDefaultCubeAppearance`).
 `resetCubeAppearance` sets a fresh copy from `createDefaultCubeAppearance()`, so the
 next write erases custom colours, words, drawings and images from storage while keeping

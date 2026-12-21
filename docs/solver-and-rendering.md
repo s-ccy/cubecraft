@@ -164,6 +164,40 @@ native rendering were exercised in an integration test.
 
 ## Playback state and controls
 
+### Interactive Challenges
+
+[ChallengesPage](../src/features/challenges/ChallengesPage.tsx) reuses the same
+`CubeView.animateMove` imperative API for user-selected turns rather than autoplay.
+It updates logical facelets and the attempt's move history before starting each
+animation, locks the move grid until that promise settles, and recognises completion
+after the final animation. Attempt generations discard stale callbacks after give-up
+or restart. Resetting an attempt remounts its view so an old animation cannot affect
+the new cube.
+
+`CubeView` accepts `controlsDisabled` and `masked`. These disable both camera buttons
+and OrbitControls pointer/wheel input; masking also hides the cube and overlays
+**Paused**. Existing solver/lesson/technique viewers keep their enabled defaults.
+Pausing freezes accumulated elapsed time immediately, including mid-animation; a
+solving turn that finishes under the mask is recorded on resume. Elapsed time is
+derived from monotonic timestamps, not the number of interval ticks, so hidden-page
+timer throttling does not discard time.
+
+[catalogClient.ts](../src/features/challenges/catalogClient.ts) loads individual JSON
+files from [data/challenges](../src/data/challenges) at startup. Each contains a stable
+numeric ID, starting cube code and precomputed solution; no catalogue worker or runtime
+generation remains. The loader validates states and solutions, then sorts by solution
+length (PAR) and stable ID before numbering and pagination.
+
+Custom imports use `solveMethodInWorker` with `two-phase` once. The verified solution
+and starting code are stored with a stable custom ID and manual list order. Loading,
+reordering or reopening saved custom challenges does not solve them again.
+PAR describes the saved solution length, not an optimal-distance guarantee.
+See the [Challenges user guide](user-guide.md#challenges-section) for record and
+navigation behaviour, and the [persistence architecture](architecture.md#persistence-architecture)
+for storage keys.
+
+### Sequence playback
+
 [`useCubePlayback`](../src/app/useCubePlayback.ts) is the stateful bridge
 between a move sequence and a `CubeView` ref. Its public state includes the
 current 54-character `state`, the `moves`, an `index` counting moves already

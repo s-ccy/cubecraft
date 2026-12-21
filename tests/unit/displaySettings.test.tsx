@@ -13,10 +13,22 @@ vi.mock('../../src/features/settings/FaceDrawingEditor', () => ({ FaceDrawingEdi
 
 afterEach(() => {
   cleanup()
+  useSettings.getState().setCodeFeatureEnabled(false)
   useSettings.getState().resetCubeAppearance()
 })
 
 describe('display name settings', () => {
+  it('keeps cube-code features off by default and persists the advanced toggle', async () => {
+    await i18n.changeLanguage('en')
+    useSettings.getState().setCodeFeatureEnabled(false)
+    render(<SettingsPage />)
+    const option = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Enable cube codes and custom challenges' })
+    expect(option.checked).toBe(false)
+    fireEvent.click(option)
+    expect(useSettings.getState().codeFeatureEnabled).toBe(true)
+    expect(localStorage.getItem('cubecraft-settings')).toContain('"codeFeatureEnabled":true')
+  })
+
   it('switches colour names between automatic and custom and persists the choice', async () => {
     await i18n.changeLanguage('en')
     render(<SettingsPage />)

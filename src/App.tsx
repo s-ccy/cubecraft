@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HashRouter, Link, NavLink, Navigate, Outlet, Route, Routes } from 'react-router'
+import { HashRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
 import { useSettings } from './app/settingsStore'
 import { AboutPage } from './features/about/AboutPage'
 import { DashboardPage } from './features/dashboard/DashboardPage'
+import { ChallengesPage } from './features/challenges/ChallengesPage'
+import { CubeCodePage } from './features/code/CubeCodePage'
 import { LearnPage } from './features/learn/LearnPage'
 import { LessonPage } from './features/learn/LessonPage'
 import { PrivacyPage } from './features/privacy/PrivacyPage'
@@ -28,11 +30,13 @@ function useResolvedTheme() {
 
 function Layout() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   useResolvedTheme()
   const links = [
     { to: '/', label: t('nav.dashboard.title'), description: t('nav.dashboard.description') },
     { to: '/learn', label: t('nav.learn.title'), description: t('nav.learn.description') },
     { to: '/techniques', label: t('nav.techniques.title'), description: t('nav.techniques.description') },
+    { to: '/challenges', label: t('challenges.title'), description: t('challenges.description') },
     { to: '/solver', label: t('nav.solver.title'), description: t('nav.solver.description') },
     { to: '/settings', label: t('nav.settings.title'), description: t('nav.settings.description') },
     // { to: '/about', label: t('nav.about.title'), description: t('nav.about.description') },
@@ -42,7 +46,12 @@ function Layout() {
     <div className="app">
       <header className="topbar">
         <span className="brand">CubeCraft</span>
-        <nav aria-label={t('nav.main')} className="navbar">
+        <nav aria-label={t('nav.main')} className="navbar" onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest('a')) {
+            const toggle = event.currentTarget.querySelector<HTMLInputElement>('#menu-toggle')
+            if (toggle) toggle.checked = false
+          }
+        }}>
           {/* Hidden checkbox controls the menu state */}
           <input type="checkbox" id="menu-toggle" className="menu-checkbox" />
           
@@ -71,6 +80,12 @@ function Layout() {
       </header>
       <main className="content">
         <Outlet />
+        <div hidden={pathname.replace(/\/+$/, '') !== '/challenges'}>
+          <ChallengesPage />
+        </div>
+        <div hidden={pathname.replace(/\/+$/, '') !== '/solver'}>
+          <SolverPage />
+        </div>
       </main>
       <footer className="site-footer">
         <Link to="/privacy">{t('privacy.title')}</Link>
@@ -78,6 +93,11 @@ function Layout() {
       </footer>
     </div>
   )
+}
+
+function CodePageRoute() {
+  const enabled = useSettings((state) => state.codeFeatureEnabled)
+  return enabled ? <CubeCodePage /> : <Navigate to="/" replace />
 }
 
 export default function App() {
@@ -89,7 +109,9 @@ export default function App() {
           <Route path="learn" element={<LearnPage />} />
           <Route path="learn/:lessonId" element={<LessonPage />} />
           <Route path="techniques" element={<TechniquesPage />} />
-          <Route path="solver" element={<SolverPage />} />
+          <Route path="challenges" element={null} />
+          <Route path="solver" element={null} />
+          <Route path="code" element={<CodePageRoute />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
