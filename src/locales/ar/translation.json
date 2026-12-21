@@ -353,7 +353,8 @@
     "speeds": {
       "slow": "بطيئة",
       "normal": "عادية",
-      "fast": "سريعة"
+      "fast": "سريعة",
+      "veryFast": "سريعة جدًا"
     },
     "language": "اللغة",
     "languageAuto": "اتباع لغة المتصفح",

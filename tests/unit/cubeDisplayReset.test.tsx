@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import i18n from '../../src/app/i18n'
-import { createDefaultCubeAppearance, DEFAULT_CUBE_APPEARANCE, useSettings } from '../../src/app/settingsStore'
+import { ANIMATION_MS, createDefaultCubeAppearance, DEFAULT_CUBE_APPEARANCE, useSettings } from '../../src/app/settingsStore'
 import { SettingsPage } from '../../src/features/settings/SettingsPage'
 
 vi.mock('../../src/three/CubeView', () => ({ CubeView: () => null }))
@@ -22,6 +22,15 @@ afterEach(() => {
 })
 
 describe('cube display reset', () => {
+  it('offers and persists the very-fast animation speed', async () => {
+    await i18n.changeLanguage('en')
+    render(<SettingsPage />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Very fast' }))
+    expect(useSettings.getState().animationSpeed).toBe('veryFast')
+    expect(ANIMATION_MS.veryFast).toBe(33)
+    expect(stored()).toMatchObject({ animationSpeed: 'veryFast' })
+  })
+
   it('restores defaults, keeps other settings and removes appearance data from storage', async () => {
     await i18n.changeLanguage('en')
     const custom = createDefaultCubeAppearance()

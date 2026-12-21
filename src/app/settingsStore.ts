@@ -5,7 +5,7 @@ import { AUTO_LANGUAGE } from '../locales'
 import { FACE_COLOR_HEX } from '../shared/faceColors'
 
 export type Theme = 'light' | 'dark' | 'system'
-export type AnimationSpeed = 'slow' | 'normal' | 'fast'
+export type AnimationSpeed = 'slow' | 'normal' | 'fast' | 'veryFast'
 export type CubeDisplayMode = 'colors' | 'patterns' | 'numbers' | 'words' | 'drawings' | 'images'
 export type FacePattern = 'stripes' | 'dots' | 'checkerboard' | 'crosshatch' | 'hearts' | 'diamonds'
   | 'houndstooth' | 'plaid' | 'paisley' | 'botanical' | 'chevron' | 'damask' | 'greekKey'
@@ -106,6 +106,7 @@ export const ANIMATION_MS: Record<AnimationSpeed, number> = {
   slow: 800,
   normal: 400,
   fast: 150,
+  veryFast: 33,
 }
 
 /** A fresh, unshared copy of the default appearance, safe to store in state. */

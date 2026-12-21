@@ -378,7 +378,7 @@ saved locally in this browser/WebView. No Save button or cloud synchronisation i
 ### Theme, language and animation
 
 - **System / Light / Dark:** System follows the OS colour-scheme preference.
-- **Slow / Normal / Fast:** quarter-turn durations are 800 / 400 / 150 milliseconds;
+- **Slow / Normal / Fast / Very fast:** quarter-turn durations are 800 / 400 / 150 / 33 milliseconds;
   half-turn animations take twice that time.
 - **Automatic language:** resolves supported browser language preferences; unsupported
   preferences fall back to English.

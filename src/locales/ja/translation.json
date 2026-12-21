@@ -353,7 +353,8 @@
     "speeds": {
       "slow": "遅い",
       "normal": "標準",
-      "fast": "速い"
+      "fast": "速い",
+      "veryFast": "非常に速い"
     },
     "language": "言語",
     "languageAuto": "ブラウザーの言語に合わせる",

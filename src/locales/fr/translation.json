@@ -353,7 +353,8 @@
     "speeds": {
       "slow": "Lente",
       "normal": "Normale",
-      "fast": "Rapide"
+      "fast": "Rapide",
+      "veryFast": "Très rapide"
     },
     "language": "Langue",
     "languageAuto": "Selon la langue du navigateur",

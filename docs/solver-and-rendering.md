@@ -216,7 +216,7 @@ applied, `playing`, and `busy` (one animation in flight).
   does not animate the return.
 
 Refs mirror the React state so asynchronous loops see current values. Animation
-duration follows the saved slow/normal/fast setting (800/400/150 ms for quarter
+duration follows the saved slow/normal/fast/very-fast setting (800/400/150/33 ms for quarter
 turns); half-turns are twice that duration. `PlaybackControls` disables
 forward/back/step actions at the sequence boundaries or while playing/busy.
 The player can be used by solver, lesson, and technique screens.

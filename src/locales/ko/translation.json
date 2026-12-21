@@ -353,7 +353,8 @@
     "speeds": {
       "slow": "느리게",
       "normal": "보통",
-      "fast": "빠르게"
+      "fast": "빠르게",
+      "veryFast": "매우 빠르게"
     },
     "language": "언어",
     "languageAuto": "브라우저 언어 따르기",

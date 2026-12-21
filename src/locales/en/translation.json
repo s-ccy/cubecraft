@@ -384,7 +384,8 @@
     "speeds": {
       "slow": "Slow",
       "normal": "Normal",
-      "fast": "Fast"
+      "fast": "Fast",
+      "veryFast": "Very fast"
     },
     "language": "Language",
     "languageAuto": "Follow browser language",

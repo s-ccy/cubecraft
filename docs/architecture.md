@@ -114,7 +114,7 @@ During a turn the renderer rotates a temporary pivot group. Logical state and an
 must remain coordinated; replacing a sequence or pausing is not permission to apply
 stale asynchronous work to the next sequence. View rotation/zoom does not edit facelets.
 
-Quarter-turn timings come from settings (800/400/150 ms); half-turn animation takes twice
+Quarter-turn timings come from settings (800/400/150/33 ms); half-turn animation takes twice
 that duration. Appearance changes use the same sticker identity across all demos/painters.
 The hook's animation state diagram and lifecycle/disposal details are in the renderer guide.
 

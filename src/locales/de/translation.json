@@ -353,7 +353,8 @@
     "speeds": {
       "slow": "Langsam",
       "normal": "Normal",
-      "fast": "Schnell"
+      "fast": "Schnell",
+      "veryFast": "Sehr schnell"
     },
     "language": "Sprache",
     "languageAuto": "Browsersprache übernehmen",

@@ -353,7 +353,8 @@
     "speeds": {
       "slow": "慢",
       "normal": "正常",
-      "fast": "快"
+      "fast": "快",
+      "veryFast": "极快"
     },
     "language": "语言",
     "languageAuto": "跟随浏览器语言",

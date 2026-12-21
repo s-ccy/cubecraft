@@ -16,7 +16,7 @@ import { FaceDrawingEditor } from './FaceDrawingEditor'
 import { autoColorName, displayName } from '../../shared/displayNames'
 
 const THEMES: Theme[] = ['system', 'light', 'dark']
-const SPEEDS: AnimationSpeed[] = ['slow', 'normal', 'fast']
+const SPEEDS: AnimationSpeed[] = ['slow', 'normal', 'fast', 'veryFast']
 const DISPLAY_MODES: CubeDisplayMode[] = ['colors', 'patterns', 'numbers', 'words', 'drawings', 'images']
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/bmp', 'image/gif', 'image/png', 'image/jpeg', 'image/jpg', 'image/x-ms-bmp']

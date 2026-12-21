@@ -74,8 +74,8 @@ Source: [settingsStore.ts](../src/app/settingsStore.ts).
 | Setting | Allowed values / default |
 | --- | --- |
 | `theme` | `system`, `light`, `dark`; default `system`. |
-| `animationSpeed` | `slow`, `normal`, `fast`; default `normal`. |
-| Quarter-turn animation | 800 / 400 / 150 ms; half-turns take twice these durations. |
+| `animationSpeed` | `slow`, `normal`, `fast`, `veryFast`; default `normal`. |
+| Quarter-turn animation | 800 / 400 / 150 / 33 ms; half-turns take twice these durations. |
 | `language` | `auto` or a supported code; default `auto`, fallback English. |
 | `codeFeatureEnabled` | Boolean; default `false`. Controls visibility of custom challenges and cube-code tools. |
 | `cubeAppearance.mode` | `colors`, `patterns`, `numbers`, `words`, `drawings`, `images`; default `colors`. |
